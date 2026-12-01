@@ -2156,6 +2156,160 @@ body.dark .study-compare-suggest{
   .cmp-input{font-size:14px;padding:8px 6px}
 }
 
+/* ============ categories & browse filter ============ */
+.cat-entry-card{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:start;
+  cursor:pointer;
+  padding:14px 16px;
+}
+.cat-entry-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.cat-entry-card:active{transform:scale(.99)}
+.cat-entry-ico{
+  width:42px;height:42px;
+  border-radius:13px;
+  background:var(--orange-soft);
+  color:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.cat-entry-ico svg{width:20px;height:20px}
+.cat-entry-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cat-entry-copy b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25}
+.cat-entry-copy span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-entry-arr{color:var(--faint);flex-shrink:0}
+.cat-entry-arr svg{width:18px;height:18px}
+
+#v-categories .study-top{margin-bottom:14px}
+.reg-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:20px;
+}
+.reg-card{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:6px;
+  text-align:start;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px 14px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease);
+  min-width:0;
+}
+.reg-card:not(:disabled):hover{border-color:var(--orange);box-shadow:var(--shadow-md)}
+.reg-card:not(:disabled):active{transform:scale(.98)}
+.reg-card.is-wide{
+  grid-column:1 / -1;
+  flex-direction:row;
+  align-items:center;
+  padding:14px 16px;
+}
+.reg-card.is-disabled{
+  opacity:.62;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+.reg-top{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%}
+.reg-title{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap}
+.reg-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font-size:12px;color:var(--muted)}
+.reg-card.is-wide .reg-top{width:auto;gap:10px}
+.reg-card.is-wide .reg-sub{width:auto;gap:10px}
+.reg-en{font-family:var(--en);font-size:11px;font-weight:600;color:var(--faint);letter-spacing:0;white-space:nowrap}
+.reg-count{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.reg-soon{
+  font-size:10.5px;font-weight:700;
+  color:var(--muted);
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:2px 8px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+.topic-chips{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding-bottom:10px;
+}
+.topic-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  width:100%;
+  min-width:0;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px 11px;
+  box-shadow:var(--shadow-sm);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease);
+  text-align:start;
+}
+.topic-chip:hover{border-color:var(--orange);box-shadow:var(--shadow-md)}
+.topic-chip:active{transform:scale(.97)}
+.topic-chip-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.topic-chip-ar{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-chip-en{font-family:var(--en);font-size:11px;font-weight:600;color:var(--faint);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topic-chip-n{
+  font-size:11px;font-weight:800;
+  color:var(--orange-ink);
+  background:var(--orange-soft);
+  padding:2px 7px;
+  border-radius:999px;
+  flex-shrink:0;
+}
+
+.browse-cat-bar{
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 12px;
+  margin-bottom:10px;
+  border-radius:14px;
+  background:var(--orange-soft);
+  border:1px solid rgba(249,115,22,0.28);
+}
+.browse-cat-bar.on{display:flex}
+.bcb-info{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.bcb-kind{font-size:12px;font-weight:700;color:var(--orange-ink)}
+.bcb-val{font-size:13.5px;font-weight:800;color:var(--ink)}
+.bcb-en{font-family:var(--en);font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.bcb-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.bcb-clear{width:32px;height:32px;border-radius:10px;background:var(--surface)}
+.browse-meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.browse-cat-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted);
+  padding:4px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  transition:border-color .18s var(--ease),color .18s var(--ease);
+}
+.browse-cat-link:hover{border-color:var(--orange);color:var(--ink)}
+.browse-cat-link svg{width:14px;height:14px}
+
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2244,6 +2398,16 @@ body.dark .study-compare-suggest{
         <button class="btn cta block lg" id="startBtn"></button>
       </div>
     </div>
+
+    <!-- Categories Entry Card -->
+    <button class="card cat-entry-card" id="homeCatBtn" type="button">
+      <span class="cat-entry-ico" data-ico="layers"></span>
+      <span class="cat-entry-copy">
+        <b>التصنيفات والمواضيع</b>
+        <span class="small muted">تصفّح حسب السجل اللغوي أو الموضوع</span>
+      </span>
+      <span class="cat-entry-arr" data-ico="chev-left"></span>
+    </button>
 
     <!-- Dedicated APK Download Card -->
     <div class="card" id="homeApkCard" style="margin-top:14px;border:1.5px solid var(--orange);background:linear-gradient(135deg, rgba(249,115,22,0.06), rgba(99,102,241,0.06));text-align:center;padding:18px 16px;border-radius:18px">
@@ -2369,9 +2533,36 @@ body.dark .study-compare-suggest{
       <span class="small" style="font-weight:700;color:var(--ink)" id="browseCompareTxt">تدرّب على التمييز السمعي بين الكلمات المتشابهة</span>
       <button class="btn sm pri" id="btnOpenCompareMode" type="button" style="flex-shrink:0"><span data-ico="compare"></span> وضع قارن</button>
     </div>
-    <div class="small muted" id="browseCount" style="margin-bottom:8px"></div>
+    <div class="browse-cat-bar" id="browseCatBar">
+      <div class="bcb-info">
+        <span class="bcb-kind" id="browseCatKind"></span>
+        <b class="bcb-val" id="browseCatVal"></b>
+        <span class="bcb-en" id="browseCatEn"></span>
+      </div>
+      <div class="bcb-acts">
+        <button class="btn soft sm" id="btnBrowseChangeCat" type="button">التصنيفات</button>
+        <button class="iconbtn bcb-clear" id="btnBrowseClearCat" type="button" aria-label="إلغاء الفلتر" title="إلغاء الفلتر" data-ico="x"></button>
+      </div>
+    </div>
+    <div class="browse-meta-row">
+      <div class="small muted" id="browseCount"></div>
+      <button class="browse-cat-link" id="btnBrowseCategories" type="button"><span data-ico="layers"></span> التصنيفات</button>
+    </div>
     <div class="list" id="browseList"></div>
     <div id="browseSentinel" style="height:10px;margin:8px 0"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="view" id="v-categories">
+    <div class="study-top">
+      <button class="iconbtn" id="categoriesBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">التصنيفات</div>
+      <span class="num" id="catTotalCount">603 كلمة</span>
+    </div>
+    <div class="sec"><h2>السجل اللغوي</h2><span class="small muted">7 أقسام</span></div>
+    <div class="reg-grid" id="catRegisterGrid"></div>
+    <div class="sec" style="margin-top:4px"><h2>المواضيع</h2><span class="small muted" id="catTopicMeta">16 موضوعًا</span></div>
+    <div class="topic-chips" id="catTopicChips"></div>
   </section>
 
   <!-- SETTINGS -->
@@ -2690,6 +2881,182 @@ function getConfusablePairIndexForWord(w){
   if(!w || !w.base) return -1;
   const list = CONFUSABLE_ID_MAP.get(w.id);
   return (list && list.length) ? list[0] : -1;
+}
+
+/* ---------- word register & topic maps ---------- */
+const REGISTER_DEFS = [
+  { key:'neutral',  ar:'محايد',          en:'Neutral' },
+  { key:'formal',   ar:'رسمي',           en:'Formal' },
+  { key:'informal', ar:'غير رسمي',       en:'Informal' },
+  { key:'slang',    ar:'عامية خاصة',     en:'Slang' },
+  { key:'idiom',    ar:'تعبير اصطلاحي',  en:'Idiom' },
+  { key:'rude',     ar:'وقح',            en:'Rude' },
+  { key:'vulgar',   ar:'بذيء',           en:'Vulgar', placeholder:true }
+];
+
+const TOPIC_DEFS = [
+  { key:'people',             ar:'الناس والعائلة',   en:'People' },
+  { key:'food',               ar:'الطعام والشراب',   en:'Food' },
+  { key:'body',               ar:'الجسم والصحة',     en:'Body' },
+  { key:'time',               ar:'الوقت والتقويم',   en:'Time' },
+  { key:'weather',            ar:'الطقس والفصول',    en:'Weather' },
+  { key:'home',               ar:'المنزل والأثاث',   en:'Home' },
+  { key:'colors_clothing',    ar:'الألوان والملابس', en:'Clothing' },
+  { key:'nature',             ar:'طبيعة وحيوانات',   en:'Nature' },
+  { key:'places',             ar:'أماكن واتجاهات',   en:'Places' },
+  { key:'travel',             ar:'السفر والنقل',     en:'Travel' },
+  { key:'work_society',       ar:'العمل والمجتمع',   en:'Work' },
+  { key:'tech_arts',          ar:'التقنية والترفيه', en:'Tech & Art' },
+  { key:'education',          ar:'التعليم واللغة',   en:'Study' },
+  { key:'numbers',            ar:'الأرقام والقياس',  en:'Numbers' },
+  { key:'emotions_qualities', ar:'مشاعر وصفات',      en:'Traits' },
+  { key:'actions',            ar:'الأفعال اليومية',  en:'Actions' }
+];
+
+const WORD_REGISTER = Object.freeze({
+  0:'neutral', 1:'formal', 2:'formal', 3:'neutral', 4:'neutral', 5:'neutral', 6:'neutral', 7:'neutral', 8:'neutral', 9:'neutral', 10:'neutral', 11:'neutral',
+  12:'neutral', 13:'neutral', 14:'neutral', 15:'neutral', 16:'neutral', 17:'formal', 18:'neutral', 19:'neutral', 20:'neutral', 21:'neutral', 22:'neutral', 23:'formal',
+  24:'neutral', 25:'neutral', 26:'neutral', 27:'informal', 28:'neutral', 29:'neutral', 30:'neutral', 31:'neutral', 32:'neutral', 33:'neutral', 34:'neutral', 35:'neutral',
+  36:'informal', 37:'neutral', 38:'formal', 39:'neutral', 40:'neutral', 41:'neutral', 42:'neutral', 43:'neutral', 44:'neutral', 45:'neutral', 46:'neutral', 47:'neutral',
+  48:'neutral', 49:'neutral', 50:'neutral', 51:'neutral', 52:'neutral', 53:'neutral', 54:'neutral', 55:'neutral', 56:'neutral', 57:'neutral', 58:'neutral', 59:'neutral',
+  60:'neutral', 61:'neutral', 62:'neutral', 63:'neutral', 64:'neutral', 65:'neutral', 66:'neutral', 67:'neutral', 68:'neutral', 69:'neutral', 70:'neutral', 71:'neutral',
+  72:'neutral', 73:'neutral', 74:'neutral', 75:'neutral', 76:'neutral', 77:'neutral', 78:'informal', 79:'formal', 80:'neutral', 81:'neutral', 82:'neutral', 83:'neutral',
+  84:'neutral', 85:'neutral', 86:'neutral', 87:'neutral', 88:'neutral', 89:'neutral', 90:'neutral', 91:'neutral', 92:'neutral', 93:'neutral', 94:'informal', 95:'neutral',
+  96:'neutral', 97:'neutral', 98:'neutral', 99:'neutral', 100:'formal', 101:'formal', 102:'neutral', 103:'neutral', 104:'neutral', 105:'neutral', 106:'neutral', 107:'neutral',
+  108:'neutral', 109:'formal', 110:'neutral', 111:'neutral', 112:'neutral', 113:'neutral', 114:'neutral', 115:'neutral', 116:'neutral', 117:'neutral', 118:'neutral', 119:'neutral',
+  120:'neutral', 121:'neutral', 122:'neutral', 123:'neutral', 124:'neutral', 125:'neutral', 126:'neutral', 127:'neutral', 128:'neutral', 129:'neutral', 130:'neutral', 131:'neutral',
+  132:'formal', 133:'neutral', 134:'neutral', 135:'neutral', 136:'neutral', 137:'neutral', 138:'neutral', 139:'neutral', 140:'neutral', 141:'neutral', 142:'neutral', 143:'neutral',
+  144:'neutral', 145:'neutral', 146:'neutral', 147:'neutral', 148:'neutral', 149:'neutral', 150:'neutral', 151:'neutral', 152:'neutral', 153:'neutral', 154:'neutral', 155:'neutral',
+  156:'formal', 157:'formal', 158:'neutral', 159:'neutral', 160:'neutral', 161:'neutral', 162:'neutral', 163:'neutral', 164:'neutral', 165:'neutral', 166:'neutral', 167:'neutral',
+  168:'neutral', 169:'neutral', 170:'neutral', 171:'neutral', 172:'informal', 173:'neutral', 174:'neutral', 175:'neutral', 176:'neutral', 177:'neutral', 178:'formal', 179:'neutral',
+  180:'neutral', 181:'neutral', 182:'neutral', 183:'neutral', 184:'neutral', 185:'neutral', 186:'neutral', 187:'neutral', 188:'neutral', 189:'neutral', 190:'neutral', 191:'neutral',
+  192:'neutral', 193:'neutral', 194:'neutral', 195:'neutral', 196:'neutral', 197:'neutral', 198:'neutral', 199:'neutral', 200:'neutral', 201:'neutral', 202:'neutral', 203:'neutral',
+  204:'neutral', 205:'neutral', 206:'neutral', 207:'neutral', 208:'neutral', 209:'neutral', 210:'neutral', 211:'neutral', 212:'neutral', 213:'neutral', 214:'neutral', 215:'neutral',
+  216:'neutral', 217:'neutral', 218:'neutral', 219:'neutral', 220:'neutral', 221:'neutral', 222:'neutral', 223:'neutral', 224:'neutral', 225:'neutral', 226:'neutral', 227:'neutral',
+  228:'neutral', 229:'neutral', 230:'neutral', 231:'neutral', 232:'neutral', 233:'neutral', 234:'neutral', 235:'neutral', 236:'neutral', 237:'neutral', 238:'neutral', 239:'neutral',
+  240:'neutral', 241:'neutral', 242:'neutral', 243:'neutral', 244:'neutral', 245:'neutral', 246:'neutral', 247:'neutral', 248:'neutral', 249:'neutral', 250:'neutral', 251:'neutral',
+  252:'neutral', 253:'neutral', 254:'neutral', 255:'formal', 256:'neutral', 257:'formal', 258:'neutral', 259:'neutral', 260:'neutral', 261:'neutral', 262:'neutral', 263:'neutral',
+  264:'neutral', 265:'neutral', 266:'neutral', 267:'neutral', 268:'formal', 269:'neutral', 270:'neutral', 271:'neutral', 272:'neutral', 273:'neutral', 274:'neutral', 275:'neutral',
+  276:'informal', 277:'neutral', 278:'neutral', 279:'neutral', 280:'neutral', 281:'neutral', 282:'neutral', 283:'neutral', 284:'neutral', 285:'neutral', 286:'informal', 287:'neutral',
+  288:'neutral', 289:'neutral', 290:'neutral', 291:'neutral', 292:'neutral', 293:'formal', 294:'neutral', 295:'neutral', 296:'neutral', 297:'neutral', 298:'neutral', 299:'neutral',
+  300:'neutral', 301:'neutral', 302:'neutral', 303:'formal', 304:'neutral', 305:'neutral', 306:'neutral', 307:'neutral', 308:'neutral', 309:'formal', 310:'neutral', 311:'formal',
+  312:'neutral', 313:'informal', 314:'neutral', 315:'neutral', 316:'neutral', 317:'formal', 318:'neutral', 319:'neutral', 320:'neutral', 321:'neutral', 322:'neutral', 323:'neutral',
+  324:'neutral', 325:'neutral', 326:'neutral', 327:'neutral', 328:'neutral', 329:'neutral', 330:'neutral', 331:'informal', 332:'formal', 333:'neutral', 334:'neutral', 335:'neutral',
+  336:'neutral', 337:'neutral', 338:'neutral', 339:'neutral', 340:'neutral', 341:'neutral', 342:'informal', 343:'neutral', 344:'neutral', 345:'neutral', 346:'neutral', 347:'neutral',
+  348:'neutral', 349:'neutral', 350:'neutral', 351:'neutral', 352:'formal', 353:'neutral', 354:'neutral', 355:'neutral', 356:'neutral', 357:'neutral', 358:'neutral', 359:'neutral',
+  360:'neutral', 361:'neutral', 362:'neutral', 363:'neutral', 364:'neutral', 365:'neutral', 366:'neutral', 367:'neutral', 368:'neutral', 369:'neutral', 370:'neutral', 371:'neutral',
+  372:'neutral', 373:'formal', 374:'neutral', 375:'neutral', 376:'neutral', 377:'neutral', 378:'neutral', 379:'neutral', 380:'formal', 381:'neutral', 382:'neutral', 383:'neutral',
+  384:'neutral', 385:'neutral', 386:'neutral', 387:'neutral', 388:'neutral', 389:'neutral', 390:'neutral', 391:'neutral', 392:'neutral', 393:'informal', 394:'neutral', 395:'neutral',
+  396:'neutral', 397:'neutral', 398:'formal', 399:'neutral', 400:'neutral', 401:'neutral', 402:'neutral', 403:'neutral', 404:'neutral', 405:'neutral', 406:'neutral', 407:'formal',
+  408:'neutral', 409:'neutral', 410:'neutral', 411:'neutral', 412:'formal', 413:'neutral', 414:'neutral', 415:'neutral', 416:'neutral', 417:'neutral', 418:'neutral', 419:'neutral',
+  420:'neutral', 421:'neutral', 422:'neutral', 423:'neutral', 424:'neutral', 425:'neutral', 426:'neutral', 427:'neutral', 428:'neutral', 429:'formal', 430:'neutral', 431:'neutral',
+  432:'neutral', 433:'neutral', 434:'neutral', 435:'neutral', 436:'neutral', 437:'neutral', 438:'neutral', 439:'neutral', 440:'neutral', 441:'neutral', 442:'neutral', 443:'neutral',
+  444:'neutral', 445:'neutral', 446:'neutral', 447:'neutral', 448:'neutral', 449:'neutral', 450:'neutral', 451:'neutral', 452:'neutral', 453:'neutral', 454:'neutral', 455:'neutral',
+  456:'neutral', 457:'neutral', 458:'neutral', 459:'neutral', 460:'neutral', 461:'neutral', 462:'neutral', 463:'neutral', 464:'neutral', 465:'neutral', 466:'neutral', 467:'neutral',
+  468:'neutral', 469:'neutral', 470:'neutral', 471:'neutral', 472:'neutral', 473:'neutral', 474:'neutral', 475:'neutral', 476:'neutral', 477:'neutral', 478:'neutral', 479:'neutral',
+  480:'neutral', 481:'neutral', 482:'neutral', 483:'neutral', 484:'neutral', 485:'neutral', 486:'neutral', 487:'neutral', 488:'neutral', 489:'neutral', 490:'neutral', 491:'neutral',
+  492:'neutral', 493:'neutral', 494:'neutral', 495:'neutral', 496:'neutral', 497:'neutral', 498:'neutral', 499:'neutral', 500:'neutral', 501:'neutral', 502:'neutral', 503:'neutral',
+  504:'neutral', 505:'informal', 506:'neutral', 507:'informal', 508:'neutral', 509:'neutral', 510:'neutral', 511:'neutral', 512:'neutral', 513:'neutral', 514:'neutral', 515:'neutral',
+  516:'formal', 517:'neutral', 518:'formal', 519:'formal', 520:'neutral', 521:'neutral', 522:'neutral', 523:'neutral', 524:'neutral', 525:'neutral', 526:'neutral', 527:'neutral',
+  528:'neutral', 529:'neutral', 530:'neutral', 531:'neutral', 532:'neutral', 533:'neutral', 534:'neutral', 535:'neutral', 536:'neutral', 537:'neutral', 538:'neutral', 539:'neutral',
+  540:'neutral', 541:'neutral', 542:'neutral', 543:'neutral', 544:'neutral', 545:'neutral', 546:'formal', 547:'neutral', 548:'neutral', 549:'neutral', 550:'neutral', 551:'neutral',
+  552:'neutral', 553:'neutral', 554:'neutral', 555:'neutral', 556:'formal', 557:'neutral', 558:'neutral', 559:'formal', 560:'formal', 561:'neutral', 562:'formal', 563:'neutral',
+  564:'informal', 565:'neutral', 566:'neutral', 567:'neutral', 568:'neutral', 569:'neutral', 570:'informal', 571:'neutral', 572:'neutral', 573:'neutral', 574:'neutral', 575:'neutral',
+  576:'neutral', 577:'neutral', 578:'neutral', 579:'neutral', 580:'neutral', 581:'neutral', 582:'neutral', 583:'neutral', 584:'neutral', 585:'neutral', 586:'neutral', 587:'neutral',
+  588:'neutral', 589:'neutral', 590:'neutral', 591:'neutral', 592:'neutral', 593:'neutral', 594:'neutral', 595:'neutral', 596:'neutral', 597:'neutral', 598:'neutral', 599:'neutral',
+  600:'neutral', 601:'neutral', 602:'neutral'
+});
+
+const WORD_TOPIC = Object.freeze({
+  0:'tech_arts', 1:'education', 2:'people', 3:'time', 4:'weather', 5:'travel', 6:'body', 7:'nature', 8:'home', 9:'food',
+  10:'time', 11:'body', 12:'work_society', 13:'tech_arts', 14:'tech_arts', 15:'work_society', 16:'time', 17:'education', 18:'people', 19:'body',
+  20:'places', 21:'emotions_qualities', 22:'home', 23:'work_society', 24:'food', 25:'tech_arts', 26:'work_society', 27:'places', 28:'home', 29:'nature',
+  30:'body', 31:'actions', 32:'emotions_qualities', 33:'home', 34:'home', 35:'food', 36:'food', 37:'actions', 38:'food', 39:'travel',
+  40:'emotions_qualities', 41:'work_society', 42:'numbers', 43:'nature', 44:'colors_clothing', 45:'body', 46:'body', 47:'colors_clothing', 48:'travel', 49:'body',
+  50:'body', 51:'education', 52:'food', 53:'places', 54:'home', 55:'people', 56:'body', 57:'food', 58:'actions', 59:'food',
+  60:'places', 61:'people', 62:'colors_clothing', 63:'actions', 64:'places', 65:'actions', 66:'travel', 67:'work_society', 68:'food', 69:'actions',
+  70:'tech_arts', 71:'places', 72:'travel', 73:'work_society', 74:'actions', 75:'nature', 76:'actions', 77:'home', 78:'tech_arts', 79:'numbers',
+  80:'home', 81:'work_society', 82:'food', 83:'food', 84:'people', 85:'places', 86:'places', 87:'places', 88:'nature', 89:'emotions_qualities',
+  90:'actions', 91:'home', 92:'actions', 93:'colors_clothing', 94:'places', 95:'colors_clothing', 96:'food', 97:'weather', 98:'colors_clothing', 99:'tech_arts',
+  100:'education', 101:'work_society', 102:'food', 103:'weather', 104:'nature', 105:'food', 106:'places', 107:'actions', 108:'places', 109:'work_society',
+  110:'nature', 111:'people', 112:'emotions_qualities', 113:'food', 114:'emotions_qualities', 115:'actions', 116:'tech_arts', 117:'emotions_qualities', 118:'time', 119:'people',
+  120:'time', 121:'body', 122:'body', 123:'body', 124:'time', 125:'emotions_qualities', 126:'nature', 127:'body', 128:'actions', 129:'food',
+  130:'places', 131:'emotions_qualities', 132:'body', 133:'body', 134:'nature', 135:'work_society', 136:'home', 137:'places', 138:'places', 139:'tech_arts',
+  140:'emotions_qualities', 141:'colors_clothing', 142:'food', 143:'travel', 144:'body', 145:'weather', 146:'nature', 147:'body', 148:'nature', 149:'places',
+  150:'food', 151:'places', 152:'food', 153:'numbers', 154:'numbers', 155:'numbers', 156:'work_society', 157:'tech_arts', 158:'numbers', 159:'tech_arts',
+  160:'travel', 161:'time', 162:'education', 163:'work_society', 164:'actions', 165:'body', 166:'body', 167:'weather', 168:'actions', 169:'people',
+  170:'tech_arts', 171:'home', 172:'tech_arts', 173:'places', 174:'emotions_qualities', 175:'people', 176:'time', 177:'food', 178:'people', 179:'numbers',
+  180:'numbers', 181:'numbers', 182:'work_society', 183:'actions', 184:'body', 185:'nature', 186:'numbers', 187:'nature', 188:'numbers', 189:'emotions_qualities',
+  190:'home', 191:'nature', 192:'travel', 193:'actions', 194:'food', 195:'body', 196:'numbers', 197:'nature', 198:'food', 199:'numbers',
+  200:'numbers', 201:'numbers', 202:'numbers', 203:'time', 204:'people', 205:'places', 206:'tech_arts', 207:'nature', 208:'travel', 209:'people',
+  210:'people', 211:'nature', 212:'travel', 213:'work_society', 214:'nature', 215:'emotions_qualities', 216:'people', 217:'people', 218:'nature', 219:'colors_clothing',
+  220:'colors_clothing', 221:'nature', 222:'nature', 223:'work_society', 224:'body', 225:'numbers', 226:'body', 227:'actions', 228:'emotions_qualities', 229:'emotions_qualities',
+  230:'colors_clothing', 231:'people', 232:'body', 233:'body', 234:'body', 235:'body', 236:'weather', 237:'work_society', 238:'emotions_qualities', 239:'work_society',
+  240:'emotions_qualities', 241:'nature', 242:'places', 243:'nature', 244:'body', 245:'weather', 246:'travel', 247:'time', 248:'home', 249:'people',
+  250:'numbers', 251:'people', 252:'weather', 253:'tech_arts', 254:'numbers', 255:'body', 256:'places', 257:'tech_arts', 258:'nature', 259:'people',
+  260:'time', 261:'work_society', 262:'food', 263:'time', 264:'actions', 265:'time', 266:'home', 267:'work_society', 268:'numbers', 269:'work_society',
+  270:'emotions_qualities', 271:'home', 272:'body', 273:'home', 274:'nature', 275:'home', 276:'tech_arts', 277:'emotions_qualities', 278:'work_society', 279:'nature',
+  280:'education', 281:'places', 282:'body', 283:'food', 284:'education', 285:'education', 286:'actions', 287:'actions', 288:'emotions_qualities', 289:'emotions_qualities',
+  290:'emotions_qualities', 291:'body', 292:'actions', 293:'places', 294:'home', 295:'emotions_qualities', 296:'emotions_qualities', 297:'actions', 298:'emotions_qualities', 299:'emotions_qualities',
+  300:'emotions_qualities', 301:'food', 302:'education', 303:'people', 304:'people', 305:'work_society', 306:'travel', 307:'time', 308:'work_society', 309:'people',
+  310:'people', 311:'nature', 312:'time', 313:'emotions_qualities', 314:'body', 315:'actions', 316:'nature', 317:'numbers', 318:'food', 319:'numbers',
+  320:'time', 321:'actions', 322:'time', 323:'work_society', 324:'time', 325:'nature', 326:'time', 327:'people', 328:'nature', 329:'nature',
+  330:'body', 331:'tech_arts', 332:'work_society', 333:'tech_arts', 334:'emotions_qualities', 335:'nature', 336:'body', 337:'home', 338:'people', 339:'tech_arts',
+  340:'emotions_qualities', 341:'education', 342:'emotions_qualities', 343:'time', 344:'numbers', 345:'numbers', 346:'numbers', 347:'education', 348:'places', 349:'body',
+  350:'education', 351:'time', 352:'tech_arts', 353:'numbers', 354:'nature', 355:'time', 356:'work_society', 357:'food', 358:'emotions_qualities', 359:'emotions_qualities',
+  360:'numbers', 361:'actions', 362:'colors_clothing', 363:'food', 364:'places', 365:'education', 366:'body', 367:'home', 368:'colors_clothing', 369:'education',
+  370:'people', 371:'places', 372:'actions', 373:'body', 374:'education', 375:'work_society', 376:'work_society', 377:'education', 378:'education', 379:'people',
+  380:'tech_arts', 381:'home', 382:'nature', 383:'colors_clothing', 384:'travel', 385:'nature', 386:'nature', 387:'food', 388:'tech_arts', 389:'tech_arts',
+  390:'colors_clothing', 391:'body', 392:'work_society', 393:'places', 394:'work_society', 395:'food', 396:'numbers', 397:'work_society', 398:'work_society', 399:'work_society',
+  400:'work_society', 401:'work_society', 402:'tech_arts', 403:'actions', 404:'actions', 405:'work_society', 406:'emotions_qualities', 407:'work_society', 408:'tech_arts', 409:'tech_arts',
+  410:'weather', 411:'colors_clothing', 412:'work_society', 413:'work_society', 414:'places', 415:'food', 416:'work_society', 417:'places', 418:'colors_clothing', 419:'nature',
+  420:'home', 421:'home', 422:'nature', 423:'actions', 424:'emotions_qualities', 425:'food', 426:'nature', 427:'time', 428:'education', 429:'tech_arts',
+  430:'tech_arts', 431:'nature', 432:'weather', 433:'numbers', 434:'time', 435:'work_society', 436:'actions', 437:'nature', 438:'work_society', 439:'time',
+  440:'numbers', 441:'numbers', 442:'numbers', 443:'body', 444:'body', 445:'actions', 446:'emotions_qualities', 447:'people', 448:'travel', 449:'colors_clothing',
+  450:'colors_clothing', 451:'actions', 452:'emotions_qualities', 453:'emotions_qualities', 454:'body', 455:'body', 456:'places', 457:'education', 458:'education', 459:'nature',
+  460:'tech_arts', 461:'people', 462:'actions', 463:'numbers', 464:'numbers', 465:'numbers', 466:'body', 467:'colors_clothing', 468:'weather', 469:'body',
+  470:'emotions_qualities', 471:'emotions_qualities', 472:'body', 473:'emotions_qualities', 474:'weather', 475:'home', 476:'emotions_qualities', 477:'nature', 478:'work_society', 479:'people',
+  480:'tech_arts', 481:'tech_arts', 482:'food', 483:'places', 484:'places', 485:'education', 486:'food', 487:'tech_arts', 488:'weather', 489:'places',
+  490:'home', 491:'actions', 492:'nature', 493:'nature', 494:'actions', 495:'work_society', 496:'emotions_qualities', 497:'travel', 498:'emotions_qualities', 499:'education',
+  500:'food', 501:'colors_clothing', 502:'weather', 503:'weather', 504:'time', 505:'food', 506:'actions', 507:'colors_clothing', 508:'home', 509:'emotions_qualities',
+  510:'food', 511:'food', 512:'education', 513:'education', 514:'tech_arts', 515:'body', 516:'tech_arts', 517:'tech_arts', 518:'tech_arts', 519:'weather',
+  520:'numbers', 521:'tech_arts', 522:'people', 523:'emotions_qualities', 524:'emotions_qualities', 525:'education', 526:'numbers', 527:'numbers', 528:'numbers', 529:'numbers',
+  530:'numbers', 531:'actions', 532:'time', 533:'travel', 534:'emotions_qualities', 535:'time', 536:'travel', 537:'body', 538:'body', 539:'home',
+  540:'body', 541:'places', 542:'actions', 543:'places', 544:'travel', 545:'travel', 546:'travel', 547:'nature', 548:'travel', 549:'time',
+  550:'actions', 551:'numbers', 552:'numbers', 553:'numbers', 554:'numbers', 555:'emotions_qualities', 556:'education', 557:'places', 558:'nature', 559:'education',
+  560:'work_society', 561:'body', 562:'education', 563:'work_society', 564:'actions', 565:'travel', 566:'home', 567:'work_society', 568:'weather', 569:'actions',
+  570:'tech_arts', 571:'food', 572:'nature', 573:'people', 574:'emotions_qualities', 575:'colors_clothing', 576:'people', 577:'time', 578:'time', 579:'numbers',
+  580:'places', 581:'weather', 582:'colors_clothing', 583:'emotions_qualities', 584:'people', 585:'actions', 586:'weather', 587:'home', 588:'food', 589:'nature',
+  590:'weather', 591:'people', 592:'nature', 593:'work_society', 594:'nature', 595:'education', 596:'places', 597:'time', 598:'colors_clothing', 599:'education',
+  600:'people', 601:'emotions_qualities', 602:'numbers'
+});
+
+function getWordRegister(w){
+  if(!w || !w.base) return null;
+  return WORD_REGISTER[w.id] || 'neutral';
+}
+
+function getWordTopic(w){
+  if(!w || !w.base) return null;
+  return WORD_TOPIC[w.id] || null;
+}
+
+function getCategoryDef(kind, key){
+  const list = (kind === 'register') ? REGISTER_DEFS : TOPIC_DEFS;
+  return list.find(x => x.key === key) || null;
+}
+
+function getCategoryCounts(){
+  const reg = {}, topic = {};
+  REGISTER_DEFS.forEach(d => { reg[d.key] = 0; });
+  TOPIC_DEFS.forEach(d => { topic[d.key] = 0; });
+  WORDS_RAW.forEach(w => {
+    const r = WORD_REGISTER[w.id] || 'neutral';
+    if(r in reg) reg[r]++;
+    const t = WORD_TOPIC[w.id];
+    if(t && (t in topic)) topic[t]++;
+  });
+  return { reg, topic };
 }
 
 /* ---------- icons ---------- */
@@ -3228,10 +3595,72 @@ function movePill(){
   void pill.offsetWidth;
   pill.classList.add('wave');
 }
-function show(v){
+let catReturnView = 'home';
+function openCategories(fromView = 'home'){
+  catReturnView = fromView || 'home';
+  show('categories');
+}
+function renderCategories(){
+  const regGrid = $('#catRegisterGrid'), topicBox = $('#catTopicChips');
+  if(!regGrid || !topicBox) return;
+  const { reg, topic } = getCategoryCounts();
+  const totalEl = $('#catTotalCount');
+  if(totalEl) totalEl.textContent = BASE_COUNT + ' كلمة';
+  const topicMeta = $('#catTopicMeta');
+  if(topicMeta) topicMeta.textContent = TOPIC_DEFS.length + ' موضوعًا';
+
+  regGrid.innerHTML = REGISTER_DEFS.map(d => {
+    const count = reg[d.key] || 0;
+    const disabled = count === 0 || !!d.placeholder;
+    const isWide = d.key === 'neutral';
+    return '<button type="button" class="reg-card'
+      + (isWide ? ' is-wide' : '')
+      + (disabled ? ' is-disabled' : '')
+      + '"'
+      + (disabled ? ' disabled aria-disabled="true"' : ' data-reg="' + d.key + '"')
+      + '>'
+      + '<span class="reg-top"><span class="reg-title">' + esc(d.ar) + '</span>'
+      + '<span class="reg-en" dir="ltr">' + esc(d.en) + '</span>'
+      + '</span>'
+      + '<span class="reg-sub">'
+      + (disabled ? '<span class="reg-soon">قريبًا</span>' : '<span class="reg-count">' + count + ' كلمة</span>')
+      + '</span>'
+      + '</button>';
+  }).join('');
+
+  regGrid.querySelectorAll('[data-reg]').forEach(btn => {
+    btn.onclick = () => openBrowseWithCategory('register', btn.dataset.reg);
+  });
+
+  topicBox.innerHTML = TOPIC_DEFS.map(d => {
+    const count = topic[d.key] || 0;
+    return '<button type="button" class="topic-chip" data-topic="' + d.key + '">'
+      + '<span class="topic-chip-txt">'
+      + '<span class="topic-chip-ar">' + esc(d.ar) + '</span>'
+      + '<span class="topic-chip-en" dir="ltr">' + esc(d.en) + '</span>'
+      + '</span>'
+      + '<span class="topic-chip-n" dir="ltr">' + count + '</span>'
+      + '</button>';
+  }).join('');
+
+  topicBox.querySelectorAll('[data-topic]').forEach(btn => {
+    btn.onclick = () => openBrowseWithCategory('topic', btn.dataset.topic);
+  });
+}
+function openBrowseWithCategory(kind, value){
+  filter = 'all';
+  q = '';
+  const sinp = $('#search'); if(sinp) sinp.value = '';
+  $$('#chips .chip').forEach(c => c.classList.toggle('on', c.dataset.f === 'all'));
+  show('browse', { catFilter: { kind, value } });
+}
+function show(v, opts){
   stopAudio();
+  if(v === 'browse' && opts && opts.catFilter !== undefined){
+    catFilter = opts.catFilter;
+  }
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : v;
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : v);
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
@@ -3241,6 +3670,7 @@ function show(v){
   if(v==='repeat'){ renderRepeat(); }
   if(v==='mine'){ renderMine(); }
   if(v==='browse'){ renderList(); }
+  if(v==='categories'){ renderCategories(); }
   if(v==='settings'){ renderSettings(); }
 }
 
@@ -4103,7 +4533,8 @@ function jumpToLastStudiedWord(targetUid){
   q = '';
   const sinp = $('#search'); if(sinp) sinp.value = '';
   filter = 'all';
-  $$('.chip').forEach(c => c.classList.toggle('on', c.dataset.f === 'all'));
+  catFilter = null;
+  $$('#chips .chip').forEach(c => c.classList.toggle('on', c.dataset.f === 'all'));
 
   const idx = WORDS.findIndex(x => x.uid === w.uid);
   if(idx === -1) return;
@@ -4175,7 +4606,7 @@ function showBatchPracticeComplete(lastWord){
 }
 
 /* ---------- browse & infinite scroll ---------- */
-let filter = 'all', q = '', shown = 0;
+let filter = 'all', q = '', shown = 0, catFilter = null;
 let isChunkLoading = false;
 let sentinelObserver = null;
 const CHUNK = 50;
@@ -4187,7 +4618,31 @@ function wState(w){
   return 'learn';
 }
 
-function getBrowseFiltered(){
+function updateBrowseCatBar(){
+  const bar = $('#browseCatBar'), cmpBar = $('#browseCompareBar'), linkBtn = $('#btnBrowseCategories');
+  if(!bar) return;
+  if(!catFilter){
+    bar.classList.remove('on');
+    if(cmpBar) cmpBar.style.display = 'flex';
+    if(linkBtn) linkBtn.style.display = 'inline-flex';
+    return;
+  }
+  const def = getCategoryDef(catFilter.kind, catFilter.value);
+  $('#browseCatKind').textContent = catFilter.kind === 'register' ? 'السجل:' : 'الموضوع:';
+  $('#browseCatVal').textContent = def ? def.ar : catFilter.value;
+  $('#browseCatEn').textContent = '';
+  bar.classList.add('on');
+  if(cmpBar) cmpBar.style.display = 'none';
+  if(linkBtn) linkBtn.style.display = 'none';
+}
+
+function resetBrowseCategoryFilter(rerender = false){
+  catFilter = null;
+  updateBrowseCatBar();
+  if(rerender) renderList(true);
+}
+
+function getBrowseFiltered(extraFilter = catFilter){
   const now = Date.now();
   return WORDS.filter(w => {
     const st = wState(w);
@@ -4196,6 +4651,11 @@ function getBrowseFiltered(){
     if(filter === 'mature' && st !== 'mature') return false;
     if(filter === 'confusable' && getConfusablePairIndexForWord(w) === -1) return false;
     if(filter === 'mine' && w.base) return false;
+    if(extraFilter){
+      if(!w.base) return false;
+      if(extraFilter.kind === 'register' && getWordRegister(w) !== extraFilter.value) return false;
+      if(extraFilter.kind === 'topic' && getWordTopic(w) !== extraFilter.value) return false;
+    }
     if(!q) return true;
     const s = q.toLowerCase().trim();
     return (w.en || '').toLowerCase().includes(s) || (w.ar || '').includes(s) || (w.hint || '').toLowerCase().includes(s);
@@ -4260,6 +4720,7 @@ function ensureBrowseSentinelObserver(){
 
 function renderList(reset = true, minTarget = 0){
   const list = $('#browseList'); if(!list) return;
+  updateBrowseCatBar();
   const items = getBrowseFiltered();
   const lastWord = getLastStudiedWord();
   const lastUid = lastWord ? lastWord.uid : '';
@@ -4274,6 +4735,12 @@ function renderList(reset = true, minTarget = 0){
     const prev = shown;
     shown = Math.min(items.length, shown + CHUNK);
     if(prev >= shown) { updateSentinelVisibility(items.length); return; }
+  }
+
+  if(!items.length){
+    list.innerHTML = '<div class="empty"><div class="muted small">لا توجد كلمات مطابقة للفلتر الحالي</div></div>';
+    updateSentinelVisibility(0);
+    return;
   }
 
   const startIndex = reset ? 0 : list.children.length;
@@ -4696,7 +5163,15 @@ function importData(file){
 }
 
 /* ---------- events ---------- */
-$$('.tab').forEach(t=>t.onclick=()=>show(t.dataset.view));
+$$('.tab').forEach(t=>t.onclick=()=>{
+  if(t.dataset.view==='browse') resetBrowseCategoryFilter(false);
+  show(t.dataset.view);
+});
+const hcb = $('#homeCatBtn'); if(hcb) hcb.onclick = () => openCategories('home');
+const cbbBack = $('#categoriesBack'); if(cbbBack) cbbBack.onclick = () => show(catReturnView || 'home');
+const bbc = $('#btnBrowseCategories'); if(bbc) bbc.onclick = () => openCategories('browse');
+const bbcc = $('#btnBrowseChangeCat'); if(bbcc) bbcc.onclick = () => openCategories('browse');
+const bbcl = $('#btnBrowseClearCat'); if(bbcl) bbcl.onclick = () => resetBrowseCategoryFilter(true);
 $('#btnGotoSettings').onclick=()=>show('settings');
 $('#studyBack').onclick=()=>{ if(practiceState){ exitWordPractice(); } else { show('home'); } };
 $('#startBtn').onclick=()=>{ const i=pickNext(); if(i===null){ toast('لا توجد بطاقات مستحقة الآن'); return; } cur=i; flipped=false; typed=''; show('study'); };
@@ -4881,7 +5356,7 @@ $('#search').oninput = e => {
     renderList(true);
   }, 120);
 };
-$$('.chip').forEach(c=>c.onclick=()=>{ $$('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); filter=c.dataset.f; renderList(); });
+$$('#chips .chip').forEach(c=>c.onclick=()=>{ $$('#chips .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); filter=c.dataset.f; renderList(); });
 $('#browseList').onscroll=null;
 // Mobile-optimized scroll handled by IntersectionObserver on #browseSentinel
 $('#setNew').onchange=e=>{ S.settings.newPerDay=Math.max(0,Math.min(200,+e.target.value||0)); save(); renderHome(); };
@@ -4968,7 +5443,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,playWord,addCustom,startCompare,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,playWord,addCustom,startCompare,player,voices:()=>voices};
 })();
 </script>
 </body>
