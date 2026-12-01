@@ -2310,6 +2310,72 @@ body.dark .study-compare-suggest{
 .browse-cat-link:hover{border-color:var(--orange);color:var(--ink)}
 .browse-cat-link svg{width:14px;height:14px}
 
+/* ============ goals onboarding & how-it-works guide ============ */
+#goalsOverlay{
+  position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--ink);
+  display:none;flex-direction:column;overflow-y:auto;padding:24px 18px 32px;
+  box-sizing:border-box;
+}
+#goalsOverlay.on{display:flex}
+.goals-wrap{max-width:480px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}
+.goals-quote{
+  font-size:15px;font-weight:700;line-height:1.7;color:var(--ink);
+  padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);
+  margin:0;
+}
+.goals-prog{display:flex;align-items:center;gap:10px}
+.goals-prog-bar{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.goals-prog-fill{height:100%;background:var(--pri,#3B82F6);border-radius:999px;transition:width .25s ease;width:0%}
+.goals-step-lbl{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.goals-q{font-size:17px;font-weight:700;line-height:1.65;margin:0 0 14px;color:var(--ink)}
+.goals-ta{
+  width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font-family:inherit;font-size:14.5px;line-height:1.6;resize:vertical;min-height:110px;
+}
+.goals-ta:focus{outline:none;border-color:var(--pri,#3B82F6)}
+.goals-acts{display:flex;gap:10px;margin-top:14px}
+.goals-acts .btn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.goals-closing-txt{font-size:16.5px;font-weight:700;line-height:1.8;margin:0 0 18px;color:var(--ink)}
+
+.guide-intro{font-size:14px;line-height:1.75;color:var(--muted);margin:0}
+.guide-sec{margin-bottom:12px}
+.guide-sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  cursor:pointer;user-select:none;
+}
+.guide-sec-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--ink)}
+.guide-num{
+  width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;flex:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+}
+.guide-sec.done .guide-num{background:var(--pri,#3B82F6);border-color:var(--pri,#3B82F6);color:#fff}
+.guide-sec.locked{opacity:.6}
+.guide-sec.locked .guide-sec-head{cursor:default}
+.guide-sec-body{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:none}
+.guide-sec.open .guide-sec-body{display:block}
+.guide-text{font-size:14px;line-height:1.8;color:var(--ink);white-space:pre-line;margin:0 0 14px}
+.guide-booklets-lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.guide-booklets{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.guide-booklet{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+  font-size:13.5px;font-weight:600;color:var(--ink);
+}
+.guide-soon{
+  display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+  color:var(--muted);white-space:nowrap;flex:none;
+}
+.guide-soon svg{width:13px;height:13px}
+.settings-subtle-btn{
+  background:none;border:none;padding:4px 0;margin-top:10px;
+  color:var(--muted);font-family:inherit;font-size:12px;cursor:pointer;
+  text-decoration:underline;display:inline-block;
+}
+.goals-ans-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.goals-ans-item:last-child{border-bottom:none}
+.goals-ans-q{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;line-height:1.5}
+.goals-ans-a{font-size:14px;color:var(--ink);line-height:1.65;white-space:pre-wrap}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2664,8 +2730,26 @@ body.dark .study-compare-suggest{
     </div>
 
     <div class="card">
-      <p class="small muted" style="margin:0">إتقان — 603 بطاقة من كتيّب «أهم 645 كلمة»، مع إمكانية إضافة كلماتك. الأصوات الأساسية مأخوذة من التسجيل المرفق بنفس الصوت واللهجة.</p>
+      <div class="row" style="padding-top:0;border-top:none">
+        <span class="rl"><span data-ico="book"></span>كيف يعمل التطبيق؟</span>
+        <button class="btn soft sm" id="btnGotoGuide">عرض الدليل</button>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">إتقان — 603 بطاقة من كتيّب «أهم 645 كلمة»، مع إمكانية إضافة كلماتك. الأصوات الأساسية مأخوذة من التسجيل المرفق بنفس الصوت واللهجة.</p>
+      <button type="button" class="settings-subtle-btn" id="btnMyGoalsAnswers">إجاباتي عند البداية</button>
     </div>
+  </section>
+
+  <!-- HOW IT WORKS GUIDE -->
+  <section class="view" id="v-guide">
+    <div class="study-top">
+      <button class="iconbtn" id="guideBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">كيف يعمل التطبيق؟</div>
+      <span class="num" id="guideProgressText">1 / 4</span>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <p class="guide-intro">تركز هذه المجموعة على 4 أقسام رئيسية، قسمان يختصان باللغة نفسها وقسمان آخران متعلقان بك أنت. (اتبع الخطوات بالترتيب ولا تتجاوز خطوة أخرى دون أن تنتهي منها بشكل كامل)</p>
+    </div>
+    <div id="guideSections"></div>
   </section>
 
 </main>
@@ -2715,6 +2799,38 @@ body.dark .study-compare-suggest{
       </ol>
     </div>
     <div class="acts"><button class="btn pri" style="flex:1" id="iosClose">تمام</button></div>
+  </div>
+</div>
+
+<div id="goalsOverlay" role="dialog" aria-modal="true" aria-label="تحديد الأهداف">
+  <div class="goals-wrap">
+    <p class="goals-quote">إنسان بلا هدف كـ السفينة بلا دفّة، كلاهما سيصير حطامًا للصخور..</p>
+    <div class="goals-prog" id="goalsProgWrap">
+      <div class="goals-prog-bar"><div class="goals-prog-fill" id="goalsProgFill"></div></div>
+      <span class="goals-step-lbl" id="goalsStepLbl">1 / 7</span>
+    </div>
+    <div class="card" id="goalsQuestionCard" style="padding:20px">
+      <h2 class="goals-q" id="goalsQuestionText"></h2>
+      <textarea class="goals-ta" id="goalsInput" rows="4" placeholder="اكتب إجابتك بصدق ووضوح..."></textarea>
+      <div class="goals-acts">
+        <button type="button" class="btn soft" id="goalsPrevBtn" style="display:none">السابق</button>
+        <button type="button" class="btn pri" id="goalsNextBtn" style="flex:1" disabled>التالي</button>
+      </div>
+    </div>
+    <div class="card" id="goalsClosingCard" style="padding:22px;display:none">
+      <p class="goals-closing-txt">وتذكّر، إنما الإجابة على هذه الأسئلة هي مجرد تجهيز العتاد، فأنت لم تبدأ بعد..</p>
+      <button type="button" class="btn pri" id="goalsStartBtn" style="width:100%">ابدأ</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="goalsAnswersSheet">
+  <div class="panel" style="max-height:85vh;overflow-y:auto">
+    <div class="pbody">
+      <h3>إجاباتي عند البداية</h3>
+      <div id="goalsAnswersBody"></div>
+    </div>
+    <div class="acts"><button type="button" class="btn pri" style="flex:1" id="goalsAnswersClose">إغلاق</button></div>
   </div>
 </div>
 
@@ -3103,6 +3219,7 @@ const I = {
   empty:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M9 15h6"/></svg>',
   shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
   flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 4 5 5.5 5 9a5 5 0 0 1-10 0c0-1.5.6-2.6 1.5-3.5C9 9 10 9.5 10 11c0-3 2-4.5 2-9z"/></svg>',
   compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/><path d="M3 8V3h5"/><path d="M3 3l6 6"/><path d="M16 21h5v-5"/><path d="M15 15l6 6"/></svg>',
   install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><path d="M10.5 18.5h3"/></svg>'
@@ -3295,13 +3412,30 @@ function migrate(s){
   if(typeof s.rpIndex!=='number') s.rpIndex=0;
   if(typeof s.doneToday!=='number') s.doneToday=0;
   if(!s.compareStats || typeof s.compareStats!=='object' || Array.isArray(s.compareStats)) s.compareStats={};
+  if(!s.goals || typeof s.goals!=='object' || Array.isArray(s.goals)){
+    s.goals={skipped:true, completed_at:null, answers:[]};
+  }else{
+    if(typeof s.goals.skipped!=='boolean') s.goals.skipped=false;
+    if(s.goals.completed_at===undefined) s.goals.completed_at=null;
+    if(!Array.isArray(s.goals.answers)) s.goals.answers=[];
+  }
+  if(typeof s.guideStep!=='number' || s.guideStep<0) s.guideStep=0;
   return s;
 }
 function load(){
   let s=null;
-  try{ s=canStore?JSON.parse(localStorage.getItem(KEY)||'null'):memStore; }catch(e){ s=null; }
+  let hadSaved=false;
+  try{
+    const raw=canStore?localStorage.getItem(KEY):memStore;
+    hadSaved=!!raw;
+    s=canStore?JSON.parse(raw||'null'):memStore;
+  }catch(e){ s=null; }
+  const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{}};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  if(hadSaved && !hadGoals && canStore){
+    try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
+  }
   return s;
 }
 let S=load();
@@ -3660,7 +3794,7 @@ function show(v, opts){
     catFilter = opts.catFilter;
   }
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : v);
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : v));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
@@ -3672,6 +3806,7 @@ function show(v, opts){
   if(v==='browse'){ renderList(); }
   if(v==='categories'){ renderCategories(); }
   if(v==='settings'){ renderSettings(); }
+  if(v==='guide'){ renderGuide(); }
 }
 
 /* ---------- home ---------- */
@@ -5133,6 +5268,185 @@ function renderSettings(){
   loadVoices();
 }
 
+/* ---------- goals onboarding & how-it-works guide ---------- */
+const GOALS_QUESTIONS = [
+  'لماذا أريد تحقيق هذا الهدف.',
+  'ما المستوى الذي أريد الوصول إليه، ومتى؟',
+  'أعندي وقت متاح له؟',
+  'ما درجة أولوية هذا الهدف مقارنةً بالأهداف الأخرى؟',
+  'هل تتوفر العوامل المساعدة / ظروفي مناسبة للبدء؟',
+  'ألدي حافز «حقيقي» يجعلني أستمر؟',
+  'هل أنا صادق مع نفسي كفاية لتحقيق هذا الهدف، ومستعد لدفع الثمن من وقت ومال ومجهود وصبر، هل جاهز للمشقة والملل؟'
+];
+
+const GUIDE_SECTIONS = [
+  {
+    title: '1. جزء الإنتاجية (كيف تحصل أعلى إنتاجية وبأقل مجهود)',
+    text: 'واحدة من أكبر العقبات التي من المحتمل أن تواجهك أثناء المذاكرة هي إحساسك بأنك لا تنجز، تظل تدرس لوقت كثير، ولكن في نهاية اليوم تجد نفسك لم تنجز ما كنت تريده. مجهود كبير مقابل إنجاز بسيط = معادلة خاسرة.\nأما المعادلة الرابحة = أقل مجهود بأعلى إنتاجية ممكنة، وهذا ما ستتعلمه في هذا القسم. بالإضافة لجزء مهم جدًا عن كيفية بناء العادات (إذا أتقنت بناء العادات = سيكون نجاحك مسألة وقت فقط).\nاقرأ (كتيب عمل لا أعذار - كتيب العادات - كتيب التسويف).',
+    booklets: ['كتيب عمل لا أعذار', 'كتيب العادات', 'كتيب التسويف']
+  },
+  {
+    title: '2. أساليب وطرق تعلم اللغات (بدون تلك الخطوة من الصعب أن تتعلم الإنجليزية)',
+    text: 'متعددي اللغات أو ما يُطلق عليهم الـ (polyglots) وهم أشهر ناس تتحدث اللغات في العالم، أتقنوا ست وسبع لغات وأحيانًا عشرة، نشروا كتب ومحاضرات عديدة عن كيفية تعلم اللغات، مثل كتاب Master english fast و The linguist وغيرهم الكثير.\nقم بقراءة ( بداخل عقل متعددي اللغات - ازاي تتعلم انجليزي زي م اتعلمت عربي - أشهر 15 خرافات تمنعك من إتقان الإنجليزية - ازاي تتعلم انجليزي زي الاطفال - كتيب ذاكرة ضد النسيان).\n\nإحصائياً: 70% من الأشخاص الذين أهملوا "أساليب وطرق تعلم اللغات" لم يتعلموا اللغة إلى الان، كن مختلفاً عنهم وانضم إلي نادي الـ 30%.',
+    booklets: ['بداخل عقل متعددي اللغات', 'ازاي تتعلم انجليزي زي م اتعلمت عربي', 'أشهر 15 خرافات تمنعك من إتقان الإنجليزية', 'ازاي تتعلم انجليزي زي الاطفال', 'كتيب ذاكرة ضد النسيان']
+  },
+  {
+    title: '3. مواد مذاكرة اللغة ذاتها',
+    text: 'بعدما تنتهي من الخطوات السابقة، ستنتقل إلى عملية المذاكرة نفسها وهنا ينقسم الأمر إلى شقين:\nكتاب أهم 5000 جملة تحتاجهم في الإنجليزية.\nمواد خطة الـ 300 يوم.\nحتى تعرف كيفية مذاكرتهم ستقرأ كتيب (خريطة اللغة الإنجليزية) وستجد فيه خطة المذاكرة بشكل مفصل، بحيث تكون جاهزاً للتطبيق مباشرة.',
+    booklets: ['كتاب أهم 5000 جملة تحتاجهم في الإنجليزية', 'مواد خطة الـ 300 يوم', 'خريطة اللغة الإنجليزية']
+  },
+  {
+    title: '4. المهارات الشخصية الحياتية (مهارات مضاعفة الأرباح)',
+    text: 'انت بنسبة كبيرة تتعلم اللغة لكي تستخدمها في قطاع الأعمال (عالم التجارة والوظائف والعمل الحر) هذا العالم الواسع يحتاج إلى مهارات من نوع خاص، وأنا كنت حريص على تعليمك تلك المهارات لتنطلق بكل قوة.\nلابد أن تستوعب أن المهارات الشخصية الحياتية هي التي ستقودك إلى مضاعفة أرباحك المالية، كما أن الفرق الجوهري بين أي اثنين في قطاع الأعمال، هو في مدى إتقانهم للمهارات الشخصية والحياتية.\nاقرأ (51 قانون لا يقبل الجدل في التفاوض - مقابلة عمل بلا أخطاء).',
+    booklets: ['51 قانون لا يقبل الجدل في التفاوض', 'مقابلة عمل بلا أخطاء']
+  }
+];
+
+let goalsStep = 0;
+let goalsDraft = [];
+
+function needsGoalsOnboarding(){
+  return !S.goals || (!S.goals.skipped && !S.goals.completed_at);
+}
+
+function renderGoalsStep(){
+  const total = GOALS_QUESTIONS.length;
+  const qCard = $('#goalsQuestionCard');
+  const cCard = $('#goalsClosingCard');
+  const progWrap = $('#goalsProgWrap');
+  if(goalsStep < total){
+    progWrap.style.display = 'flex';
+    qCard.style.display = 'block';
+    cCard.style.display = 'none';
+    $('#goalsStepLbl').textContent = (goalsStep + 1) + ' / ' + total;
+    $('#goalsProgFill').style.width = Math.round(((goalsStep + 1) / total) * 100) + '%';
+    $('#goalsQuestionText').textContent = GOALS_QUESTIONS[goalsStep];
+    const inp = $('#goalsInput');
+    inp.value = goalsDraft[goalsStep] || '';
+    $('#goalsPrevBtn').style.display = goalsStep > 0 ? 'inline-flex' : 'none';
+    $('#goalsNextBtn').disabled = !inp.value.trim();
+    setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 50);
+  }else{
+    progWrap.style.display = 'flex';
+    $('#goalsStepLbl').textContent = total + ' / ' + total;
+    $('#goalsProgFill').style.width = '100%';
+    qCard.style.display = 'none';
+    cCard.style.display = 'block';
+  }
+}
+
+function openGoalsOnboarding(){
+  goalsStep = 0;
+  goalsDraft = GOALS_QUESTIONS.map((_, i) => (S.goals && Array.isArray(S.goals.answers) && S.goals.answers[i]) ? S.goals.answers[i] : '');
+  renderGoalsStep();
+  $('#goalsOverlay').classList.add('on');
+}
+
+function openGoalsAnswers(){
+  const body = $('#goalsAnswersBody');
+  const g = S.goals || {};
+  if(g.skipped || !g.completed_at || !Array.isArray(g.answers) || !g.answers.length){
+    body.innerHTML = '<p class="small muted" style="margin:8px 0">لم تسجل إجابات عند البداية</p>';
+  }else{
+    body.innerHTML = GOALS_QUESTIONS.map((q, i) =>
+      '<div class="goals-ans-item">'
+      + '<div class="goals-ans-q">' + (i + 1) + '. ' + esc(q) + '</div>'
+      + '<div class="goals-ans-a">' + esc(g.answers[i] || '') + '</div>'
+      + '</div>'
+    ).join('');
+  }
+  $('#goalsAnswersSheet').classList.add('on');
+}
+
+let guideOpenIdx = 0;
+function renderGuide(){
+  const step = Math.min(Math.max(S.guideStep || 0, 0), GUIDE_SECTIONS.length);
+  if(guideOpenIdx >= GUIDE_SECTIONS.length || guideOpenIdx > step) guideOpenIdx = Math.min(step, GUIDE_SECTIONS.length - 1);
+  $('#guideProgressText').textContent = Math.min(step + 1, GUIDE_SECTIONS.length) + ' / ' + GUIDE_SECTIONS.length;
+  const wrap = $('#guideSections');
+  wrap.innerHTML = GUIDE_SECTIONS.map((sec, idx) => {
+    const isDone = idx < step;
+    const isLocked = idx > step;
+    const isOpen = !isLocked && idx === guideOpenIdx;
+    const cls = 'card guide-sec' + (isDone ? ' done' : '') + (isLocked ? ' locked' : '') + (isOpen ? ' open' : '');
+    const statusIcon = isDone
+      ? '<span style="color:var(--pri,#3B82F6);display:inline-flex;width:18px;height:18px">' + I.check + '</span>'
+      : (isLocked ? '<span style="color:var(--muted);display:inline-flex;width:16px;height:16px">' + I.lock + '</span>' : '');
+    const bookletsHtml = sec.booklets.map(b =>
+      '<div class="guide-booklet"><span>' + esc(b) + '</span><span class="guide-soon">' + I.lock + ' قريبًا</span></div>'
+    ).join('');
+    const actionHtml = (!isLocked && idx === step && step < GUIDE_SECTIONS.length)
+      ? '<button type="button" class="btn pri" style="width:100%" data-guide-next="' + idx + '">'
+        + (idx === GUIDE_SECTIONS.length - 1 ? 'أتممت القراءة' : 'فهمت، انتقل للقسم التالي')
+        + '</button>'
+      : '';
+    return '<div class="' + cls + '" data-guide-idx="' + idx + '">'
+      + '<div class="guide-sec-head">'
+      + '<div class="guide-sec-title"><span class="guide-num">' + (isDone ? I.check : (idx + 1)) + '</span><span>' + esc(sec.title) + '</span></div>'
+      + statusIcon
+      + '</div>'
+      + '<div class="guide-sec-body">'
+      + '<p class="guide-text">' + esc(sec.text) + '</p>'
+      + '<div class="guide-booklets-lbl">الكتيّبات المرفقة في هذا القسم:</div>'
+      + '<div class="guide-booklets">' + bookletsHtml + '</div>'
+      + actionHtml
+      + '</div>'
+      + '</div>';
+  }).join('');
+
+  wrap.querySelectorAll('.guide-sec-head').forEach(h => {
+    h.onclick = () => {
+      const idx = +h.parentElement.dataset.guideIdx;
+      const curStep = Math.min(Math.max(S.guideStep || 0, 0), GUIDE_SECTIONS.length);
+      if(idx > curStep) return;
+      guideOpenIdx = (guideOpenIdx === idx) ? -1 : idx;
+      renderGuide();
+    };
+  });
+  wrap.querySelectorAll('[data-guide-next]').forEach(b => {
+    b.onclick = () => {
+      const idx = +b.dataset.guideNext;
+      if((S.guideStep || 0) <= idx){
+        S.guideStep = idx + 1;
+        save();
+      }
+      guideOpenIdx = idx + 1 < GUIDE_SECTIONS.length ? idx + 1 : idx;
+      renderGuide();
+    };
+  });
+}
+
+$('#goalsInput').addEventListener('input', e => {
+  const val = e.target.value;
+  goalsDraft[goalsStep] = val;
+  $('#goalsNextBtn').disabled = !val.trim();
+});
+$('#goalsPrevBtn').onclick = () => {
+  if(goalsStep > 0){ goalsStep--; renderGoalsStep(); }
+};
+$('#goalsNextBtn').onclick = () => {
+  const val = $('#goalsInput').value.trim();
+  if(!val) return;
+  goalsDraft[goalsStep] = val;
+  goalsStep++;
+  renderGoalsStep();
+};
+$('#goalsStartBtn').onclick = () => {
+  S.goals = {
+    skipped: false,
+    completed_at: new Date().toISOString(),
+    answers: goalsDraft.slice(0, GOALS_QUESTIONS.length).map(x => (x || '').trim())
+  };
+  try{ canStore ? localStorage.setItem(KEY, JSON.stringify(S)) : (memStore = S); }catch(e){}
+  save();
+  $('#goalsOverlay').classList.remove('on');
+};
+$('#btnMyGoalsAnswers').onclick = openGoalsAnswers;
+$('#goalsAnswersClose').onclick = () => $('#goalsAnswersSheet').classList.remove('on');
+$('#goalsAnswersSheet').addEventListener('click', e => { if(e.target.id === 'goalsAnswersSheet') $('#goalsAnswersSheet').classList.remove('on'); });
+$('#btnGotoGuide').onclick = () => { guideOpenIdx = Math.min(S.guideStep || 0, GUIDE_SECTIONS.length - 1); show('guide'); };
+$('#guideBack').onclick = () => show('settings');
+
 /* ---------- toast ---------- */
 let toastT=null;
 function toast(msg){
@@ -5372,8 +5686,10 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,rpIndex:0,custom:[],compareStats:{}};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
+  openGoalsOnboarding();
 };
 $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
 document.addEventListener('keydown',e=>{
@@ -5438,6 +5754,7 @@ applyTheme(currentTheme());
 loadVoices();
 if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{ loadVoices(); };
 renderHome();
+if(needsGoalsOnboarding()) openGoalsOnboarding();
 requestAnimationFrame(movePill);
 window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
