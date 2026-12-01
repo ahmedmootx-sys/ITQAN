@@ -1992,6 +1992,170 @@ main {
   }
 }
 
+/* ============ compare mode ============ */
+#v-compare.on{display:flex;flex-direction:column;gap:12px}
+.cmp-head-title{flex:1;font-size:15px;font-weight:800;color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-pair-nav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 12px;
+  margin-bottom:0;
+}
+.cmp-pair-nav select{
+  flex:1;
+  min-width:0;
+  font-family:var(--en);
+  font-size:13px;
+  font-weight:700;
+  padding:8px 10px;
+}
+.cmp-pair-nav .btn{padding:8px 11px;min-height:36px;flex-shrink:0}
+#compareArea{display:flex;flex-direction:column;gap:12px}
+.cmp-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;
+  width:100%;
+  box-sizing:border-box;
+  align-items:stretch;
+}
+.cmp-grid .study-wrap{margin:0;min-width:0;width:100%}
+.cmp-grid .card3d{height:auto;min-height:282px;width:100%}
+.cmp-grid .card3d.flipped .face.front{pointer-events:none}
+.cmp-grid .card3d:not(.flipped) .face.back{pointer-events:none}
+.cmp-grid .face{
+  padding:46px 10px 30px;
+  border-radius:22px;
+  min-height:282px;
+  box-sizing:border-box;
+  width:100%;
+}
+.cmp-grid .badge{top:11px;inset-inline-start:10px;font-size:10px;padding:3px 8px}
+.cmp-grid .mini-robot{top:8px;inset-inline-end:8px;width:36px;height:36px}
+.cmp-grid .word{font-size:clamp(20px,5.2vw,30px);letter-spacing:-.4px}
+.cmp-grid .word.long{font-size:clamp(16px,4.2vw,22px)}
+.cmp-grid .hint{font-size:11.5px;margin-top:4px}
+.cmp-grid .meaning{font-size:clamp(17px,4.6vw,23px);line-height:1.3}
+.cmp-grid .pdfnote{font-size:11px}
+.cmp-grid .audio-row{gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.cmp-grid .playbtn{width:46px;height:46px}
+.cmp-grid .playbtn svg{width:20px;height:20px}
+.cmp-grid .slowbtn{height:34px;padding:0 10px;font-size:11px}
+.cmp-grid .sep{margin:10px 0}
+.cmp-grid .meta{bottom:9px;font-size:10px;padding:0 8px}
+.cmp-input{
+  margin-top:12px;
+  text-align:center;
+  font-size:15px;
+  padding:9px 10px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  background:var(--bg);
+  color:var(--ink);
+}
+.cmp-verdict{font-size:12.5px;font-weight:700;margin-bottom:4px;line-height:1.4}
+.cmp-quiz-card{margin-bottom:0;text-align:center;padding:18px 14px;position:relative}
+.cmp-quiz-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cmp-quiz-head h3{margin:0;font-size:15.5px;font-weight:800;color:var(--ink)}
+.cmp-quiz-stat{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.cmp-quiz-choices{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:10px;
+  margin-top:14px;
+}
+.cmp-choice-btn{
+  min-height:68px;
+  padding:12px 8px;
+  border-radius:16px;
+  border:1.5px solid var(--line-strong);
+  background:var(--bg);
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  cursor:pointer;
+  transition:transform .15s var(--ease),border-color .2s,background .2s,box-shadow .2s;
+  box-shadow:var(--shadow-sm);
+  min-width:0;
+}
+.cmp-choice-btn:hover{border-color:var(--orange)}
+.cmp-choice-btn:active{transform:scale(.96)}
+.cmp-choice-btn .en-lbl{font-family:var(--en);font-size:clamp(18px,5vw,24px);font-weight:800;direction:ltr;word-break:break-word}
+.cmp-choice-btn .ar-lbl{font-size:12px;color:var(--muted);font-weight:600}
+.cmp-choice-btn.is-correct{background:var(--green-soft);border-color:var(--ok);color:var(--green-ink)}
+.cmp-choice-btn.is-correct .ar-lbl{color:var(--green-ink)}
+.cmp-choice-btn.is-wrong{background:var(--red-soft);border-color:var(--again);color:#DC2626}
+.cmp-choice-btn.is-wrong .ar-lbl{color:#DC2626}
+.cmp-quiz-feedback{margin-top:12px;font-size:13.5px;font-weight:700;line-height:1.5}
+.cmp-quiz-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+/* Browse & Study compare integration */
+.btn-word-act.act-compare{
+  background:rgba(99,102,241,0.08);
+  border-color:rgba(99,102,241,0.28);
+  color:#4F46E5;
+}
+.btn-word-act.act-compare:hover{
+  background:rgba(99,102,241,0.18);
+  border-color:#4F46E5;
+  color:#4338CA;
+}
+body.dark .btn-word-act.act-compare{
+  background:rgba(129,140,248,0.16);
+  border-color:rgba(129,140,248,0.36);
+  color:#A5B4FC;
+}
+body.dark .btn-word-act.act-compare:hover{
+  background:rgba(129,140,248,0.26);
+  color:#C7D2FE;
+}
+.browse-compare-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  margin-bottom:10px;
+  border-radius:14px;
+  background:rgba(99,102,241,0.07);
+  border:1px solid rgba(99,102,241,0.2);
+}
+body.dark .browse-compare-bar{
+  background:rgba(99,102,241,0.14);
+  border-color:rgba(129,140,248,0.28);
+}
+.study-compare-suggest{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 12px;
+  margin-bottom:10px;
+  border-radius:14px;
+  background:rgba(99,102,241,0.08);
+  border:1px solid rgba(99,102,241,0.24);
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+body.dark .study-compare-suggest{
+  background:rgba(129,140,248,0.15);
+  border-color:rgba(129,140,248,0.32);
+}
+@media (max-width: 420px) {
+  .cmp-grid{gap:7px}
+  .cmp-grid .face{padding:42px 7px 26px;min-height:262px}
+  .cmp-grid .card3d{min-height:262px}
+  .cmp-input{font-size:14px;padding:8px 6px}
+}
+
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2135,6 +2299,21 @@ main {
     <div id="studyArea"></div>
   </section>
 
+  <!-- COMPARE -->
+  <section class="view" id="v-compare">
+    <div class="study-top">
+      <button class="iconbtn" id="compareBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">قارن بين النطقين</div>
+      <span class="num" id="compareNum">1/1</span>
+    </div>
+    <div class="cmp-pair-nav card" id="cmpPairNav">
+      <button class="btn soft sm" id="cmpPrevBtn" type="button" aria-label="الزوج السابق"></button>
+      <select id="cmpPairSelect" aria-label="اختر زوج كلمات للمقارنة" dir="ltr"></select>
+      <button class="btn soft sm" id="cmpNextBtn" type="button" aria-label="الزوج التالي"></button>
+    </div>
+    <div id="compareArea"></div>
+  </section>
+
   <!-- REPEAT -->
   <section class="view" id="v-repeat">
     <div id="repeatArea"></div>
@@ -2183,7 +2362,12 @@ main {
       <button class="chip" data-f="new">جديدة</button>
       <button class="chip" data-f="due">مستحقة</button>
       <button class="chip" data-f="mature">متقنة</button>
+      <button class="chip" data-f="confusable">متشابهة النطق</button>
       <button class="chip" data-f="mine">كلماتي</button>
+    </div>
+    <div class="browse-compare-bar" id="browseCompareBar">
+      <span class="small" style="font-weight:700;color:var(--ink)" id="browseCompareTxt">تدرّب على التمييز السمعي بين الكلمات المتشابهة</span>
+      <button class="btn sm pri" id="btnOpenCompareMode" type="button" style="flex-shrink:0"><span data-ico="compare"></span> وضع قارن</button>
     </div>
     <div class="small muted" id="browseCount" style="margin-bottom:8px"></div>
     <div class="list" id="browseList"></div>
@@ -2433,6 +2617,81 @@ const KEY='itqan_v1';
 const STEPS=[1,10], RELEARN=[10], GRAD=1, EASYIVL=4, LEARN_AHEAD=20*MIN;
 const BASE_COUNT = WORDS_RAW.length;
 
+// قائمة مقترحة من الذكاء الاصطناعي، تحتاج مراجعة بشرية (لغوية) قبل الاعتماد النهائي.
+const CONFUSABLE_PAIRS = [
+  { idA: 33, idB: 21 },   // Bed / Bad
+  { idA: 377, idB: 366 }, // Pen / Pain
+  { idA: 150, idB: 259 }, // Eat / It
+  { idA: 393, idB: 403 }, // Pool / Pull
+  { idA: 194, idB: 195 }, // Food / Foot
+  { idA: 482, idB: 475 }, // Soup / Soap
+  { idA: 245, idB: 230 }, // Hot / Hat
+  { idA: 75, idB: 115 },  // Cat / Cut
+  { idA: 281, idB: 287 }, // Left / Lift
+  { idA: 234, idB: 224 }, // Hear / Hair
+  { idA: 43, idB: 30 },   // Bird / Beard
+  { idA: 565, idB: 593 }, // Walk / Work
+  { idA: 449, idB: 452 }, // Shirt / Short
+  { idA: 530, idB: 547 }, // Three / Tree
+  { idA: 455, idB: 523 }, // Sick / Thick
+  { idA: 524, idB: 525 }, // Thin / Think
+  { idA: 211, idB: 218 }, // Glass / Grass
+  { idA: 397, idB: 388 }, // Pray / Play
+  { idA: 297, idB: 296 }, // Lose / Loose
+  { idA: 415, idB: 408 }, // Rice / Race
+  { idA: 121, idB: 122 }, // Dead / Deaf
+  { idA: 330, idB: 329 }, // Mouth / Mouse
+  { idA: 243, idB: 248 }, // Horse / House
+  { idA: 91, idB: 294 },  // Clock / Lock
+  { idA: 472, idB: 473 }, // Smell / Smile
+  { idA: 569, idB: 570 }, // Wash / Watch
+  { idA: 582, idB: 583 }, // White / Wide
+  { idA: 585, idB: 586 }, // Win / Wind
+  { idA: 95, idB: 97 },   // Coat / Cold
+  { idA: 67, idB: 55 },   // Buy / Boy
+  { idA: 25, idB: 37 },   // Band / Bend
+  { idA: 420, idB: 422 }, // Roof / Root
+  { idA: 563, idB: 571 }, // Waiter / Water
+  { idA: 597, idB: 147 }, // Year / Ear
+  { idA: 527, idB: 528 }, // Thirteen / Thirty
+  { idA: 201, idB: 199 }, // Fourteen / Forty
+  { idA: 179, idB: 181 }, // Fifteen / Fifty
+  { idA: 464, idB: 465 }  // Sixteen / Sixty
+];
+
+const CONFUSABLE_ID_MAP = (() => {
+  const m = new Map();
+  CONFUSABLE_PAIRS.forEach((p, idx) => {
+    [p.idA, p.idB].forEach(id => {
+      if (!m.has(id)) m.set(id, []);
+      m.get(id).push(idx);
+    });
+  });
+  return m;
+})();
+
+function pairKeyOf(pair){
+  if(!pair) return '';
+  return Math.min(pair.idA, pair.idB) + '_' + Math.max(pair.idA, pair.idB);
+}
+
+function findConfusablePairIndex(idA, idB){
+  const list = CONFUSABLE_ID_MAP.get(idA);
+  if(!list) return -1;
+  for(let i = 0; i < list.length; i++){
+    const idx = list[i];
+    const p = CONFUSABLE_PAIRS[idx];
+    if((p.idA === idA && p.idB === idB) || (p.idA === idB && p.idB === idA)) return idx;
+  }
+  return -1;
+}
+
+function getConfusablePairIndexForWord(w){
+  if(!w || !w.base) return -1;
+  const list = CONFUSABLE_ID_MAP.get(w.id);
+  return (list && list.length) ? list[0] : -1;
+}
+
 /* ---------- icons ---------- */
 const I = {
   bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
@@ -2478,6 +2737,7 @@ const I = {
   shuffle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>',
   list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg>',
   flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 4 5 5.5 5 9a5 5 0 0 1-10 0c0-1.5.6-2.6 1.5-3.5C9 9 10 9.5 10 11c0-3 2-4.5 2-9z"/></svg>',
+  compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/><path d="M3 8V3h5"/><path d="M3 3l6 6"/><path d="M16 21h5v-5"/><path d="M15 15l6 6"/></svg>',
   install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><path d="M10.5 18.5h3"/></svg>'
 };
 const BOT_POSES = {
@@ -2667,13 +2927,14 @@ function migrate(s){
   s.custom=s.custom||[];
   if(typeof s.rpIndex!=='number') s.rpIndex=0;
   if(typeof s.doneToday!=='number') s.doneToday=0;
+  if(!s.compareStats || typeof s.compareStats!=='object' || Array.isArray(s.compareStats)) s.compareStats={};
   return s;
 }
 function load(){
   let s=null;
   try{ s=canStore?JSON.parse(localStorage.getItem(KEY)||'null'):memStore; }catch(e){ s=null; }
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[]};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{}};
   return s;
 }
 let S=load();
@@ -2970,11 +3231,13 @@ function movePill(){
 function show(v){
   stopAudio();
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===v?'page':'false'));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : v;
+  $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
   if(v==='study'){ if(cur===null) startStudy(); else renderCard(false); }
+  if(v==='compare'){ if(!compareState) startCompare(0, 'browse', null); else renderCompare(false); }
   if(v==='repeat'){ renderRepeat(); }
   if(v==='mine'){ renderMine(); }
   if(v==='browse'){ renderList(); }
@@ -3115,6 +3378,112 @@ function showPracticeResult(w, r){
   if(eBtn) eBtn.onclick = () => exitWordPractice();
 }
 
+/**
+ * Build reusable 3D flashcard markup shared by Study and Compare views.
+ */
+function buildStudyCardMarkup(w, opts){
+  const o = opts || {};
+  const mode = o.mode || 'read';
+  const isFlipped = !!o.flipped;
+  const typedVal = o.typed || '';
+  const compact = !!o.compact;
+  const badgeHtml = o.badgeHtml || '';
+  const cardId = o.cardId || 'card3d';
+  const inputId = o.inputId || 'typeIn';
+  const playBtnId = o.playBtnId || 'pBtn';
+  const slowBtnId = o.slowBtnId || 'sBtn';
+  const backPlayBtnId = o.backPlayBtnId || 'pBtn2';
+  const backSlowBtnId = o.backSlowBtnId || '';
+  const frontPrompt = o.frontPrompt || 'اكتب الكلمة الإنجليزية التي تسمعها';
+  const isLong = (w.en || '').length > (compact ? 10 : 14);
+  const audioBtns = '<div class="audio-row">'
+    + '<button class="playbtn" id="' + playBtnId + '" type="button" aria-label="استمع للنطق">' + I.volume + '</button>'
+    + '<button class="slowbtn" id="' + slowBtnId + '" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button></div>';
+  const enBlock = '<div class="word ' + (isLong ? 'long' : '') + '">' + esc(w.en) + '</div>'
+    + (w.hint ? '<div class="hint">' + esc(w.hint) + '</div>' : '');
+  const arBlock = '<div class="meaning">' + esc(w.ar) + '</div>'
+    + (w.note ? '<div class="pdfnote">' + esc(w.note) + '</div>' : '');
+
+  let front = '';
+  if(mode === 'read') front = enBlock + audioBtns;
+  else if(mode === 'listen') front = '<div class="muted small">استمع… ما هذه الكلمة؟ وما معناها؟</div>' + audioBtns;
+  else front = '<div class="muted tiny">' + esc(frontPrompt) + '</div>'
+    + '<div class="meaning" style="' + (compact ? 'margin-top:4px' : 'font-size:26px;margin-top:6px') + '">' + esc(w.ar) + '</div>' + audioBtns
+    + '<input id="' + inputId + '" class="en' + (compact ? ' cmp-input' : '') + '" dir="ltr" placeholder="type here…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(typedVal) + '"'
+    + (compact ? '' : ' style="margin-top:14px;text-align:center;font-size:18px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);width:min(100%,320px)"') + '>';
+
+  let back = '';
+  if(isFlipped){
+    let verdict = '';
+    if(mode === 'write'){
+      const ok = checkTyped(typedVal, w);
+      verdict = '<div class="' + (compact ? 'cmp-verdict' : '') + '" style="font-weight:700;color:' + (ok ? 'var(--ok)' : 'var(--again)') + ';margin-bottom:4px">'
+        + (ok ? 'صحيح' : 'الإجابة: ' + esc(w.en)) + '</div>';
+      if(!ok && typedVal) verdict = '<div style="font-size:' + (compact ? '11.5px' : '13px') + ';color:var(--again)">كتبت: ' + esc(typedVal) + '</div>' + verdict;
+    }
+    const enEcho = '<div class="word ' + (isLong ? 'long' : '') + '"'
+      + (compact ? '' : ' style="font-size:' + (mode === 'read' ? '20px' : 'clamp(22px,6vw,30px)') + ';color:' + (mode === 'read' ? 'var(--muted)' : 'var(--ink)') + '"')
+      + '>' + esc(w.en) + '</div>'
+      + (compact && w.hint ? '<div class="hint">' + esc(w.hint) + '</div>' : '');
+    const backAudio = '<div class="audio-row" style="margin-top:' + (compact ? '10px' : '16px') + '">'
+      + '<button class="playbtn" id="' + backPlayBtnId + '" type="button" aria-label="استمع">' + I.volume + '</button>'
+      + (backSlowBtnId ? '<button class="slowbtn" id="' + backSlowBtnId + '" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button>' : '')
+      + '</div>';
+    back = verdict + enEcho + '<div class="sep"></div>' + arBlock + backAudio;
+  }
+
+  const metaFront = o.metaFront || (w.base ? ('كلمة رقم ' + (w.id + 1) + ' من ' + BASE_COUNT + ' · صفحة ' + w.page + ' في الكتيب') : 'من كلماتك · ' + esc(w.ar));
+  const metaBack = o.metaBack || (w.base ? ('صفحة ' + w.page) : 'من كلماتك');
+  const frontBot = botPoses(mode === 'listen' ? 'thinking' : 'reading', ['reading', 'thinking']);
+  const backBot = mode === 'write'
+    ? (checkTyped(typedVal, w) ? botPoses('excited', ['excited', 'crying']) : botPoses('crying', ['crying', 'excited']))
+    : botPoses('explaining', ['explaining', 'reading', 'excited', 'dizzy', 'shrug', 'determined', 'crying', 'trophy']);
+
+  return '<div class="study-wrap"><div class="card3d' + (isFlipped ? ' flipped' : '') + '" id="' + cardId + '">'
+    + '<div class="face front">' + badgeHtml + '<div class="mini-robot">' + frontBot + '</div>' + front
+    + '<div class="meta">' + metaFront + '</div></div>'
+    + '<div class="face back">' + badgeHtml + '<div class="mini-robot">' + backBot + '</div>' + back
+    + '<div class="meta">' + metaBack + '</div></div>'
+    + '</div></div>';
+}
+
+/**
+ * Read-only peek of the next queued index in sequential Study mode without mutating S.
+ */
+function peekNextStudyIndex(excludeUid){
+  if(S.settings.order === 'random') return null;
+  const now = Date.now(), eod = endOfDay();
+  let learnNow = null, learnAhead = null, review = null, fresh = null;
+  for(let i = 0; i < WORDS.length; i++){
+    if(WORDS[i].uid === excludeUid) continue;
+    const c = card(WORDS[i].uid);
+    if(c.type === 'learning' || c.type === 'relearning'){
+      if(c.due <= now){ if(learnNow === null || c.due < card(WORDS[learnNow].uid).due) learnNow = i; }
+      else if(c.due <= now + LEARN_AHEAD){ if(learnAhead === null || c.due < card(WORDS[learnAhead].uid).due) learnAhead = i; }
+    } else if(c.type === 'review' && c.due <= eod){ if(review === null || c.due < card(WORDS[review].uid).due) review = i; }
+    else if(c.type === 'new' && fresh === null) fresh = i;
+  }
+  if(learnNow !== null) return learnNow;
+  const curCard = excludeUid ? card(excludeUid) : null;
+  const revLeft = S.settings.revPerDay - S.revToday;
+  const newLeft = (S.settings.newPerDay - S.newToday) - (curCard && curCard.type === 'new' ? 1 : 0);
+  const canRev = review !== null && revLeft > 0;
+  const canNew = fresh !== null && newLeft > 0;
+  if(learnAhead !== null && (canRev || !canNew)) return learnAhead;
+  if(canRev) return review;
+  if(canNew) return fresh;
+  return null;
+}
+
+function findNextStudyConfusablePair(w){
+  if(practiceState || !w || !w.base) return null;
+  const nextIdx = peekNextStudyIndex(w.uid);
+  if(nextIdx === null || !WORDS[nextIdx] || !WORDS[nextIdx].base) return null;
+  const pairIndex = findConfusablePairIndex(w.id, WORDS[nextIdx].id);
+  if(pairIndex === -1) return null;
+  return { pairIndex, partner: WORDS[nextIdx] };
+}
+
 function renderCard(autoplay){
   const A=$('#studyArea');
   const c=counts(); const total=c.nw+c.learn+c.rev;
@@ -3131,42 +3500,14 @@ function renderCard(autoplay){
     return;
   }
   const w=WORDS[cur], st=card(w.uid), mode=S.settings.mode;
-  const isLong=(w.en||'').length>14;
-  const audioBtns='<div class="audio-row">'
-    +'<button class="playbtn" id="pBtn" aria-label="استمع للنطق">'+I.volume+'</button>'
-    +'<button class="slowbtn" id="sBtn" aria-label="نطق بطيء" dir="ltr">'+I.snail+' 0.7×</button></div>';
-  const enBlock='<div class="word '+(isLong?'long':'')+'">'+esc(w.en)+'</div>'
-    +(w.hint?'<div class="hint">'+esc(w.hint)+'</div>':'');
-  const arBlock='<div class="meaning">'+esc(w.ar)+'</div>'
-    +(w.note?'<div class="pdfnote">'+esc(w.note)+'</div>':'');
+  const cmpMatch = findNextStudyConfusablePair(w);
+  const suggestHtml = cmpMatch
+    ? '<div class="study-compare-suggest"><span>التالية متشابهة النطق: <b class="en" dir="ltr">' + esc(cmpMatch.partner.en) + '</b></span>'
+      + '<button class="btn sm pri" id="studyCompareBtn" type="button">' + I.compare + ' قارنهما</button></div>'
+    : '';
 
-  let front='';
-  if(mode==='read') front=enBlock+audioBtns;
-  else if(mode==='listen') front='<div class="muted small">استمع… ما هذه الكلمة؟ وما معناها؟</div>'+audioBtns;
-  else front='<div class="muted tiny">اكتب الكلمة الإنجليزية التي تسمعها</div>'
-    +'<div class="meaning" style="font-size:26px;margin-top:6px">'+esc(w.ar)+'</div>'+audioBtns
-    +'<input id="typeIn" class="en" dir="ltr" placeholder="type here…" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(typed)+'" style="margin-top:14px;text-align:center;font-size:18px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);width:min(100%,320px)">';
-
-  let back='';
-  if(flipped){
-    let verdict='';
-    if(mode==='write'){
-      const ok=checkTyped(typed,w);
-      verdict='<div style="font-weight:700;color:'+(ok?'var(--ok)':'var(--again)')+';margin-bottom:4px">'
-        +(ok?'صحيح':'الإجابة: '+esc(w.en))+'</div>';
-      if(!ok&&typed) verdict='<div style="font-size:13px;color:var(--again)">كتبت: '+esc(typed)+'</div>'+verdict;
-    }
-    const enEcho='<div class="word '+(isLong?'long':'')+'" style="font-size:'+(mode==='read'?'20px':'clamp(22px,6vw,30px)')+';color:'+(mode==='read'?'var(--muted)':'var(--ink)')+'">'+esc(w.en)+'</div>';
-    back=verdict+enEcho+'<div class="sep"></div>'+arBlock
-      +'<div class="audio-row" style="margin-top:16px"><button class="playbtn" id="pBtn2" aria-label="استمع">'+I.volume+'</button></div>';
-  }
-
-  A.innerHTML='<div class="study-wrap"><div class="card3d'+(flipped?' flipped':'')+'" id="card3d">'
-    +'<div class="face front">'+badgeOf(st,w)+'<div class="mini-robot" onclick="pulseBot(this,\'bounce-pop\')">'+botPoses(mode==='listen'?'thinking':'reading', ['reading', 'thinking'])+'</div>'+front
-    +'<div class="meta">'+(w.base?('كلمة رقم '+(w.id+1)+' من '+BASE_COUNT+' · صفحة '+w.page+' في الكتيب'):'من كلماتك · '+esc(w.ar))+'</div></div>'
-    +'<div class="face back">'+badgeOf(st,w)+'<div class="mini-robot" onclick="pulseBot(this,\'bounce-pop\')">'+(mode==='write'?(checkTyped(typed,w)?botPoses('excited',['excited','crying']):botPoses('crying',['crying','excited'])):botPoses('explaining',['explaining','reading','excited','dizzy','shrug','determined','crying','trophy']))+'</div>'+back
-    +'<div class="meta">'+(w.base?('صفحة '+w.page):'من كلماتك')+'</div></div>'
-    +'</div></div>'
+  A.innerHTML=suggestHtml
+    +buildStudyCardMarkup(w, { mode, flipped, typed, badgeHtml: badgeOf(st, w) })
     +(flipped
       ?'<div class="grades on">'
         +[[1,'مرة أخرى'],[2,'صعب'],[3,'جيد'],[4,'سهل']].map(([r,t])=>'<button class="grade g'+r+'" data-r="'+r+'">'+t+'<small>'+preview(w,r)+'</small></button>').join('')
@@ -3174,6 +3515,9 @@ function renderCard(autoplay){
       :'<div class="study-actions"><button class="btn cta block lg" id="flipBtn">'+(mode==='write'?'تحقّق واقلب':'اقلب البطاقة')+'</button></div>')
     +'<div class="kbd">المسافة = قلب / جيد · 1-4 = تقييم · R = استماع · S = بطيء</div>';
 
+  A.querySelectorAll('.mini-robot').forEach(bot => { bot.onclick = () => pulseBot(bot, 'bounce-pop'); });
+  const scb=$('#studyCompareBtn');
+  if(scb && cmpMatch) scb.onclick=()=>startCompare(cmpMatch.pairIndex, 'study', { uidA: w.uid, uidB: cmpMatch.partner.uid });
   const p=$('#pBtn'); if(p) p.onclick=e=>{e.stopPropagation(); playWord(w,false,p);};
   const p2=$('#pBtn2'); if(p2) p2.onclick=e=>{e.stopPropagation(); playWord(w,false,p2);};
   const s=$('#sBtn'); if(s) s.onclick=e=>{e.stopPropagation(); playWord(w,true,s);};
@@ -3196,14 +3540,13 @@ function flip(){
   renderCard(false);
   if(S.settings.autoBack||S.settings.mode!=='read') playWord(w,false,$('#pBtn2'));
 }
-function answer(r){
-  if(!flipped||cur===null) return;
-  const w=WORDS[cur], prev=JSON.parse(JSON.stringify(card(w.uid)));
+function recordCardRating(w, r, trackUndo){
+  const prev=JSON.parse(JSON.stringify(card(w.uid)));
   S.lastStudiedUid=w.uid;
   const now=Date.now();
   const nc=nextState(prev,r,now);
   setCard(w.uid,nc);
-  undoStack.push({uid:w.uid,prev,cur});
+  if(trackUndo) undoStack.push({uid:w.uid,prev,cur});
   rollDay();
   S.doneToday=(S.doneToday||0)+1;
   const _t=today();
@@ -3215,8 +3558,12 @@ function answer(r){
     S.streak.last=_t;
   }
   if(prev.type==='new') S.newToday++;
-  if(nc.type==='review'){} // counted on pick
   save();
+}
+function answer(r){
+  if(!flipped||cur===null) return;
+  const w=WORDS[cur];
+  recordCardRating(w, r, true);
   const robot = $('#card3d .face.back .mini-robot') || $('#card3d .mini-robot');
   if(robot){
     if(r === 1){
@@ -3273,6 +3620,273 @@ function undo(){
   cur=u.cur; flipped=false; typed='';
   renderCard(false);
   toast('تم التراجع');
+}
+
+/* ---------- compare ---------- */
+let compareState = null;
+
+function startCompare(pairIndex, returnView, fromStudyPair){
+  if(!CONFUSABLE_PAIRS.length) return;
+  const total = CONFUSABLE_PAIRS.length;
+  const idx = ((Number(pairIndex) || 0) % total + total) % total;
+  const pair = CONFUSABLE_PAIRS[idx];
+  let idA = pair.idA, idB = pair.idB;
+  if(fromStudyPair){
+    const wa = byUid(fromStudyPair.uidA), wb = byUid(fromStudyPair.uidB);
+    if(wa && wb && wa.base && wb.base){ idA = wa.id; idB = wb.id; }
+  }
+  compareState = {
+    pairIndex: idx,
+    idA,
+    idB,
+    returnView: returnView || 'browse',
+    fromStudyPair: fromStudyPair || null,
+    flipped: false,
+    typedA: '',
+    typedB: '',
+    quizTarget: null,
+    quizChoice: null
+  };
+  show('compare');
+}
+
+function exitCompare(){
+  const backTo = (compareState && compareState.returnView) || 'browse';
+  compareState = null;
+  show(backTo);
+}
+
+function flipCompare(){
+  if(!compareState || compareState.flipped) return;
+  compareState.flipped = true;
+  compareState.quizTarget = Math.random() < 0.5 ? 'A' : 'B';
+  compareState.quizChoice = null;
+  renderCompare(true);
+}
+
+function bindCompareAudioButtons(wA, wB){
+  const bindings = [
+    ['#cmpPlayA', wA, false],
+    ['#cmpSlowA', wA, true],
+    ['#cmpPlayB', wB, false],
+    ['#cmpSlowB', wB, true],
+    ['#cmpPlayBackA', wA, false],
+    ['#cmpSlowBackA', wA, true],
+    ['#cmpPlayBackB', wB, false],
+    ['#cmpSlowBackB', wB, true]
+  ];
+  bindings.forEach(([sel, word, isSlow]) => {
+    const btn = $(sel);
+    if(btn) btn.onclick = e => { e.stopPropagation(); playWord(word, isSlow, btn); };
+  });
+}
+
+function renderCompareQuiz(wA, wB, autoplayQuiz){
+  const mount = $('#cmpQuizMount');
+  if(!mount || !compareState || !compareState.flipped) return;
+  if(!compareState.quizTarget) compareState.quizTarget = Math.random() < 0.5 ? 'A' : 'B';
+
+  const pair = CONFUSABLE_PAIRS[compareState.pairIndex];
+  const key = pairKeyOf(pair);
+  const st = (S.compareStats && S.compareStats[key]) || { attempts: 0, correct: 0 };
+  const targetSide = compareState.quizTarget;
+  const targetWord = targetSide === 'A' ? wA : wB;
+  const choice = compareState.quizChoice;
+  const answered = choice !== null;
+  const isCorrect = answered && choice === targetSide;
+
+  const choiceBtnHtml = (side, w) => {
+    let cls = 'cmp-choice-btn';
+    if(answered){
+      if(side === targetSide) cls += ' is-correct';
+      else if(side === choice) cls += ' is-wrong';
+    }
+    return '<button class="' + cls + '" id="cmpChoice' + side + '" type="button"' + (answered ? ' disabled' : '') + '>'
+      + '<span class="en-lbl" dir="ltr">' + esc(w.en) + '</span>'
+      + (answered ? '<span class="ar-lbl">' + esc(w.ar) + '</span>' : '')
+      + '</button>';
+  };
+
+  let feedbackHtml = '';
+  if(answered){
+    feedbackHtml = '<div class="cmp-quiz-feedback" style="color:' + (isCorrect ? 'var(--ok)' : 'var(--again)') + '">'
+      + (isCorrect
+        ? 'أحسنت! استمعت وميّزت كلمة «' + esc(targetWord.en) + '» بنجاح 🎉'
+        : 'الإجابة الصحيحة هي «' + esc(targetWord.en) + '» (' + esc(targetWord.ar) + ') — استمع للفارق مرة أخرى.')
+      + '</div>';
+  }
+
+  const actionsHtml = answered
+    ? '<div class="cmp-quiz-actions">'
+      + '<button class="btn soft sm" id="cmpQuizRetry" type="button">' + I.shuffle + ' جولة أخرى</button>'
+      + '<button class="btn pri sm" id="cmpQuizNextPair" type="button">الزوج التالي ' + I['chev-left'] + '</button>'
+      + (compareState.fromStudyPair
+        ? '<button class="btn cta sm" id="cmpApproveStudy" type="button">' + I.check + ' اعتماد مراجعة الزوجين (جيد)</button>'
+          + '<button class="btn soft sm" id="cmpReturnStudy" type="button">العودة للمراجعة</button>'
+        : '')
+      + '</div>'
+    : '';
+
+  mount.innerHTML = '<div class="card cmp-quiz-card" id="cmpQuizCard">'
+    + '<div class="cmp-quiz-head"><h3>اختبار التمييز النهائي</h3>'
+    + '<span class="cmp-quiz-stat">التمييز: ' + st.correct + ' / ' + st.attempts + '</span></div>'
+    + '<p class="muted small" style="margin:0">يُشغَّل صوت إحدى الكلمتين عشوائيًا — استمع واختر الكلمة الصحيحة:</p>'
+    + '<div class="audio-row" style="justify-content:center;margin-top:14px">'
+    + '<button class="playbtn" id="cmpQuizPlay" type="button" aria-label="استمع لصوت الاختبار">' + I.volume + '</button>'
+    + '<button class="slowbtn" id="cmpQuizSlow" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button>'
+    + '</div>'
+    + '<div class="cmp-quiz-choices">' + choiceBtnHtml('A', wA) + choiceBtnHtml('B', wB) + '</div>'
+    + feedbackHtml
+    + actionsHtml
+    + '</div>';
+
+  const qp = $('#cmpQuizPlay'), qs = $('#cmpQuizSlow');
+  if(qp) qp.onclick = () => playWord(targetWord, false, qp);
+  if(qs) qs.onclick = () => playWord(targetWord, true, qs);
+
+  if(!answered){
+    ['A', 'B'].forEach(side => {
+      const btn = $('#cmpChoice' + side);
+      if(!btn) return;
+      btn.onclick = () => {
+        if(!compareState || compareState.quizChoice !== null) return;
+        compareState.quizChoice = side;
+        S.compareStats = S.compareStats || {};
+        const prevSt = S.compareStats[key] || { attempts: 0, correct: 0, lastAt: 0 };
+        prevSt.attempts = (prevSt.attempts || 0) + 1;
+        if(side === targetSide) prevSt.correct = (prevSt.correct || 0) + 1;
+        prevSt.lastAt = Date.now();
+        S.compareStats[key] = prevSt;
+        save();
+        renderCompareQuiz(wA, wB, false);
+        if(side === targetSide){
+          const qCard = $('#cmpQuizCard');
+          if(qCard) triggerConfetti(qCard);
+        }
+      };
+    });
+  } else {
+    const retryBtn = $('#cmpQuizRetry');
+    if(retryBtn) retryBtn.onclick = () => {
+      if(!compareState) return;
+      compareState.quizTarget = Math.random() < 0.5 ? 'A' : 'B';
+      compareState.quizChoice = null;
+      renderCompareQuiz(wA, wB, true);
+    };
+    const nextPairBtn = $('#cmpQuizNextPair');
+    if(nextPairBtn) nextPairBtn.onclick = () => {
+      if(!compareState) return;
+      startCompare(compareState.pairIndex + 1, compareState.returnView, null);
+    };
+    const approveBtn = $('#cmpApproveStudy');
+    if(approveBtn) approveBtn.onclick = () => {
+      recordCardRating(wA, 3, false);
+      recordCardRating(wB, 3, false);
+      cur = null;
+      toast('تم اعتماد مراجعة الزوجين والانتقال للتالي');
+      exitCompare();
+    };
+    const retBtn = $('#cmpReturnStudy');
+    if(retBtn) retBtn.onclick = () => exitCompare();
+  }
+
+  if(autoplayQuiz){
+    setTimeout(() => {
+      if(compareState && compareState.flipped && $('#v-compare').classList.contains('on')){
+        playWord(targetWord, false, $('#cmpQuizPlay'));
+      }
+    }, 320);
+  }
+}
+
+function renderCompare(autoplayQuiz){
+  if(!compareState) return;
+  const idx = compareState.pairIndex;
+  const wA = WORDS[compareState.idA], wB = WORDS[compareState.idB];
+  if(!wA || !wB) return;
+
+  $('#compareNum').innerHTML = '<span dir="ltr">' + (idx + 1) + '/' + CONFUSABLE_PAIRS.length + '</span>';
+  const prevBtn = $('#cmpPrevBtn'), nextBtn = $('#cmpNextBtn'), sel = $('#cmpPairSelect'), backBtn = $('#compareBack');
+  if(prevBtn){
+    prevBtn.innerHTML = I['chev-right'];
+    prevBtn.onclick = () => startCompare(idx - 1, compareState.returnView, null);
+  }
+  if(nextBtn){
+    nextBtn.innerHTML = I['chev-left'];
+    nextBtn.onclick = () => startCompare(idx + 1, compareState.returnView, null);
+  }
+  if(backBtn) backBtn.onclick = () => exitCompare();
+  if(sel){
+    sel.innerHTML = CONFUSABLE_PAIRS.map((p, i) => {
+      const wa = WORDS[p.idA], wb = WORDS[p.idB];
+      const st = S.compareStats && S.compareStats[pairKeyOf(p)];
+      const mark = (st && st.correct > 0) ? ' ✓' : '';
+      return '<option value="' + i + '"' + (i === idx ? ' selected' : '') + '>'
+        + (i + 1) + '. ' + esc(wa ? wa.en : p.idA) + ' ↔ ' + esc(wb ? wb.en : p.idB) + mark + '</option>';
+    }).join('');
+    sel.onchange = e => startCompare(+e.target.value, compareState.returnView, null);
+  }
+
+  const A = $('#compareArea');
+  if(!A) return;
+  const cardAHtml = buildStudyCardMarkup(wA, {
+    mode: 'write',
+    compact: true,
+    flipped: compareState.flipped,
+    typed: compareState.typedA,
+    cardId: 'cmpCardA',
+    inputId: 'cmpInA',
+    playBtnId: 'cmpPlayA',
+    slowBtnId: 'cmpSlowA',
+    backPlayBtnId: 'cmpPlayBackA',
+    backSlowBtnId: 'cmpSlowBackA',
+    frontPrompt: 'اسمع واكتب الكلمة',
+    badgeHtml: '<span class="badge">الكلمة ١</span>',
+    metaFront: 'كلمة رقم ' + (wA.id + 1),
+    metaBack: 'صفحة ' + wA.page
+  });
+  const cardBHtml = buildStudyCardMarkup(wB, {
+    mode: 'write',
+    compact: true,
+    flipped: compareState.flipped,
+    typed: compareState.typedB,
+    cardId: 'cmpCardB',
+    inputId: 'cmpInB',
+    playBtnId: 'cmpPlayB',
+    slowBtnId: 'cmpSlowB',
+    backPlayBtnId: 'cmpPlayBackB',
+    backSlowBtnId: 'cmpSlowBackB',
+    frontPrompt: 'اسمع واكتب الكلمة',
+    badgeHtml: '<span class="badge rev">الكلمة ٢</span>',
+    metaFront: 'كلمة رقم ' + (wB.id + 1),
+    metaBack: 'صفحة ' + wB.page
+  });
+
+  A.innerHTML = '<div class="cmp-grid">' + cardAHtml + cardBHtml + '</div>'
+    + (compareState.flipped
+      ? '<div id="cmpQuizMount"></div>'
+      : '<div class="study-actions" style="margin-top:4px"><button class="btn cta block lg" id="cmpFlipBtn" type="button">تحقّق واقلب البطاقتين</button></div>');
+
+  A.querySelectorAll('.mini-robot').forEach(bot => { bot.onclick = () => pulseBot(bot, 'bounce-pop'); });
+  bindCompareAudioButtons(wA, wB);
+
+  const inA = $('#cmpInA'), inB = $('#cmpInB'), fb = $('#cmpFlipBtn');
+  if(inA && !compareState.flipped){
+    inA.oninput = e => { if(compareState) compareState.typedA = e.target.value; };
+    inA.onkeydown = e => {
+      if(e.key === 'Enter'){ e.preventDefault(); if(inB) inB.focus(); }
+      e.stopPropagation();
+    };
+  }
+  if(inB && !compareState.flipped){
+    inB.oninput = e => { if(compareState) compareState.typedB = e.target.value; };
+    inB.onkeydown = e => {
+      if(e.key === 'Enter'){ e.preventDefault(); flipCompare(); }
+      e.stopPropagation();
+    };
+  }
+  if(fb) fb.onclick = flipCompare;
+  if(compareState.flipped) renderCompareQuiz(wA, wB, !!autoplayQuiz);
 }
 
 /* ---------- repeat ---------- */
@@ -3580,6 +4194,7 @@ function getBrowseFiltered(){
     if(filter === 'new' && st !== 'new') return false;
     if(filter === 'due' && !(st === 'learn' || (st === 'review' && card(w.uid).due <= now))) return false;
     if(filter === 'mature' && st !== 'mature') return false;
+    if(filter === 'confusable' && getConfusablePairIndexForWord(w) === -1) return false;
     if(filter === 'mine' && w.base) return false;
     if(!q) return true;
     const s = q.toLowerCase().trim();
@@ -3589,6 +4204,7 @@ function getBrowseFiltered(){
 
 function createWordCard(w, lastUid){
   const isLast = (w.uid === lastUid);
+  const cmpIdx = getConfusablePairIndexForWord(w);
   const el = document.createElement('div');
   el.className = 'item word-card' + (isLast ? ' is-last-stopped' : '');
   el.setAttribute('data-uid', w.uid);
@@ -3599,6 +4215,7 @@ function createWordCard(w, lastUid){
     + '</div>'
     + '<div class="word-actions">'
     + '<button class="snd-btn-green" data-play="' + w.uid + '" aria-label="استمع للنطق" title="استمع للنطق">' + I.volume + '</button>'
+    + (cmpIdx >= 0 ? '<button class="btn-word-act act-compare" data-compare="' + cmpIdx + '" aria-label="قارن النطق" title="قارن مع كلمة متشابهة النطق">' + I.compare + '</button>' : '')
     + '<button class="btn-word-act act-listen" data-practice-listen="' + w.uid + '" aria-label="تدرب استماعاً" title="تدرب استماعاً">' + I.headphones + '</button>'
     + '<button class="btn-word-act act-write" data-practice-write="' + w.uid + '" aria-label="تدرب كتابة" title="تدرب كتابة">' + I.pencil + '</button>'
     + '<button class="btn-word-act act-pin' + (isLast ? ' pinned' : '') + '" data-pin="' + w.uid + '" aria-label="نقطة توقف" title="' + (isLast ? 'نقطة توقفك الحالية' : 'تثبيت كنقطة توقف') + '">' + (isLast ? I.pinned : I.pin) + '</button>'
@@ -3607,6 +4224,8 @@ function createWordCard(w, lastUid){
     + '</div>';
 
   el.querySelector('[data-play]').onclick = e => { e.stopPropagation(); playWord(w, false, e.currentTarget); };
+  const cmpBtn = el.querySelector('[data-compare]');
+  if(cmpBtn) cmpBtn.onclick = e => { e.stopPropagation(); startCompare(+cmpBtn.dataset.compare, 'browse', null); };
   el.querySelector('[data-practice-listen]').onclick = e => { e.stopPropagation(); startWordPractice(w.uid, 'listen', 'browse'); };
   el.querySelector('[data-practice-write]').onclick = e => { e.stopPropagation(); startWordPractice(w.uid, 'write', 'browse'); };
   el.querySelector('[data-pin]').onclick = e => { e.stopPropagation(); setLastStudiedWord(w.uid); };
@@ -4244,6 +4863,14 @@ const bjl = $('#btnJumpToLast'); if(bjl) bjl.onclick = () => jumpToLastStudiedWo
 const bpn = $('#btnPracticeNext'); if(bpn) bpn.onclick = () => practiceNextBatch(5);
 const bhj = $('#btnHomeJumpToWord'); if(bhj) bhj.onclick = () => jumpToLastStudiedWord();
 const bhp = $('#btnHomePracticeBatch'); if(bhp) bhp.onclick = () => practiceNextBatch(5);
+const bocm = $('#btnOpenCompareMode');
+if(bocm) bocm.onclick = () => {
+  const items = filter === 'confusable' ? getBrowseFiltered() : [];
+  const firstIdx = items.length ? Math.max(0, getConfusablePairIndexForWord(items[0])) : 0;
+  startCompare(firstIdx, 'browse', null);
+};
+const bct = $('#browseCompareTxt');
+if(bct) bct.textContent = 'تدرّب على التمييز السمعي بين ' + CONFUSABLE_PAIRS.length + ' زوجًا متشابه النطق';
 
 // Debounced search
 let searchDebounceTimer = null;
@@ -4270,7 +4897,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,rpIndex:0,custom:[]};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,rpIndex:0,custom:[],compareStats:{}};
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
 };
 $('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
@@ -4341,7 +4968,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,playWord,addCustom,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,playWord,addCustom,startCompare,player,voices:()=>voices};
 })();
 </script>
 </body>
