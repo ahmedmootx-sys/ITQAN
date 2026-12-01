@@ -518,10 +518,21 @@ html[data-theme="dark"] .mode[aria-pressed="true"] b{color:var(--orange)}
 .pstats span:nth-child(2):before{background:var(--amber)}
 .pstats span:nth-child(3):before{background:var(--green)}
 .pstats span:nth-child(4):before{background:var(--navy-2)}
-.streakline{display:flex;align-items:center;gap:14px;margin-top:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
-.streakline span{display:inline-flex;align-items:center;gap:6px}
-.streakline svg{width:16px;height:16px;color:var(--orange)}
+.streakline{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin:12px 0 14px;padding:10px 12px;border-radius:14px;
+  background:var(--bg);border:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);text-align:start;
+  transition:border-color .18s var(--ease),background .18s var(--ease),transform .12s var(--ease);
+}
+.streakline:hover{border-color:var(--orange);background:var(--surface)}
+.streakline:active{transform:scale(.99)}
+.streak-metrics{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;min-width:0}
+.streak-metrics>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.streakline svg{width:16px;height:16px;color:var(--orange);flex:none}
 .streakline b{color:var(--ink);font-family:var(--en);font-weight:800}
+.streak-go{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--orange-ink);white-space:nowrap;flex-shrink:0}
+.streak-go svg{width:15px;height:15px;color:var(--orange)}
 
 .how{
   display:flex;
@@ -2376,6 +2387,94 @@ body.dark .study-compare-suggest{
 .goals-ans-item:last-child{border-bottom:none}
 .goals-ans-q{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:4px;line-height:1.5}
 .goals-ans-a{font-size:14px;color:var(--ink);line-height:1.65;white-space:pre-wrap}
+
+/* ============ learning path ============ */
+#v-path .study-top{margin-bottom:12px}
+.lpath-streak-pill{order:0;margin-inline-start:0;flex-shrink:0}
+.lpath-streak-pill svg{width:15px;height:15px;color:var(--orange)}
+.lpath-status{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;margin-bottom:16px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  font-size:13px;color:var(--muted);
+}
+.lpath-status b{color:var(--ink);font-weight:800}
+.lpath-status-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;
+}
+.lpath-status-tag.done{background:var(--green-soft);color:var(--green-ink)}
+.lpath-status-tag.todo{background:var(--orange-soft);color:var(--orange-ink)}
+.lpath-status-tag svg{width:13px;height:13px}
+.lpath-older{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:0 auto 12px;padding:5px 12px;width:fit-content;
+  border-radius:999px;background:var(--green-soft);color:var(--green-ink);
+  font-size:12px;font-weight:700;
+}
+.lpath-older svg{width:14px;height:14px}
+.lpath-canvas{position:relative;width:100%;max-width:320px;margin:0 auto}
+.lpath-svg{position:absolute;top:0;left:50%;transform:translateX(-50%);width:320px;pointer-events:none;overflow:visible}
+.lpath-seg-done{fill:none;stroke:var(--green);stroke-width:4;stroke-linecap:round;opacity:.72}
+.lpath-seg-next{fill:none;stroke:var(--orange);stroke-width:4;stroke-linecap:round;opacity:.85}
+.lpath-seg-lock{fill:none;stroke:var(--line-strong);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:6 7}
+.lpath-node-wrap{
+  position:absolute;width:124px;margin-left:-62px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transform:translateY(-28px);z-index:2;
+}
+.lpath-node-wrap.is-today{transform:translateY(-32px);z-index:3}
+.lpath-node{
+  width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;position:relative;
+  border:2px solid var(--line-strong);background:var(--surface);color:var(--muted);
+  box-shadow:var(--shadow-sm);
+  transition:transform .16s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease),background .2s var(--ease);
+}
+.lpath-node svg{width:22px;height:22px}
+.lpath-node.is-done{
+  background:var(--green);border-color:var(--green);color:#FFFFFF;
+  box-shadow:0 6px 18px -4px var(--green-glow);cursor:pointer;
+}
+html[data-theme="dark"] .lpath-node.is-done{color:#052E16}
+.lpath-node.is-done:hover{transform:scale(1.06)}
+.lpath-node.is-done:active{transform:scale(.95)}
+.lpath-node.is-today{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,#F97316 0%,#EA580C 100%);
+  border:3px solid var(--surface);color:#FFFFFF;
+  box-shadow:0 0 0 4px var(--orange-soft),0 10px 24px -6px var(--orange-glow);
+  cursor:pointer;
+}
+html[data-theme="dark"] .lpath-node.is-today{
+  background:linear-gradient(135deg,#FB923C 0%,#F97316 100%);color:#0B0F1A;
+}
+.lpath-node.is-today:hover{transform:scale(1.06)}
+.lpath-node.is-today:active{transform:scale(.95)}
+.lpath-node.is-future{opacity:.52;background:var(--surface);border-style:dashed;cursor:default;box-shadow:none}
+.lpath-node.is-future svg{width:18px;height:18px}
+.lpath-lbl{
+  font-size:12px;font-weight:700;color:var(--muted);line-height:1.25;text-align:center;white-space:nowrap;
+  background:var(--bg);padding:2px 9px;border-radius:999px;
+}
+.lpath-node-wrap.is-done .lpath-lbl{color:var(--ink)}
+.lpath-node-wrap.is-today .lpath-lbl{
+  color:var(--orange-ink);font-weight:800;
+  background:color-mix(in srgb,var(--orange) 14%,var(--bg));padding:2px 10px;border-radius:999px;
+}
+.lpath-bot{
+  position:absolute;top:0;left:50%;width:72px;height:72px;margin-left:-36px;
+  z-index:4;cursor:pointer;
+  transition:transform .65s var(--ease);
+  will-change:transform;
+}
+.lpath-bot.no-trans{transition:none !important}
+.lpath-bot .bot-img{width:72px;height:72px}
+.lpath-day-date{font-family:var(--en);font-size:12.5px;font-weight:700;color:var(--muted);margin:-6px 0 14px;display:inline-block}
+.lpath-day-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}
+.lpath-day-stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.lpath-day-stat b{display:block;font-family:var(--en);font-size:22px;font-weight:800;color:var(--ink);line-height:1.2}
+.lpath-day-stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2501,10 +2600,13 @@ body.dark .study-compare-suggest{
     <div class="card">
       <div class="sec"><h2>تقدّمك</h2><span class="small muted" id="progTxt">0 / 603</span></div>
       <div class="progressbar"><i id="progBar" style="width:0"></i></div>
-      <div class="streakline">
-        <span id="streakWrap"></span>
-        <span id="todayReviews"></span>
-      </div>
+      <button type="button" class="streakline streak-entry" id="homePathBtn" aria-label="عرض خارطة التعلّم">
+        <span class="streak-metrics">
+          <span id="streakWrap"></span>
+          <span id="todayReviews"></span>
+        </span>
+        <span class="streak-go">خارطة التعلّم <span data-ico="chev-left"></span></span>
+      </button>
       <div class="pstats">
         <span>لم تبدأ: <b id="sNew">0</b></span>
         <span>قيد التعلّم: <b id="sLearn">0</b></span>
@@ -2752,6 +2854,18 @@ body.dark .study-compare-suggest{
     <div id="guideSections"></div>
   </section>
 
+  <!-- LEARNING PATH -->
+  <section class="view" id="v-path">
+    <div class="study-top">
+      <button class="iconbtn" id="pathBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">خارطة التعلّم</div>
+      <div class="hstat lpath-streak-pill" id="pathStreakPill"></div>
+    </div>
+    <div class="lpath-status" id="pathStatus"></div>
+    <div id="pathOlderWrap"></div>
+    <div class="lpath-canvas" id="pathCanvas"></div>
+  </section>
+
 </main>
 
 <nav class="tabbar" aria-label="التنقل">
@@ -2831,6 +2945,17 @@ body.dark .study-compare-suggest{
       <div id="goalsAnswersBody"></div>
     </div>
     <div class="acts"><button type="button" class="btn pri" style="flex:1" id="goalsAnswersClose">إغلاق</button></div>
+  </div>
+</div>
+
+<div class="sheet" id="pathDaySheet">
+  <div class="panel">
+    <div class="pbody">
+      <h3 id="pathDayTitle">اليوم</h3>
+      <span class="lpath-day-date" id="pathDayDate" dir="ltr"></span>
+      <div id="pathDayBody"></div>
+    </div>
+    <div class="acts"><button type="button" class="btn pri" style="flex:1" id="pathDayClose">إغلاق</button></div>
   </div>
 </div>
 
@@ -3420,6 +3545,17 @@ function migrate(s){
     if(!Array.isArray(s.goals.answers)) s.goals.answers=[];
   }
   if(typeof s.guideStep!=='number' || s.guideStep<0) s.guideStep=0;
+  if(!s.streak || typeof s.streak!=='object' || Array.isArray(s.streak)){
+    s.streak={n:0,last:''};
+  }else{
+    if(typeof s.streak.n!=='number' || s.streak.n<0) s.streak.n=0;
+    if(typeof s.streak.last!=='string') s.streak.last='';
+  }
+  if(!s.dayLog || typeof s.dayLog!=='object' || Array.isArray(s.dayLog)) s.dayLog={};
+  if(typeof s.day==='string' && s.day && ((s.doneToday||0)>0 || (s.newToday||0)>0) && !s.dayLog[s.day]){
+    s.dayLog[s.day]={done:s.doneToday||0,new:s.newToday||0};
+  }
+  if(typeof s.pathBotIdx!=='number' || s.pathBotIdx<1) s.pathBotIdx=null;
   return s;
 }
 function load(){
@@ -3432,7 +3568,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -3447,9 +3583,20 @@ function save(){
     catch(e){ canStore=false; memStore=S; toast('تعذّر الحفظ: مساحة المتصفح ممتلئة'); }
   },120);
 }
-function today(){ const d=new Date(Date.now()-4*3600000); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function dayKeyOffset(offsetDays){ const d=new Date(Date.now()-4*3600000); d.setDate(d.getDate()+(offsetDays||0)); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function today(){ return dayKeyOffset(0); }
 function endOfDay(){ const d=new Date(Date.now()-4*3600000); d.setHours(23,59,59,999); return d.getTime()+4*3600000; }
-function rollDay(){ const t=today(); if(S.day!==t){ S.day=t; S.newToday=0; S.revToday=0; S.doneToday=0; save(); } }
+function rollDay(){
+  const t=today();
+  if(S.day!==t){
+    if(S.day && ((S.doneToday||0)>0 || (S.newToday||0)>0)){
+      S.dayLog=S.dayLog||{};
+      const prev=S.dayLog[S.day]||{done:0,new:0};
+      S.dayLog[S.day]={done:Math.max(prev.done||0,S.doneToday||0),new:Math.max(prev.new||0,S.newToday||0)};
+    }
+    S.day=t; S.newToday=0; S.revToday=0; S.doneToday=0; save();
+  }
+}
 
 /* ---------- words ---------- */
 let WORDS = WORDS_RAW.map((w,i)=>({...w, uid:'w'+i, base:true}));
@@ -3794,11 +3941,12 @@ function show(v, opts){
     catFilter = opts.catFilter;
   }
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : v));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : (v==='path' ? 'home' : v)));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
+  if(v==='path') renderLearningPath();
   if(v==='study'){ if(cur===null) startStudy(); else renderCard(false); }
   if(v==='compare'){ if(!compareState) startCompare(0, 'browse', null); else renderCompare(false); }
   if(v==='repeat'){ renderRepeat(); }
@@ -3807,6 +3955,197 @@ function show(v, opts){
   if(v==='categories'){ renderCategories(); }
   if(v==='settings'){ renderSettings(); }
   if(v==='guide'){ renderGuide(); }
+}
+
+/* ---------- learning path ---------- */
+let studyReturnView = 'home';
+function startDailyStudy(fromView){
+  const i = pickNext();
+  if(i === null){ toast('لا توجد بطاقات مستحقة الآن'); return; }
+  studyReturnView = fromView || 'home';
+  cur = i; flipped = false; typed = '';
+  show('study');
+}
+
+function getLearningPathState(){
+  rollDay();
+  const t = today(), y = dayKeyOffset(-1);
+  const st = S.streak || { n: 0, last: '' };
+  const streakN = Math.max(0, Number(st.n) || 0);
+  const doneToday = st.last === t && streakN > 0;
+  const activeYesterday = st.last === y && streakN > 0;
+  const todayDayNum = doneToday ? streakN : (activeYesterday ? streakN + 1 : 1);
+  const activeStreak = doneToday ? streakN : (activeYesterday ? streakN : 0);
+  const startDay = Math.max(1, todayDayNum - 14);
+  const endDay = Math.max(startDay + 7, todayDayNum + 6);
+  return { t, y, doneToday, activeYesterday, todayDayNum, activeStreak, startDay, endDay };
+}
+
+function pathNodeOffset(dayNum){
+  return Math.round(Math.sin((dayNum - 1) * 0.95) * 46);
+}
+
+function pathBotCoords(dayNum, rowIdx){
+  const ROW_STEP = 98, TOP_PAD = 44;
+  const dx = pathNodeOffset(dayNum);
+  const side = dx >= 0 ? -1 : 1;
+  return { x: dx + side * 78, y: (TOP_PAD + rowIdx * ROW_STEP) - 40 };
+}
+
+function openPathDaySheet(dayNum, dateKey){
+  const titleEl = $('#pathDayTitle');
+  const dateEl = $('#pathDayDate');
+  const bodyEl = $('#pathDayBody');
+  if(!titleEl || !dateEl || !bodyEl) return;
+  titleEl.textContent = 'اليوم ' + dayNum;
+  dateEl.textContent = dateKey || '';
+  const log = (S.dayLog && dateKey && S.dayLog[dateKey]) ? S.dayLog[dateKey] : null;
+  if(log && typeof log.done === 'number' && (log.done > 0 || (log.new || 0) > 0)){
+    bodyEl.innerHTML = '<div class="lpath-day-stats">'
+      + '<div class="lpath-day-stat"><b>' + (log.done || 0) + '</b><span>مراجعات منجزة</span></div>'
+      + '<div class="lpath-day-stat"><b>' + (log.new || 0) + '</b><span>كلمات جديدة</span></div>'
+      + '</div>';
+  }else{
+    bodyEl.innerHTML = '<p class="small muted" style="margin:4px 0 12px;line-height:1.7">يوم مكتمل ضمن سلسلة التعلّم — لا تتوفر تفاصيل مسجلة لعدد الكلمات في هذا اليوم.</p>';
+  }
+  $('#pathDaySheet').classList.add('on');
+}
+
+function renderLearningPath(){
+  const canvas = $('#pathCanvas');
+  const statusEl = $('#pathStatus');
+  const pillEl = $('#pathStreakPill');
+  const olderEl = $('#pathOlderWrap');
+  if(!canvas || !statusEl || !pillEl || !olderEl) return;
+
+  const st = getLearningPathState();
+  const c = counts();
+  const dueNow = c.nw + c.learn + c.rev;
+
+  pillEl.innerHTML = I.flame + ' <b>' + st.activeStreak + '</b> يوم';
+
+  if(st.doneToday){
+    statusEl.innerHTML = '<span>سلسلة نشطة · مراجعات اليوم: <b>' + (S.doneToday || 0) + '</b></span>'
+      + '<span class="lpath-status-tag done">' + I.check + ' أُنجز اليوم</span>';
+  }else{
+    statusEl.innerHTML = '<span>اليوم <b>' + st.todayDayNum + '</b> · بطاقات مستحقة: <b>' + dueNow + '</b></span>'
+      + '<span class="lpath-status-tag todo">' + I.clock + ' بانتظار المراجعة</span>';
+  }
+
+  if(st.startDay > 1){
+    olderEl.innerHTML = '<div class="lpath-older">' + I.check + ' الأيام <span dir="ltr">1–' + (st.startDay - 1) + '</span> مكتملة</div>';
+  }else{
+    olderEl.innerHTML = '';
+  }
+
+  const ROW_STEP = 98, TOP_PAD = 44, BOT_PAD = 58;
+  const days = [];
+  for(let d = st.startDay; d <= st.endDay; d++){
+    const idx = d - st.startDay;
+    const isToday = d === st.todayDayNum;
+    const isDone = d < st.todayDayNum || (isToday && st.doneToday);
+    const isFuture = d > st.todayDayNum;
+    const dateKey = dayKeyOffset(d - st.todayDayNum);
+    const x = 160 + pathNodeOffset(d);
+    const y = TOP_PAD + idx * ROW_STEP;
+    days.push({ d, idx, isToday, isDone, isFuture, dateKey, x, y });
+  }
+  const totalH = TOP_PAD + (days.length - 1) * ROW_STEP + BOT_PAD;
+  canvas.style.height = totalH + 'px';
+
+  const segs = [];
+  for(let i = 0; i < days.length - 1; i++){
+    const a = days[i], b = days[i + 1];
+    const midY = (a.y + b.y) / 2;
+    const pathD = 'M ' + a.x + ' ' + a.y + ' C ' + a.x + ' ' + midY + ', ' + b.x + ' ' + midY + ', ' + b.x + ' ' + b.y;
+    const segCls = b.isDone ? 'lpath-seg-done' : (b.isToday ? 'lpath-seg-next' : 'lpath-seg-lock');
+    segs.push('<path class="' + segCls + '" d="' + pathD + '"/>');
+  }
+
+  const nodesHtml = days.map(item => {
+    const dx = item.x - 160;
+    const wrapCls = 'lpath-node-wrap' + (item.isToday ? ' is-today' : (item.isDone ? ' is-done' : ' is-future'));
+    const btnCls = 'lpath-node' + (item.isToday ? ' is-today' : (item.isDone ? ' is-done' : ' is-future'));
+    const ico = item.isToday ? (item.isDone ? I.check : I.play) : (item.isDone ? I.check : I.lock);
+    const lbl = item.isToday
+      ? (item.isDone ? 'اليوم ' + item.d + ' · أُنجز' : 'اليوم ' + item.d + ' · ابدأ')
+      : ('اليوم ' + item.d);
+    const aria = item.isToday
+      ? 'ابدأ مراجعة اليوم ' + item.d
+      : (item.isDone ? 'ملخص اليوم ' + item.d : 'اليوم ' + item.d + ' مقفل');
+    return '<div class="' + wrapCls + '" style="top:' + item.y + 'px;left:calc(50% + ' + dx + 'px)">'
+      + '<button type="button" class="' + btnCls + '" data-day="' + item.d + '" data-date="' + item.dateKey + '" aria-label="' + esc(aria) + '"'
+      + (item.isFuture ? ' aria-disabled="true"' : '') + '>'
+      + ico
+      + '</button>'
+      + '<span class="lpath-lbl">' + esc(lbl) + '</span>'
+      + '</div>';
+  }).join('');
+
+  const botHtml = '<div class="lpath-bot" id="pathBot" role="button" aria-label="رفيق التعلّم">'
+    + '<div class="bot-img" id="pathBotImg">'
+    + botPoses('determined', ['determined', 'excited', 'trophy', 'fire', 'idle'])
+    + '</div></div>';
+
+  canvas.innerHTML = '<svg class="lpath-svg" viewBox="0 0 320 ' + totalH + '" height="' + totalH + '" aria-hidden="true">'
+    + segs.join('') + '</svg>' + nodesHtml + botHtml;
+
+  const botEl = $('#pathBot');
+  const botImgEl = $('#pathBotImg');
+  const targetEmotion = !dueNow ? 'trophy' : (st.doneToday ? 'excited' : 'determined');
+  if(botEl){
+    setBotEmotion(botEl, targetEmotion);
+    const curRowIdx = st.todayDayNum - st.startDay;
+    const toPos = pathBotCoords(st.todayDayNum, curRowIdx);
+    const prevSaved = (typeof S.pathBotIdx === 'number' && S.pathBotIdx >= 1) ? S.pathBotIdx : null;
+    const canGlideForward = prevSaved !== null && prevSaved < st.todayDayNum;
+    const startAnimDay = canGlideForward ? Math.max(st.startDay, prevSaved) : st.todayDayNum;
+    if(canGlideForward && startAnimDay < st.todayDayNum){
+      const fromPos = pathBotCoords(startAnimDay, startAnimDay - st.startDay);
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + fromPos.x + 'px,' + fromPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          botEl.classList.remove('no-trans');
+          botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+        });
+      });
+    }else{
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      botEl.classList.remove('no-trans');
+    }
+    if(S.pathBotIdx !== st.todayDayNum){
+      S.pathBotIdx = st.todayDayNum;
+      save();
+    }
+    botEl.onclick = () => {
+      if(botImgEl) pulseBot(botImgEl, st.doneToday ? 'celebrate' : 'bounce-pop');
+    };
+  }
+
+  canvas.querySelectorAll('.lpath-node').forEach(btn => {
+    const dayNum = +btn.dataset.day;
+    const dateKey = btn.dataset.date;
+    btn.onclick = () => {
+      if(dayNum === st.todayDayNum){
+        startDailyStudy('path');
+      }else if(dayNum < st.todayDayNum){
+        openPathDaySheet(dayNum, dateKey);
+      }else{
+        toast('هذا اليوم لم يبدأ بعد');
+      }
+    };
+  });
+
+  if(st.todayDayNum - st.startDay >= 5){
+    const todayWrap = canvas.querySelector('.lpath-node-wrap.is-today');
+    if(todayWrap) requestAnimationFrame(() => {
+      try{ todayWrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
+    });
+  }
 }
 
 /* ---------- home ---------- */
@@ -3867,7 +4206,7 @@ function renderHome(){
 
   // streak + today
   const st=S.streak||{n:0,last:''};
-  const yesterday=(()=>{const d=new Date(Date.now()-4*3600000);d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();})();
+  const yesterday=dayKeyOffset(-1);
   const active = st.last===today() || st.last===yesterday;
   $('#streakWrap').innerHTML=I.flame+' سلسلة <b>'+(active?(st.n||0):0)+'</b> يوم';
   $('#todayReviews').innerHTML='مراجعات اليوم <b>'+(S.doneToday||0)+'</b>';
@@ -4117,12 +4456,13 @@ function recordCardRating(w, r, trackUndo){
   const _t=today();
   S.streak=S.streak||{n:0,last:''};
   if(S.streak.last!==_t){
-    const d=new Date(Date.now()-4*3600000); d.setDate(d.getDate()-1);
-    const y=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    const y=dayKeyOffset(-1);
     S.streak.n=(S.streak.last===y)?(S.streak.n||0)+1:1;
     S.streak.last=_t;
   }
   if(prev.type==='new') S.newToday++;
+  S.dayLog=S.dayLog||{};
+  S.dayLog[_t]={done:S.doneToday||0,new:S.newToday||0};
   save();
 }
 function answer(r){
@@ -4181,6 +4521,10 @@ function undo(){
   if(!u){ toast('لا يوجد شيء للتراجع'); return; }
   setCard(u.uid,u.prev);
   if(u.prev.type==='new') S.newToday=Math.max(0,S.newToday-1);
+  if(S.day){
+    S.dayLog=S.dayLog||{};
+    S.dayLog[S.day]={done:S.doneToday||0,new:S.newToday||0};
+  }
   save();
   cur=u.cur; flipped=false; typed='';
   renderCard(false);
@@ -5470,7 +5814,7 @@ function importData(file){
       const s=JSON.parse(r.result);
       if(!s.cards) throw 0;
       S=migrate(s); save(); rebuildWords();
-      renderHome(); renderSettings(); toast('تم الاستيراد');
+      renderHome(); renderSettings(); if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath(); toast('تم الاستيراد');
     }catch(e){ toast('ملف غير صالح'); }
   };
   r.readAsText(file);
@@ -5479,16 +5823,21 @@ function importData(file){
 /* ---------- events ---------- */
 $$('.tab').forEach(t=>t.onclick=()=>{
   if(t.dataset.view==='browse') resetBrowseCategoryFilter(false);
+  if(t.dataset.view==='study') studyReturnView='home';
   show(t.dataset.view);
 });
+const hpb = $('#homePathBtn'); if(hpb) hpb.onclick = () => show('path');
+const pb = $('#pathBack'); if(pb) pb.onclick = () => show('home');
+const pdc = $('#pathDayClose'); if(pdc) pdc.onclick = () => $('#pathDaySheet').classList.remove('on');
+const pds = $('#pathDaySheet'); if(pds) pds.addEventListener('click', e => { if(e.target.id === 'pathDaySheet') pds.classList.remove('on'); });
 const hcb = $('#homeCatBtn'); if(hcb) hcb.onclick = () => openCategories('home');
 const cbbBack = $('#categoriesBack'); if(cbbBack) cbbBack.onclick = () => show(catReturnView || 'home');
 const bbc = $('#btnBrowseCategories'); if(bbc) bbc.onclick = () => openCategories('browse');
 const bbcc = $('#btnBrowseChangeCat'); if(bbcc) bbcc.onclick = () => openCategories('browse');
 const bbcl = $('#btnBrowseClearCat'); if(bbcl) bbcl.onclick = () => resetBrowseCategoryFilter(true);
 $('#btnGotoSettings').onclick=()=>show('settings');
-$('#studyBack').onclick=()=>{ if(practiceState){ exitWordPractice(); } else { show('home'); } };
-$('#startBtn').onclick=()=>{ const i=pickNext(); if(i===null){ toast('لا توجد بطاقات مستحقة الآن'); return; } cur=i; flipped=false; typed=''; show('study'); };
+$('#studyBack').onclick=()=>{ if(practiceState){ exitWordPractice(); } else { show(studyReturnView||'home'); } };
+$('#startBtn').onclick=()=>startDailyStudy('home');
 $$('.mode').forEach(m=>m.onclick=()=>{
   const newMode=m.dataset.mode;
   S.settings.mode=newMode;
@@ -5686,7 +6035,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
