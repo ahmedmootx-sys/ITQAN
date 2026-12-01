@@ -2405,6 +2405,8 @@ body.dark .study-compare-suggest{
 }
 .lpath-status-tag.done{background:var(--green-soft);color:var(--green-ink)}
 .lpath-status-tag.todo{background:var(--orange-soft);color:var(--orange-ink)}
+.lpath-status-tag.reset{background:var(--red-soft);color:#B91C1C}
+html[data-theme="dark"] .lpath-status-tag.reset{color:var(--red)}
 .lpath-status-tag svg{width:13px;height:13px}
 .lpath-older{
   display:flex;align-items:center;justify-content:center;gap:6px;
@@ -3556,6 +3558,21 @@ function migrate(s){
     s.dayLog[s.day]={done:s.doneToday||0,new:s.newToday||0};
   }
   if(typeof s.pathBotIdx!=='number' || s.pathBotIdx<1) s.pathBotIdx=null;
+  if(!s.streakReset || typeof s.streakReset!=='object' || Array.isArray(s.streakReset)){
+    s.streakReset=null;
+  }else{
+    const prevN=Math.max(0, Number(s.streakReset.prev)||0);
+    if(!prevN){ s.streakReset=null; }
+    else{
+      s.streakReset={
+        prev:prevN,
+        fromBotIdx:Math.max(1, Number(s.streakReset.fromBotIdx)||prevN),
+        at:typeof s.streakReset.at==='string'?s.streakReset.at:'',
+        animPending:!!s.streakReset.animPending,
+        homeNotified:!!s.streakReset.homeNotified
+      };
+    }
+  }
   return s;
 }
 function load(){
@@ -3568,7 +3585,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -3587,15 +3604,26 @@ function dayKeyOffset(offsetDays){ const d=new Date(Date.now()-4*3600000); d.set
 function today(){ return dayKeyOffset(0); }
 function endOfDay(){ const d=new Date(Date.now()-4*3600000); d.setHours(23,59,59,999); return d.getTime()+4*3600000; }
 function rollDay(){
-  const t=today();
+  const t=today(), y=dayKeyOffset(-1);
+  let changed=false;
   if(S.day!==t){
     if(S.day && ((S.doneToday||0)>0 || (S.newToday||0)>0)){
       S.dayLog=S.dayLog||{};
       const prev=S.dayLog[S.day]||{done:0,new:0};
       S.dayLog[S.day]={done:Math.max(prev.done||0,S.doneToday||0),new:Math.max(prev.new||0,S.newToday||0)};
     }
-    S.day=t; S.newToday=0; S.revToday=0; S.doneToday=0; save();
+    S.day=t; S.newToday=0; S.revToday=0; S.doneToday=0;
+    changed=true;
   }
+  S.streak=S.streak||{n:0,last:''};
+  if((S.streak.n||0)>0 && S.streak.last!==t && S.streak.last!==y){
+    const prevN=S.streak.n||0;
+    const fromIdx=(typeof S.pathBotIdx==='number' && S.pathBotIdx>=1)?S.pathBotIdx:prevN;
+    S.streakReset={prev:prevN,fromBotIdx:Math.max(1,fromIdx),at:t,animPending:true,homeNotified:false};
+    S.streak={n:0,last:''};
+    changed=true;
+  }
+  if(changed) save();
 }
 
 /* ---------- words ---------- */
@@ -4021,15 +4049,22 @@ function renderLearningPath(){
   const st = getLearningPathState();
   const c = counts();
   const dueNow = c.nw + c.learn + c.rev;
+  const isResetState = !st.doneToday && !!S.streakReset;
 
   pillEl.innerHTML = I.flame + ' <b>' + st.activeStreak + '</b> يوم';
 
   if(st.doneToday){
-    statusEl.innerHTML = '<span>سلسلة نشطة · مراجعات اليوم: <b>' + (S.doneToday || 0) + '</b></span>'
-      + '<span class="lpath-status-tag done">' + I.check + ' أُنجز اليوم</span>';
+    statusEl.innerHTML = dueNow === 0
+      ? '<span>سلسلة نشطة · مراجعات اليوم: <b>' + (S.doneToday || 0) + '</b></span>'
+        + '<span class="lpath-status-tag done">' + I.check + ' أُنجز اليوم</span>'
+      : '<span>اليوم مكتمل · متبقي إضافي: <b>' + dueNow + '</b></span>'
+        + '<span class="lpath-status-tag done">' + I.check + ' أُنجز</span>';
+  }else if(isResetState){
+    statusEl.innerHTML = '<span>تصفّر العداد لغياب يوم · متبقي: <b>' + dueNow + '</b></span>'
+      + '<span class="lpath-status-tag reset">' + I.rotate + ' اليوم 1</span>';
   }else{
-    statusEl.innerHTML = '<span>اليوم <b>' + st.todayDayNum + '</b> · بطاقات مستحقة: <b>' + dueNow + '</b></span>'
-      + '<span class="lpath-status-tag todo">' + I.clock + ' بانتظار المراجعة</span>';
+    statusEl.innerHTML = '<span>اليوم <b>' + st.todayDayNum + '</b> · متبقي لإنهاء اليوم: <b>' + dueNow + '</b></span>'
+      + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
   }
 
   if(st.startDay > 1){
@@ -4068,7 +4103,7 @@ function renderLearningPath(){
     const btnCls = 'lpath-node' + (item.isToday ? ' is-today' : (item.isDone ? ' is-done' : ' is-future'));
     const ico = item.isToday ? (item.isDone ? I.check : I.play) : (item.isDone ? I.check : I.lock);
     const lbl = item.isToday
-      ? (item.isDone ? 'اليوم ' + item.d + ' · أُنجز' : 'اليوم ' + item.d + ' · ابدأ')
+      ? (item.isDone ? 'اليوم ' + item.d + ' · أُنجز' : ((S.doneToday || 0) > 0 ? 'اليوم ' + item.d + ' · أكمل' : 'اليوم ' + item.d + ' · ابدأ'))
       : ('اليوم ' + item.d);
     const aria = item.isToday
       ? 'ابدأ مراجعة اليوم ' + item.d
@@ -4084,7 +4119,7 @@ function renderLearningPath(){
 
   const botHtml = '<div class="lpath-bot" id="pathBot" role="button" aria-label="رفيق التعلّم">'
     + '<div class="bot-img" id="pathBotImg">'
-    + botPoses('determined', ['determined', 'excited', 'trophy', 'fire', 'idle'])
+    + botPoses('determined', ['determined', 'excited', 'trophy', 'fire', 'idle', 'crying'])
     + '</div></div>';
 
   canvas.innerHTML = '<svg class="lpath-svg" viewBox="0 0 320 ' + totalH + '" height="' + totalH + '" aria-hidden="true">'
@@ -4092,15 +4127,19 @@ function renderLearningPath(){
 
   const botEl = $('#pathBot');
   const botImgEl = $('#pathBotImg');
-  const targetEmotion = !dueNow ? 'trophy' : (st.doneToday ? 'excited' : 'determined');
+  const targetEmotion = st.doneToday ? (!dueNow ? 'trophy' : 'excited') : (isResetState ? 'crying' : (!dueNow ? 'trophy' : 'determined'));
   if(botEl){
     setBotEmotion(botEl, targetEmotion);
     const curRowIdx = st.todayDayNum - st.startDay;
     const toPos = pathBotCoords(st.todayDayNum, curRowIdx);
     const prevSaved = (typeof S.pathBotIdx === 'number' && S.pathBotIdx >= 1) ? S.pathBotIdx : null;
-    const canGlideForward = prevSaved !== null && prevSaved < st.todayDayNum;
-    const startAnimDay = canGlideForward ? Math.max(st.startDay, prevSaved) : st.todayDayNum;
-    if(canGlideForward && startAnimDay < st.todayDayNum){
+    const resetFrom = (isResetState && S.streakReset && S.streakReset.animPending)
+      ? Math.min(st.endDay, Math.max(st.todayDayNum, S.streakReset.fromBotIdx || prevSaved || 1))
+      : null;
+    const canGlideForward = !isResetState && prevSaved !== null && prevSaved < st.todayDayNum;
+    const canGlideReset = resetFrom !== null && resetFrom > st.todayDayNum;
+    const startAnimDay = canGlideReset ? resetFrom : (canGlideForward ? Math.max(st.startDay, prevSaved) : st.todayDayNum);
+    if((canGlideForward || canGlideReset) && startAnimDay !== st.todayDayNum){
       const fromPos = pathBotCoords(startAnimDay, startAnimDay - st.startDay);
       botEl.classList.add('no-trans');
       botEl.style.transform = 'translate3d(' + fromPos.x + 'px,' + fromPos.y + 'px,0)';
@@ -4117,10 +4156,16 @@ function renderLearningPath(){
       void botEl.offsetWidth;
       botEl.classList.remove('no-trans');
     }
+    let needSave = false;
     if(S.pathBotIdx !== st.todayDayNum){
       S.pathBotIdx = st.todayDayNum;
-      save();
+      needSave = true;
     }
+    if(S.streakReset && S.streakReset.animPending){
+      S.streakReset.animPending = false;
+      needSave = true;
+    }
+    if(needSave) save();
     botEl.onclick = () => {
       if(botImgEl) pulseBot(botImgEl, st.doneToday ? 'celebrate' : 'bounce-pop');
     };
@@ -4190,6 +4235,12 @@ function renderHome(){
   if(!dueNow){
     setBotEmotion('#homeBot', 'trophy');
     say('أحسنت! أنهيت مراجعتك');
+  } else if(S.streakReset && !S.streakReset.homeNotified){
+    S.streakReset.homeNotified = true;
+    save();
+    setBotEmotion('#homeBot', 'crying');
+    say('تغيّبت عن يوم — تصفّر العداد لنبدأ من جديد');
+    toast('تم تصفير عداد التقدّم لغياب يوم');
   } else {
     applyModeBot(S.settings.mode || 'read', false);
   }
@@ -4444,25 +4495,40 @@ function flip(){
   renderCard(false);
   if(S.settings.autoBack||S.settings.mode!=='read') playWord(w,false,$('#pBtn2'));
 }
+function syncDailyCompletion(){
+  rollDay();
+  const c=counts();
+  const dueLeft=c.nw+c.learn+c.rev;
+  const _t=today();
+  if(dueLeft===0 && (S.doneToday||0)>0){
+    S.streak=S.streak||{n:0,last:''};
+    if(S.streak.last!==_t){
+      const y=dayKeyOffset(-1);
+      S.streak.n=(S.streak.last===y)?(S.streak.n||0)+1:1;
+      S.streak.last=_t;
+    }
+    S.streakReset=null;
+    save();
+    return true;
+  }
+  return false;
+}
 function recordCardRating(w, r, trackUndo){
+  rollDay();
   const prev=JSON.parse(JSON.stringify(card(w.uid)));
+  const prevStreak=S.streak?{n:S.streak.n||0,last:S.streak.last||''}:{n:0,last:''};
+  const prevReset=S.streakReset?Object.assign({},S.streakReset):null;
+  const prevDay=today();
   S.lastStudiedUid=w.uid;
   const now=Date.now();
   const nc=nextState(prev,r,now);
   setCard(w.uid,nc);
-  if(trackUndo) undoStack.push({uid:w.uid,prev,cur});
-  rollDay();
+  if(trackUndo) undoStack.push({uid:w.uid,prev,cur,prevStreak,prevReset,day:prevDay});
   S.doneToday=(S.doneToday||0)+1;
-  const _t=today();
-  S.streak=S.streak||{n:0,last:''};
-  if(S.streak.last!==_t){
-    const y=dayKeyOffset(-1);
-    S.streak.n=(S.streak.last===y)?(S.streak.n||0)+1:1;
-    S.streak.last=_t;
-  }
   if(prev.type==='new') S.newToday++;
   S.dayLog=S.dayLog||{};
-  S.dayLog[_t]={done:S.doneToday||0,new:S.newToday||0};
+  S.dayLog[prevDay]={done:S.doneToday||0,new:S.newToday||0};
+  syncDailyCompletion();
   save();
 }
 function answer(r){
@@ -4520,7 +4586,12 @@ function undo(){
   const u=undoStack.pop();
   if(!u){ toast('لا يوجد شيء للتراجع'); return; }
   setCard(u.uid,u.prev);
-  if(u.prev.type==='new') S.newToday=Math.max(0,S.newToday-1);
+  if(u.day===today()){
+    if(u.prev.type==='new') S.newToday=Math.max(0,(S.newToday||0)-1);
+    S.doneToday=Math.max(0,(S.doneToday||0)-1);
+    if(u.prevStreak) S.streak={n:u.prevStreak.n||0,last:u.prevStreak.last||''};
+    S.streakReset=u.prevReset?Object.assign({},u.prevReset):null;
+  }
   if(S.day){
     S.dayLog=S.dayLog||{};
     S.dayLog[S.day]={done:S.doneToday||0,new:S.newToday||0};
@@ -6022,8 +6093,8 @@ $('#search').oninput = e => {
 $$('#chips .chip').forEach(c=>c.onclick=()=>{ $$('#chips .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); filter=c.dataset.f; renderList(); });
 $('#browseList').onscroll=null;
 // Mobile-optimized scroll handled by IntersectionObserver on #browseSentinel
-$('#setNew').onchange=e=>{ S.settings.newPerDay=Math.max(0,Math.min(200,+e.target.value||0)); save(); renderHome(); };
-$('#setRev').onchange=e=>{ S.settings.revPerDay=Math.max(0,Math.min(999,+e.target.value||0)); save(); };
+$('#setNew').onchange=e=>{ S.settings.newPerDay=Math.max(0,Math.min(200,+e.target.value||0)); syncDailyCompletion(); save(); renderHome(); };
+$('#setRev').onchange=e=>{ S.settings.revPerDay=Math.max(0,Math.min(999,+e.target.value||0)); syncDailyCompletion(); save(); renderHome(); };
 $('#setAuto').onchange=e=>{ S.settings.autoplay=e.target.checked; save(); };
 $('#setBack').onchange=e=>{ S.settings.autoBack=e.target.checked; save(); };
 $('#setVoice').onchange=e=>{ S.settings.voice.name=e.target.value; save(); };
@@ -6035,7 +6106,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
@@ -6052,7 +6123,17 @@ document.addEventListener('keydown',e=>{
   else if(e.key.toLowerCase()==='s'&&cur!==null){ playWord(WORDS[cur],true,$('#sBtn')); }
   else if(e.key==='Backspace'){ e.preventDefault(); undo(); }
 });
-document.addEventListener('visibilitychange',()=>{ if(document.hidden){ stopAudio(); if(rpPlaying) stopAuto(); } });
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){ stopAudio(); if(rpPlaying) stopAuto(); return; }
+  const prevDay=S.day;
+  const prevResetAt=S.streakReset?S.streakReset.at:'';
+  rollDay();
+  const curResetAt=S.streakReset?S.streakReset.at:'';
+  if(S.day!==prevDay || prevResetAt!==curResetAt){
+    renderHome();
+    if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath();
+  }
+});
 window.addEventListener('beforeunload',()=>{ try{ canStore&&localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} });
 
 /* ---------- install ---------- */
