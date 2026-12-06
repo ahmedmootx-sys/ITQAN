@@ -1,4 +1,4 @@
-const C='itqan-v28';
+const C='itqan-v29';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png'];
 const AUDIO_RE=/\.(mp3|wav|opus|ogg|m4a|aac)(\?|$)/i;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
@@ -24,14 +24,14 @@ self.addEventListener('fetch',e=>{
   );
 });
 
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
-      for (const client of clientList) {
-        if (client.url && 'focus' in client) return client.focus();
-      }
-      if (clients.openWindow) return clients.openWindow('./index.html');
-    })
-  );
-});
+  self.addEventListener('notificationclick', e => {
+    e.notification.close();
+    e.waitUntil(
+      clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
+        for (const client of clientList) {
+          if (client.url && 'focus' in client) return client.focus();
+        }
+        if (clients.openWindow) return clients.openWindow('./index.html');
+      })
+    );
+  });
