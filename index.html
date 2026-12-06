@@ -2022,6 +2022,52 @@ main {
   padding:8px 10px;
 }
 .cmp-pair-nav .btn{padding:8px 11px;min-height:36px;flex-shrink:0}
+.cmp-del-btn{color:var(--muted)}
+.cmp-del-btn:hover{color:var(--again);border-color:var(--again)}
+.cmp-custom-bar{display:flex;align-items:center;gap:8px}
+.cmp-custom-btn{flex:1;justify-content:center;gap:8px;min-height:42px;border-style:dashed;border-color:var(--line-strong)}
+.cmp-custom-btn:hover{border-color:var(--orange);color:var(--orange-ink)}
+.cmp-slot-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cmp-slot-tab{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;text-align:start;
+  padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);
+  color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s;
+}
+.cmp-slot-tab.on{border-color:var(--orange);background:var(--orange-soft)}
+.cmp-slot-kicker{font-size:11px;font-weight:800;color:var(--muted)}
+.cmp-slot-tab.on .cmp-slot-kicker{color:var(--orange-ink)}
+.cmp-slot-val{font-size:13px;font-weight:700;color:var(--ink);width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-src-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.cmp-src-tab{
+  padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;text-align:center;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.cmp-src-tab.on{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
+.cmp-picker-list{
+  display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;
+  margin-top:8px;padding:2px 0;
+}
+.cmp-picker-row{
+  display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:start;
+  transition:border-color .15s,background .15s;
+}
+.cmp-picker-row:hover{border-color:var(--orange)}
+.cmp-picker-row.on{border-color:var(--orange);background:var(--orange-soft)}
+.cmp-picker-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cmp-picker-en{font-family:var(--en);font-size:13.5px;font-weight:700;color:var(--ink);direction:ltr;text-align:left;overflow-wrap:anywhere}
+.cmp-picker-ar{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.cmp-picker-play{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);display:inline-flex;align-items:center;justify-content:center;flex:none;cursor:pointer;
+}
+.cmp-picker-play svg{width:15px;height:15px}
+.cmp-manual-box{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.cmp-save-row{
+  display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;
+  border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;
+}
 #compareArea{display:flex;flex-direction:column;gap:12px}
 .cmp-grid{
   display:grid;
@@ -2044,8 +2090,9 @@ main {
 }
 .cmp-grid .badge{top:11px;inset-inline-start:10px;font-size:10px;padding:3px 8px}
 .cmp-grid .mini-robot{top:8px;inset-inline-end:8px;width:36px;height:36px}
-.cmp-grid .word{font-size:clamp(20px,5.2vw,30px);letter-spacing:-.4px}
+.cmp-grid .word{font-size:clamp(20px,5.2vw,30px);letter-spacing:-.4px;overflow-wrap:anywhere}
 .cmp-grid .word.long{font-size:clamp(16px,4.2vw,22px)}
+.cmp-grid .word.sentence{font-size:clamp(13.5px,3.6vw,16.5px);line-height:1.45;font-weight:700;letter-spacing:0}
 .cmp-grid .hint{font-size:11.5px;margin-top:4px}
 .cmp-grid .meaning{font-size:clamp(17px,4.6vw,23px);line-height:1.3}
 .cmp-grid .pdfnote{font-size:11px}
@@ -2099,6 +2146,7 @@ main {
 .cmp-choice-btn:hover{border-color:var(--orange)}
 .cmp-choice-btn:active{transform:scale(.96)}
 .cmp-choice-btn .en-lbl{font-family:var(--en);font-size:clamp(18px,5vw,24px);font-weight:800;direction:ltr;word-break:break-word}
+.cmp-choice-btn .en-lbl.is-long{font-size:clamp(13px,3.5vw,16px);line-height:1.35;font-weight:700}
 .cmp-choice-btn .ar-lbl{font-size:12px;color:var(--muted);font-weight:600}
 .cmp-choice-btn.is-correct{background:var(--green-soft);border-color:var(--ok);color:var(--green-ink)}
 .cmp-choice-btn.is-correct .ar-lbl{color:var(--green-ink)}
@@ -2372,7 +2420,7 @@ body.dark .study-compare-suggest{
 .goals-prog-bar{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden}
 .goals-prog-fill{height:100%;background:var(--pri,#3B82F6);border-radius:999px;transition:width .25s ease;width:0%}
 .goals-step-lbl{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
-#goalsStepLbl{direction:ltr;unicode-bidi:isolate}
+#goalsStepLbl,#guideProgressText{direction:ltr;unicode-bidi:isolate}
 .goals-q{font-size:17px;font-weight:700;line-height:1.65;margin:0 0 14px;color:var(--ink)}
 .goals-ta{
   width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;
@@ -2497,6 +2545,16 @@ html[data-theme="dark"] .ref-card.is-quote .ref-card-ico{color:var(--amber)}
   padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
   font-size:13.5px;font-weight:600;color:var(--ink);
 }
+.guide-booklet-btn{
+  width:100%;font-family:inherit;text-align:start;cursor:pointer;
+  transition:border-color .15s var(--ease),box-shadow .15s var(--ease);
+}
+.guide-booklet-btn:hover{border-color:var(--orange);box-shadow:var(--shadow-sm)}
+.guide-go{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;
+  color:var(--orange-ink);white-space:nowrap;flex:none;
+}
+.guide-go svg{width:14px;height:14px}
 .guide-soon{
   display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
   color:var(--muted);white-space:nowrap;flex:none;
@@ -3134,6 +3192,11 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
       <button class="btn soft sm" id="cmpPrevBtn" type="button" aria-label="الزوج السابق"></button>
       <select id="cmpPairSelect" aria-label="اختر زوج كلمات للمقارنة" dir="ltr"></select>
       <button class="btn soft sm" id="cmpNextBtn" type="button" aria-label="الزوج التالي"></button>
+      <button class="btn soft sm cmp-del-btn" id="cmpDelPairBtn" type="button" aria-label="حذف الزوج المخصّص" style="display:none"></button>
+    </div>
+    <div class="cmp-custom-bar" id="cmpCustomBar">
+      <button class="btn soft sm cmp-custom-btn" id="cmpCustomBtn" type="button"><span data-ico="plus"></span> قارن كلمتين أو جملتين من اختيارك</button>
+      <button class="btn pri sm" id="cmpSaveEphemeralBtn" type="button" style="display:none">حفظ الزوج</button>
     </div>
     <div id="compareArea"></div>
   </section>
@@ -3613,6 +3676,60 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
   </div>
 </div>
 
+<div class="sheet" id="cmpCustomSheet">
+  <div class="panel" style="max-height:90vh;overflow-y:auto">
+    <div class="pbody">
+      <h3>مقارنة صوتين من اختيارك</h3>
+      <p class="small muted" style="margin:-4px 0 12px">اختر كلمتين أو جملتين من المكتبة أو اكتبهما يدويًا للمقارنة السمعية والتمييز بينهما.</p>
+      <div class="cmp-slot-tabs" role="tablist" aria-label="اختيار الطرف">
+        <button type="button" class="cmp-slot-tab on" id="cmpSlotTabA" role="tab" aria-selected="true">
+          <span class="cmp-slot-kicker">الطرف الأول</span>
+          <span class="cmp-slot-val" id="cmpSlotValA" dir="auto">لم يُختر بعد</span>
+        </button>
+        <button type="button" class="cmp-slot-tab" id="cmpSlotTabB" role="tab" aria-selected="false">
+          <span class="cmp-slot-kicker">الطرف الثاني</span>
+          <span class="cmp-slot-val" id="cmpSlotValB" dir="auto">لم يُختر بعد</span>
+        </button>
+      </div>
+      <div class="cmp-src-tabs" role="tablist" aria-label="مصدر المحتوى">
+        <button type="button" class="cmp-src-tab on" data-cmp-src="words">603 وكلماتي</button>
+        <button type="button" class="cmp-src-tab" data-cmp-src="sentences">5000 جملة</button>
+        <button type="button" class="cmp-src-tab" data-cmp-src="manual">كتابة يدوية</button>
+      </div>
+      <div id="cmpPickerSearchWrap">
+        <div class="searchbar" style="margin:0">
+          <span data-ico="search"></span>
+          <input id="cmpPickerSearch" type="search" placeholder="ابحث بالإنجليزية أو العربية…" autocomplete="off">
+        </div>
+        <div class="small muted" id="cmpPickerMeta" style="margin-top:6px"></div>
+        <div class="cmp-picker-list" id="cmpPickerList"></div>
+      </div>
+      <div class="cmp-manual-box" id="cmpManualWrap" style="display:none">
+        <div class="field" style="margin:0">
+          <label for="cmpManualEn">الكلمة أو الجملة بالإنجليزية</label>
+          <input id="cmpManualEn" class="en" dir="ltr" placeholder="e.g. Ship / I will check the sheet" autocomplete="off">
+        </div>
+        <div class="field" style="margin:0">
+          <label for="cmpManualAr">المعنى بالعربية (اختياري)</label>
+          <input id="cmpManualAr" placeholder="اتركه فارغًا للمقارنة السمعية المباشرة" autocomplete="off">
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn soft sm" id="cmpManualTestBtn">استماع تجريبي</button>
+          <button type="button" class="btn pri sm" id="cmpManualApplyBtn" style="flex:1">اعتماد لهذا الطرف</button>
+        </div>
+      </div>
+      <label class="cmp-save-row">
+        <input type="checkbox" id="cmpSaveCustomChk" checked>
+        <span>حفظ هذا الزوج في «أزواجي المخصّصة»</span>
+      </label>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn pri" style="flex:1" id="cmpCustomStartBtn" disabled>بدء المقارنة</button>
+      <button type="button" class="btn soft" id="cmpCustomCancelBtn">إغلاق</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ===== data injected ===== */
 const WORDS_RAW = [{"id":0,"en":"Actor","hint":"","full":"Actor","ar":"ممثل","pdf":"","page":1,"a":0},{"id":1,"en":"Adjective","hint":"","full":"Adjective","ar":"صفة","pdf":"","page":1,"a":1},{"id":2,"en":"Adult","hint":"","full":"Adult","ar":"بالغ","pdf":"","page":1,"a":2},{"id":3,"en":"Afternoon","hint":"","full":"Afternoon","ar":"الظهيرة","pdf":"","page":1,"a":3},{"id":4,"en":"Air","hint":"","full":"Air","ar":"هواء","pdf":"","page":1,"a":4},{"id":5,"en":"Airport","hint":"","full":"Airport","ar":"مطار","pdf":"","page":1,"a":5},{"id":6,"en":"Alive","hint":"","full":"Alive","ar":"على قيد الحياة","pdf":"","page":1,"a":6},{"id":7,"en":"Animal","hint":"","full":"Animal","ar":"حيوان","pdf":"","page":1,"a":7},{"id":8,"en":"Apartment","hint":"","full":"Apartment","ar":"شقة","pdf":"","page":1,"a":8},{"id":9,"en":"Apple","hint":"","full":"Apple","ar":"تفاحة","pdf":"","page":1,"a":9},{"id":10,"en":"April","hint":"","full":"April","ar":"إبريل","pdf":"","page":1,"a":10},{"id":11,"en":"Arm","hint":"","full":"Arm","ar":"ذراع","pdf":"","page":1,"a":11},{"id":12,"en":"Army","hint":"","full":"Army","ar":"جيش","pdf":"","page":1,"a":12},{"id":13,"en":"Art","hint":"","full":"Art","ar":"فن","pdf":"","page":1,"a":13},{"id":14,"en":"Artist","hint":"","full":"Artist","ar":"فنان","pdf":"","page":1,"a":14},{"id":15,"en":"Attack","hint":"(noun)","full":"Attack (noun)","ar":"هجوم","pdf":"","page":1,"a":15},{"id":16,"en":"August","hint":"","full":"August","ar":"أغسطس","pdf":"","page":1,"a":16},{"id":17,"en":"Author","hint":"(noun)","full":"Author (noun)","ar":"مؤلف","pdf":"","page":1,"a":17},{"id":18,"en":"Baby","hint":"","full":"Baby","ar":"طفل","pdf":"","page":1,"a":18},{"id":19,"en":"Back","hint":"(body)","full":"Back (body)","ar":"ظهر الجسم","pdf":"","page":1,"a":19},{"id":20,"en":"Back","hint":"(direction)","full":"Back (direction)","ar":"الخلف","pdf":"","page":1,"a":20},{"id":21,"en":"Bad","hint":"","full":"Bad","ar":"سيء","pdf":"","page":1,"a":21},{"id":22,"en":"Bag","hint":"(noun)","full":"Bag (noun)","ar":"حقيبة","pdf":"","page":1,"a":22},{"id":23,"en":"Bail","hint":"","full":"Bail","ar":"كفالة (قانونية)","pdf":"كفالة","page":1,"a":23},{"id":24,"en":"Banana","hint":"","full":"Banana","ar":"موزة","pdf":"","page":1,"a":24},{"id":25,"en":"Band","hint":"(music)","full":"Band (music)","ar":"فرقة موسيقية","pdf":"","page":1,"a":25},{"id":26,"en":"Bank","hint":"","full":"Bank","ar":"بنك","pdf":"","page":1,"a":26},{"id":27,"en":"Bar","hint":"(location)","full":"Bar (location)","ar":"حانة","pdf":"","page":1,"a":27},{"id":28,"en":"Bathroom","hint":"","full":"Bathroom","ar":"حمام","pdf":"","page":1,"a":28},{"id":29,"en":"Beach","hint":"","full":"Beach","ar":"شاطئ","pdf":"","page":1,"a":29},{"id":30,"en":"Beard","hint":"","full":"Beard","ar":"لحية","pdf":"ذقن","page":1,"a":30},{"id":31,"en":"Beat","hint":"(verb)","full":"Beat (verb)","ar":"يضرب","pdf":"","page":1,"a":31},{"id":32,"en":"Beautiful","hint":"","full":"Beautiful","ar":"جميل","pdf":"","page":1,"a":32},{"id":33,"en":"Bed","hint":"","full":"Bed","ar":"سرير","pdf":"","page":1,"a":33},{"id":34,"en":"Bedroom","hint":"","full":"Bedroom","ar":"غرفة النوم","pdf":"","page":1,"a":34},{"id":35,"en":"Beef","hint":"","full":"Beef","ar":"لحم بقري","pdf":"لحم","page":1,"a":35},{"id":36,"en":"Beer","hint":"","full":"Beer","ar":"جعة (بيرة)","pdf":"جعة","page":1,"a":36},{"id":37,"en":"Bend","hint":"(verb)","full":"Bend (verb)","ar":"يثني / ينحني","pdf":"يلوي","page":1,"a":37},{"id":38,"en":"Beverage","hint":"","full":"Beverage","ar":"مشروب","pdf":"","page":1,"a":38},{"id":39,"en":"Bicycle","hint":"","full":"Bicycle","ar":"دراجة","pdf":"","page":1,"a":39},{"id":40,"en":"Big/large","hint":"","full":"Big/large","ar":"كبير","pdf":"كبير الحجم","page":1,"a":40},{"id":41,"en":"Bill","hint":"(noun)","full":"Bill (noun)","ar":"فاتورة","pdf":"","page":1,"a":41},{"id":42,"en":"Billion","hint":"","full":"Billion","ar":"بليون","pdf":"","page":2,"a":42},{"id":43,"en":"Bird","hint":"","full":"Bird","ar":"عصفور","pdf":"","page":2,"a":43},{"id":44,"en":"Black","hint":"","full":"Black","ar":"أسود","pdf":"","page":2,"a":44},{"id":45,"en":"Blind","hint":"(adjective)","full":"Blind (adjective)","ar":"كفيف","pdf":"","page":2,"a":45},{"id":46,"en":"Blood","hint":"","full":"Blood","ar":"دم","pdf":"","page":2,"a":46},{"id":47,"en":"Blue","hint":"","full":"Blue","ar":"أزرق","pdf":"","page":2,"a":47},{"id":48,"en":"Boat","hint":"","full":"Boat","ar":"قارب","pdf":"","page":2,"a":48},{"id":49,"en":"Body","hint":"","full":"Body","ar":"جسم","pdf":"","page":2,"a":49},{"id":50,"en":"Bone","hint":"","full":"Bone","ar":"عظمة","pdf":"","page":2,"a":50},{"id":51,"en":"Book","hint":"","full":"Book","ar":"كتاب","pdf":"","page":2,"a":51},{"id":52,"en":"Bottle","hint":"","full":"Bottle","ar":"زجاجة","pdf":"","page":2,"a":52},{"id":53,"en":"Bottom","hint":"","full":"Bottom","ar":"قاع","pdf":"","page":2,"a":53},{"id":54,"en":"Box","hint":"(noun)","full":"Box (noun)","ar":"صندوق","pdf":"","page":2,"a":54},{"id":55,"en":"Boy","hint":"","full":"Boy","ar":"ولد","pdf":"","page":2,"a":55},{"id":56,"en":"Brain","hint":"","full":"Brain","ar":"مخ / دماغ","pdf":"عقل","page":2,"a":56},{"id":57,"en":"Bread","hint":"","full":"Bread","ar":"خبز","pdf":"","page":2,"a":57},{"id":58,"en":"Break","hint":"(verb)","full":"Break (verb)","ar":"يكسر","pdf":"يبطئ","page":2,"a":58},{"id":59,"en":"Breakfast","hint":"","full":"Breakfast","ar":"إفطار","pdf":"","page":2,"a":59},{"id":60,"en":"Bridge","hint":"(noun)","full":"Bridge (noun)","ar":"جسر","pdf":"","page":2,"a":60},{"id":61,"en":"Brother","hint":"","full":"Brother","ar":"أخ","pdf":"","page":2,"a":61},{"id":62,"en":"Brown","hint":"","full":"Brown","ar":"بني","pdf":"","page":2,"a":62},{"id":63,"en":"Build","hint":"(verb)","full":"Build (verb)","ar":"يبني","pdf":"","page":2,"a":63},{"id":64,"en":"Building","hint":"","full":"Building","ar":"مبنى","pdf":"","page":2,"a":64},{"id":65,"en":"Burn","hint":"(verb)","full":"Burn (verb)","ar":"يحرق","pdf":"","page":2,"a":65},{"id":66,"en":"Bus","hint":"","full":"Bus","ar":"حافلة","pdf":"","page":2,"a":66},{"id":67,"en":"Buy","hint":"(verb)","full":"Buy (verb)","ar":"يشتري","pdf":"","page":2,"a":67},{"id":68,"en":"Cake","hint":"","full":"Cake","ar":"كعكة","pdf":"","page":2,"a":68},{"id":69,"en":"Call","hint":"(verb)","full":"Call (verb)","ar":"يتصل","pdf":"","page":2,"a":69},{"id":70,"en":"Camera","hint":"","full":"Camera","ar":"كاميرا","pdf":"","page":2,"a":70},{"id":71,"en":"Camp","hint":"(noun)","full":"Camp (noun)","ar":"مخيم","pdf":"","page":2,"a":71},{"id":72,"en":"Car","hint":"","full":"Car","ar":"سيارة","pdf":"","page":2,"a":72},{"id":73,"en":"Card","hint":"","full":"Card","ar":"كارت","pdf":"","page":2,"a":73},{"id":74,"en":"Carry","hint":"(verb)","full":"Carry (verb)","ar":"يحمل","pdf":"","page":2,"a":74},{"id":75,"en":"Cat","hint":"","full":"Cat","ar":"قطة","pdf":"","page":2,"a":75},{"id":76,"en":"Catch","hint":"(verb)","full":"Catch (verb)","ar":"يمسك","pdf":"","page":2,"a":76},{"id":77,"en":"Ceiling","hint":"","full":"Ceiling","ar":"سقف","pdf":"","page":2,"a":77},{"id":78,"en":"Cell phone","hint":"","full":"Cell phone","ar":"هاتف جوال","pdf":"","page":2,"a":78},{"id":79,"en":"Centimeter","hint":"","full":"Centimeter","ar":"سنتيميتر","pdf":"","page":2,"a":79},{"id":80,"en":"Chair","hint":"(noun)","full":"Chair (noun)","ar":"مقعد","pdf":"","page":2,"a":80},{"id":81,"en":"Cheap","hint":"","full":"Cheap","ar":"رخيص","pdf":"","page":2,"a":81},{"id":82,"en":"Cheese","hint":"","full":"Cheese","ar":"جبن","pdf":"","page":2,"a":82},{"id":83,"en":"Chicken","hint":"","full":"Chicken","ar":"دجاجة","pdf":"","page":2,"a":83},{"id":84,"en":"Child","hint":"","full":"Child","ar":"طفل","pdf":"طفل صغير","page":3,"a":84},{"id":85,"en":"Church","hint":"","full":"Church","ar":"كنيسة","pdf":"","page":3,"a":85},{"id":86,"en":"Circle","hint":"(noun)","full":"Circle (noun)","ar":"دائرة","pdf":"","page":3,"a":86},{"id":87,"en":"City","hint":"","full":"City","ar":"مدينة","pdf":"","page":3,"a":87},{"id":88,"en":"Clay","hint":"","full":"Clay","ar":"طين","pdf":"الطين","page":3,"a":88},{"id":89,"en":"Clean","hint":"(adjective)","full":"Clean (adjective)","ar":"نظيف","pdf":"","page":3,"a":89},{"id":90,"en":"Clean","hint":"(verb)","full":"Clean (verb)","ar":"ينظف","pdf":"","page":3,"a":90},{"id":91,"en":"Clock","hint":"","full":"Clock","ar":"ساعة","pdf":"","page":3,"a":91},{"id":92,"en":"Close","hint":"(verb)","full":"Close (verb)","ar":"يغلق","pdf":"","page":3,"a":92},{"id":93,"en":"Clothing","hint":"","full":"Clothing","ar":"ملابس","pdf":"","page":3,"a":93},{"id":94,"en":"Club","hint":"(the location)","full":"Club (the location)","ar":"ملهى ليلي","pdf":"","page":3,"a":94},{"id":95,"en":"Coat","hint":"(noun)","full":"Coat (noun)","ar":"معطف","pdf":"","page":3,"a":95},{"id":96,"en":"Coffee","hint":"","full":"Coffee","ar":"قهوة","pdf":"","page":3,"a":96},{"id":97,"en":"Cold","hint":"","full":"Cold","ar":"بارد","pdf":"برد","page":3,"a":97},{"id":98,"en":"Color","hint":"(noun)","full":"Color (noun)","ar":"لون","pdf":"","page":3,"a":98},{"id":99,"en":"Computer","hint":"","full":"Computer","ar":"كمبيوتر","pdf":"","page":3,"a":99},{"id":100,"en":"Consonant","hint":"","full":"Consonant","ar":"حرف ساكن","pdf":"الحروف الساكنة","page":3,"a":100},{"id":101,"en":"Contract","hint":"(noun)","full":"Contract (noun)","ar":"عقد","pdf":"","page":2,"a":101},{"id":102,"en":"Cook","hint":"(verb)","full":"Cook (verb)","ar":"يطبخ","pdf":"","page":2,"a":102},{"id":103,"en":"Cool","hint":"(adjective)","full":"Cool (adjective)","ar":"بارد / منعش","pdf":"يبرد","page":3,"a":103},{"id":104,"en":"Copper","hint":"","full":"Copper","ar":"نحاس","pdf":"","page":3,"a":104},{"id":105,"en":"Corn","hint":"","full":"Corn","ar":"ذرة","pdf":"","page":3,"a":105},{"id":106,"en":"Corner","hint":"(noun)","full":"Corner (noun)","ar":"زاوية","pdf":"","page":3,"a":106},{"id":107,"en":"Count","hint":"(verb)","full":"Count (verb)","ar":"يعد","pdf":"","page":3,"a":107},{"id":108,"en":"Country","hint":"(USA, Spain)","full":"Country (USA, Spain)","ar":"بلد","pdf":"","page":3,"a":108},{"id":109,"en":"Court","hint":"","full":"Court","ar":"محكمة","pdf":"","page":3,"a":109},{"id":110,"en":"Cow","hint":"","full":"Cow","ar":"بقرة","pdf":"","page":3,"a":110},{"id":111,"en":"Crowd","hint":"(noun)","full":"Crowd (noun)","ar":"حشد","pdf":"","page":3,"a":111},{"id":112,"en":"Cry","hint":"(verb)","full":"Cry (verb)","ar":"يبكي","pdf":"","page":3,"a":112},{"id":113,"en":"Cup","hint":"","full":"Cup","ar":"كأس","pdf":"","page":3,"a":113},{"id":114,"en":"Curved","hint":"","full":"Curved","ar":"منحن","pdf":"","page":3,"a":114},{"id":115,"en":"Cut","hint":"(verb)","full":"Cut (verb)","ar":"يقطع","pdf":"","page":3,"a":115},{"id":116,"en":"Dance","hint":"(verb)","full":"Dance (verb)","ar":"يرقص","pdf":"","page":3,"a":116},{"id":117,"en":"Dark","hint":"","full":"Dark","ar":"مظلم","pdf":"ظلام","page":3,"a":117},{"id":118,"en":"Date","hint":"(May 7)","full":"Date (May 7)","ar":"تاريخ","pdf":"","page":3,"a":118},{"id":119,"en":"Daughter","hint":"","full":"Daughter","ar":"ابنة","pdf":"إبنة","page":3,"a":119},{"id":120,"en":"Day","hint":"","full":"Day","ar":"يوم","pdf":"","page":3,"a":120},{"id":121,"en":"Dead","hint":"","full":"Dead","ar":"ميت","pdf":"","page":3,"a":121},{"id":122,"en":"Deaf","hint":"","full":"Deaf","ar":"أصم","pdf":"","page":3,"a":122},{"id":123,"en":"Death","hint":"","full":"Death","ar":"الموت","pdf":"","page":3,"a":123},{"id":124,"en":"December","hint":"","full":"December","ar":"ديسمبر","pdf":"","page":3,"a":124},{"id":125,"en":"Deep","hint":"","full":"Deep","ar":"عميق","pdf":"","page":3,"a":125},{"id":126,"en":"Diamond","hint":"","full":"Diamond","ar":"ألماس","pdf":"جوهرة","page":4,"a":126},{"id":127,"en":"Die","hint":"(verb)","full":"Die (verb)","ar":"يموت","pdf":"يتوفي","page":4,"a":127},{"id":128,"en":"Dig","hint":"(verb)","full":"Dig (verb)","ar":"يحفر","pdf":"","page":4,"a":128},{"id":129,"en":"Dinner","hint":"","full":"Dinner","ar":"عشاء","pdf":"","page":4,"a":129},{"id":130,"en":"Direction","hint":"","full":"Direction","ar":"إتجاه","pdf":"","page":4,"a":130},{"id":131,"en":"Dirty","hint":"","full":"Dirty","ar":"غير نظيف","pdf":"","page":4,"a":131},{"id":132,"en":"Disease","hint":"","full":"Disease","ar":"مرض","pdf":"","page":4,"a":132},{"id":133,"en":"Doctor","hint":"","full":"Doctor","ar":"طبيب","pdf":"","page":4,"a":133},{"id":134,"en":"Dog","hint":"","full":"Dog","ar":"كلب","pdf":"","page":4,"a":134},{"id":135,"en":"Dollar","hint":"","full":"Dollar","ar":"دولار","pdf":"","page":4,"a":135},{"id":136,"en":"Door","hint":"","full":"Door","ar":"باب","pdf":"","page":4,"a":136},{"id":137,"en":"Dot","hint":"","full":"Dot","ar":"نقطة","pdf":"","page":4,"a":137},{"id":138,"en":"Down","hint":"","full":"Down","ar":"أسفل","pdf":"تحت","page":4,"a":138},{"id":139,"en":"Draw","hint":"(verb)","full":"Draw (verb)","ar":"يرسم","pdf":"","page":4,"a":139},{"id":140,"en":"Dream","hint":"(noun)","full":"Dream (noun)","ar":"حلم","pdf":"","page":4,"a":140},{"id":141,"en":"Dress","hint":"(noun)","full":"Dress (noun)","ar":"فستان","pdf":"","page":3,"a":141},{"id":142,"en":"Drink","hint":"(verb)","full":"Drink (verb)","ar":"يشرب","pdf":"","page":3,"a":142},{"id":143,"en":"Drive","hint":"(verb)","full":"Drive (verb)","ar":"يقود","pdf":"","page":3,"a":143},{"id":144,"en":"Drug","hint":"(noun)","full":"Drug (noun)","ar":"دواء / مخدّر","pdf":"دواء","page":3,"a":144},{"id":145,"en":"Dry","hint":"","full":"Dry","ar":"جاف","pdf":"","page":4,"a":145},{"id":146,"en":"Dust","hint":"(noun)","full":"Dust (noun)","ar":"غبار","pdf":"","page":4,"a":146},{"id":147,"en":"Ear","hint":"","full":"Ear","ar":"أذن","pdf":"","page":4,"a":147},{"id":148,"en":"Earth","hint":"","full":"Earth","ar":"كوكب الأرض","pdf":"","page":4,"a":148},{"id":149,"en":"East","hint":"","full":"East","ar":"الشرق","pdf":"","page":4,"a":149},{"id":150,"en":"Eat","hint":"(verb)","full":"Eat (verb)","ar":"يأكل","pdf":"","page":4,"a":150},{"id":151,"en":"Edge","hint":"","full":"Edge","ar":"حافة","pdf":"","page":4,"a":151},{"id":152,"en":"Egg","hint":"","full":"Egg","ar":"بيضة","pdf":"","page":4,"a":152},{"id":153,"en":"Eight","hint":"","full":"Eight","ar":"ثمانية","pdf":"","page":4,"a":153},{"id":154,"en":"Eighteen","hint":"","full":"Eighteen","ar":"ثمانية عشر","pdf":"","page":4,"a":154},{"id":155,"en":"Eighty","hint":"","full":"Eighty","ar":"ثمانون","pdf":"","page":4,"a":155},{"id":156,"en":"Election","hint":"","full":"Election","ar":"انتخابات","pdf":"","page":4,"a":156},{"id":157,"en":"Electronics","hint":"","full":"Electronics","ar":"إلكترونيات","pdf":"","page":4,"a":157},{"id":158,"en":"Eleven","hint":"","full":"Eleven","ar":"أحد عشر","pdf":"","page":4,"a":158},{"id":159,"en":"Energy","hint":"","full":"Energy","ar":"طاقة","pdf":"","page":4,"a":159},{"id":160,"en":"Engine","hint":"","full":"Engine","ar":"محرك","pdf":"","page":4,"a":160},{"id":161,"en":"Evening","hint":"","full":"Evening","ar":"المساء","pdf":"","page":4,"a":161},{"id":162,"en":"Exercise","hint":"","full":"Exercise","ar":"تمرين / يتمرّن","pdf":"يتدرب","page":4,"a":162},{"id":163,"en":"Expensive","hint":"","full":"Expensive","ar":"غالي الثمن","pdf":"","page":4,"a":163},{"id":164,"en":"Explode","hint":"(verb)","full":"Explode (verb)","ar":"ينفجر","pdf":"","page":4,"a":164},{"id":165,"en":"Eye","hint":"(noun)","full":"Eye (noun)","ar":"عين","pdf":"","page":4,"a":165},{"id":166,"en":"Face","hint":"(noun)","full":"Face (noun)","ar":"وجه","pdf":"","page":4,"a":166},{"id":167,"en":"Fall","hint":"(season)","full":"Fall (season)","ar":"فصل الخريف","pdf":"","page":4,"a":167},{"id":168,"en":"Fall","hint":"(verb)","full":"Fall (verb)","ar":"يقع","pdf":"","page":5,"a":168},{"id":169,"en":"Family","hint":"","full":"Family","ar":"عائلة","pdf":"","page":5,"a":169},{"id":170,"en":"Famous","hint":"","full":"Famous","ar":"مشهور","pdf":"","page":5,"a":170},{"id":171,"en":"Fan","hint":"(electric)","full":"Fan (electric)","ar":"مروحة كهربائية","pdf":"","page":5,"a":171},{"id":172,"en":"Fan","hint":"(sport)","full":"Fan (sport)","ar":"مشجع","pdf":"","page":5,"a":172},{"id":173,"en":"Farm","hint":"(noun)","full":"Farm (noun)","ar":"مزرعة","pdf":"","page":5,"a":173},{"id":174,"en":"Fast","hint":"","full":"Fast","ar":"سريع","pdf":"","page":5,"a":174},{"id":175,"en":"Father","hint":"","full":"Father","ar":"أب","pdf":"","page":5,"a":175},{"id":176,"en":"February","hint":"","full":"February","ar":"فبراير","pdf":"فبرابر","page":5,"a":176},{"id":177,"en":"Feed","hint":"(verb)","full":"Feed (verb)","ar":"يطعم","pdf":"","page":5,"a":177},{"id":178,"en":"Female","hint":"","full":"Female","ar":"أنثى","pdf":"","page":5,"a":178},{"id":179,"en":"Fifteen","hint":"","full":"Fifteen","ar":"خمسة عشر","pdf":"","page":5,"a":179},{"id":180,"en":"Fifth","hint":"","full":"Fifth","ar":"الخامس","pdf":"","page":5,"a":180},{"id":181,"en":"Fifty","hint":"","full":"Fifty","ar":"خمسون","pdf":"","page":4,"a":181},{"id":182,"en":"Fight","hint":"(verb)","full":"Fight (verb)","ar":"يعارك","pdf":"","page":4,"a":182},{"id":183,"en":"Find","hint":"(verb)","full":"Find (verb)","ar":"يعثر على","pdf":"","page":4,"a":183},{"id":184,"en":"Finger","hint":"","full":"Finger","ar":"أصبع","pdf":"","page":4,"a":184},{"id":185,"en":"Fire","hint":"(noun)","full":"Fire (noun)","ar":"حريق","pdf":"","page":4,"a":185},{"id":186,"en":"First","hint":"(1st)","full":"First (1st)","ar":"الأول","pdf":"","page":4,"a":186},{"id":187,"en":"Fish","hint":"(noun)","full":"Fish (noun)","ar":"سمكة","pdf":"","page":5,"a":187},{"id":188,"en":"Five","hint":"","full":"Five","ar":"خمسة","pdf":"","page":5,"a":188},{"id":189,"en":"Flat","hint":"(adjective)","full":"Flat (adjective)","ar":"مسطح","pdf":"","page":5,"a":189},{"id":190,"en":"Floor","hint":"","full":"Floor","ar":"أرضية","pdf":"","page":5,"a":190},{"id":191,"en":"Flower","hint":"","full":"Flower","ar":"زهرة","pdf":"","page":5,"a":191},{"id":192,"en":"Fly","hint":"(verb)","full":"Fly (verb)","ar":"يطير","pdf":"","page":5,"a":192},{"id":193,"en":"Follow","hint":"(verb)","full":"Follow (verb)","ar":"يتابع","pdf":"","page":5,"a":193},{"id":194,"en":"Food","hint":"","full":"Food","ar":"طعام","pdf":"","page":5,"a":194},{"id":195,"en":"Foot","hint":"(body part)","full":"Foot (body part)","ar":"قدم","pdf":"","page":5,"a":195},{"id":196,"en":"Foot","hint":"(measurement)","full":"Foot (measurement)","ar":"مقياس القدم","pdf":"","page":5,"a":196},{"id":197,"en":"Forest","hint":"","full":"Forest","ar":"غابة","pdf":"","page":5,"a":197},{"id":198,"en":"Fork","hint":"","full":"Fork","ar":"شوكة","pdf":"","page":5,"a":198},{"id":199,"en":"Forty","hint":"","full":"Forty","ar":"أربعون","pdf":"اربعون","page":5,"a":199},{"id":200,"en":"Four","hint":"","full":"Four","ar":"أربعة","pdf":"","page":5,"a":200},{"id":201,"en":"Fourteen","hint":"","full":"Fourteen","ar":"أربعة عشر","pdf":"","page":5,"a":201},{"id":202,"en":"Fourth","hint":"(4th)","full":"Fourth (4th)","ar":"الرابع","pdf":"","page":5,"a":202},{"id":203,"en":"Friday","hint":"","full":"Friday","ar":"الجمعة","pdf":"","page":5,"a":203},{"id":204,"en":"Friend","hint":"","full":"Friend","ar":"صديق","pdf":"","page":5,"a":204},{"id":205,"en":"Front","hint":"","full":"Front","ar":"الأمام / أمامي","pdf":"أمامي","page":5,"a":205},{"id":206,"en":"Game","hint":"","full":"Game","ar":"لعبة","pdf":"","page":5,"a":206},{"id":207,"en":"Garden","hint":"","full":"Garden","ar":"حديقة","pdf":"","page":5,"a":207},{"id":208,"en":"Gasoline","hint":"","full":"Gasoline","ar":"بنزين","pdf":"الوقود","page":5,"a":208},{"id":209,"en":"Gift","hint":"","full":"Gift","ar":"هدية","pdf":"","page":5,"a":209},{"id":210,"en":"Girl","hint":"","full":"Girl","ar":"فتاة","pdf":"","page":6,"a":210},{"id":211,"en":"Glass","hint":"","full":"Glass","ar":"زجاج","pdf":"","page":6,"a":211},{"id":212,"en":"Go","hint":"(verb)","full":"Go (verb)","ar":"يذهب","pdf":"","page":6,"a":212},{"id":213,"en":"God","hint":"","full":"God","ar":"الإله","pdf":"الأله","page":6,"a":213},{"id":214,"en":"Gold","hint":"","full":"Gold","ar":"ذهب","pdf":"الذهب","page":6,"a":214},{"id":215,"en":"Good","hint":"","full":"Good","ar":"جيد","pdf":"","page":6,"a":215},{"id":216,"en":"Grandfather","hint":"","full":"Grandfather","ar":"الجد","pdf":"","page":6,"a":216},{"id":217,"en":"Grandmother","hint":"","full":"Grandmother","ar":"الجدة","pdf":"","page":6,"a":217},{"id":218,"en":"Grass","hint":"","full":"Grass","ar":"عشب","pdf":"","page":6,"a":218},{"id":219,"en":"Green","hint":"","full":"Green","ar":"أخضر","pdf":"اخضر","page":6,"a":219},{"id":220,"en":"Grey","hint":"","full":"Grey","ar":"رمادي","pdf":"","page":6,"a":220},{"id":221,"en":"Ground","hint":"","full":"Ground","ar":"أرض","pdf":"","page":5,"a":221},{"id":222,"en":"Grow","hint":"(verb)","full":"Grow (verb)","ar":"ينمو","pdf":"","page":5,"a":222},{"id":223,"en":"Gun","hint":"","full":"Gun","ar":"مسدس","pdf":"","page":5,"a":223},{"id":224,"en":"Hair","hint":"","full":"Hair","ar":"شعر","pdf":"","page":5,"a":224},{"id":225,"en":"Half","hint":"","full":"Half","ar":"نصف","pdf":"نص","page":5,"a":225},{"id":226,"en":"Hand","hint":"","full":"Hand","ar":"يد","pdf":"","page":5,"a":226},{"id":227,"en":"Hang","hint":"(verb)","full":"Hang (verb)","ar":"يشنق/يعلق","pdf":"","page":5,"a":227},{"id":228,"en":"Happy","hint":"","full":"Happy","ar":"سعيد","pdf":"","page":5,"a":228},{"id":229,"en":"Hard","hint":"","full":"Hard","ar":"صعب","pdf":"","page":6,"a":229},{"id":230,"en":"Hat","hint":"","full":"Hat","ar":"قبعة","pdf":"","page":6,"a":230},{"id":231,"en":"He","hint":"","full":"He","ar":"هو","pdf":"","page":6,"a":231},{"id":232,"en":"Head","hint":"","full":"Head","ar":"رأس","pdf":"","page":6,"a":232},{"id":233,"en":"Healthy","hint":"","full":"Healthy","ar":"صحي","pdf":"","page":6,"a":233},{"id":234,"en":"Hear","hint":"(a sound)","full":"Hear (a sound)","ar":"يسمع صوت","pdf":"","page":6,"a":234},{"id":235,"en":"Heart","hint":"","full":"Heart","ar":"قلب","pdf":"","page":6,"a":235},{"id":236,"en":"Heat","hint":"(noun)","full":"Heat (noun)","ar":"حرارة","pdf":"","page":6,"a":236},{"id":237,"en":"Heaven","hint":"","full":"Heaven","ar":"جنة","pdf":"","page":6,"a":237},{"id":238,"en":"Heavy","hint":"","full":"Heavy","ar":"ثقيل","pdf":"","page":6,"a":238},{"id":239,"en":"Hell","hint":"","full":"Hell","ar":"جحيم","pdf":"","page":6,"a":239},{"id":240,"en":"High","hint":"","full":"High","ar":"عالٍ / مرتفع","pdf":"طويل","page":6,"a":240},{"id":241,"en":"Hill","hint":"","full":"Hill","ar":"تلة","pdf":"","page":6,"a":241},{"id":242,"en":"Hole","hint":"","full":"Hole","ar":"حفرة / ثقب","pdf":"فجوة","page":6,"a":242},{"id":243,"en":"Horse","hint":"","full":"Horse","ar":"حصان","pdf":"","page":6,"a":243},{"id":244,"en":"Hospital","hint":"","full":"Hospital","ar":"مستشفى","pdf":"","page":6,"a":244},{"id":245,"en":"Hot","hint":"","full":"Hot","ar":"حار/ساخن","pdf":"","page":6,"a":245},{"id":246,"en":"Hotel","hint":"","full":"Hotel","ar":"فندق","pdf":"","page":6,"a":246},{"id":247,"en":"Hour","hint":"","full":"Hour","ar":"ساعة","pdf":"","page":6,"a":247},{"id":248,"en":"House","hint":"","full":"House","ar":"منزل","pdf":"","page":6,"a":248},{"id":249,"en":"Human","hint":"","full":"Human","ar":"إنسان","pdf":"","page":6,"a":249},{"id":250,"en":"Hundred","hint":"","full":"Hundred","ar":"مائة","pdf":"","page":6,"a":250},{"id":251,"en":"Husband","hint":"","full":"Husband","ar":"زوج","pdf":"","page":6,"a":251},{"id":252,"en":"Ice","hint":"","full":"Ice","ar":"ثلج","pdf":"","page":7,"a":252},{"id":253,"en":"Image","hint":"","full":"Image","ar":"صورة","pdf":"","page":7,"a":253},{"id":254,"en":"Inch","hint":"","full":"Inch","ar":"بوصة","pdf":"","page":7,"a":254},{"id":255,"en":"Injury","hint":"","full":"Injury","ar":"إصابة","pdf":"جريح","page":7,"a":255},{"id":256,"en":"Inside","hint":"","full":"Inside","ar":"داخل","pdf":"","page":7,"a":256},{"id":257,"en":"Instrument","hint":"(musical)","full":"Instrument (musical)","ar":"أداة موسيقية","pdf":"","page":7,"a":257},{"id":258,"en":"Island","hint":"","full":"Island","ar":"جزيرة","pdf":"","page":7,"a":258},{"id":259,"en":"It","hint":"","full":"It","ar":"هو/هي لغير العاقل","pdf":"","page":7,"a":259},{"id":260,"en":"January","hint":"","full":"January","ar":"يناير","pdf":"","page":6,"a":260},{"id":261,"en":"Job","hint":"","full":"Job","ar":"وظيفة","pdf":"","page":6,"a":261},{"id":262,"en":"Juice","hint":"","full":"Juice","ar":"عصير","pdf":"","page":6,"a":262},{"id":263,"en":"July","hint":"","full":"July","ar":"يوليو","pdf":"","page":6,"a":263},{"id":264,"en":"Jump","hint":"(verb)","full":"Jump (verb)","ar":"يقفز","pdf":"","page":6,"a":264},{"id":265,"en":"June","hint":"","full":"June","ar":"يونيو","pdf":"","page":6,"a":265},{"id":266,"en":"Key","hint":"","full":"Key","ar":"مفتاح","pdf":"","page":6,"a":266},{"id":267,"en":"Kill","hint":"(verb)","full":"Kill (verb)","ar":"يقتل","pdf":"","page":6,"a":267},{"id":268,"en":"Kilogram","hint":"","full":"Kilogram","ar":"كيلوجرام","pdf":"","page":6,"a":268},{"id":269,"en":"King","hint":"","full":"King","ar":"ملك","pdf":"","page":6,"a":269},{"id":270,"en":"Kiss","hint":"(verb)","full":"Kiss (verb)","ar":"يُقبِّل","pdf":"يقبل","page":7,"a":270},{"id":271,"en":"Kitchen","hint":"","full":"Kitchen","ar":"مطبخ","pdf":"","page":7,"a":271},{"id":272,"en":"Knee","hint":"","full":"Knee","ar":"ركبة","pdf":"","page":7,"a":272},{"id":273,"en":"Knife","hint":"","full":"Knife","ar":"سكين","pdf":"","page":7,"a":273},{"id":274,"en":"Lake","hint":"","full":"Lake","ar":"بحيرة","pdf":"","page":7,"a":274},{"id":275,"en":"Lamp","hint":"","full":"Lamp","ar":"مصباح","pdf":"","page":7,"a":275},{"id":276,"en":"Laptop","hint":"","full":"Laptop","ar":"حاسوب محمول","pdf":"","page":7,"a":276},{"id":277,"en":"Laugh","hint":"(verb)","full":"Laugh (verb)","ar":"يضحك","pdf":"","page":7,"a":277},{"id":278,"en":"Lawyer","hint":"","full":"Lawyer","ar":"محام","pdf":"","page":7,"a":278},{"id":279,"en":"Leaf","hint":"","full":"Leaf","ar":"ورقة الشجر","pdf":"","page":7,"a":279},{"id":280,"en":"Learn","hint":"(verb)","full":"Learn (verb)","ar":"يتعلم","pdf":"","page":7,"a":280},{"id":281,"en":"Left","hint":"(direction)","full":"Left (direction)","ar":"يسار","pdf":"","page":7,"a":281},{"id":282,"en":"Leg","hint":"","full":"Leg","ar":"ساق","pdf":"","page":7,"a":282},{"id":283,"en":"Lemon","hint":"","full":"Lemon","ar":"ليمون","pdf":"","page":7,"a":283},{"id":284,"en":"Letter","hint":"","full":"Letter","ar":"جواب","pdf":"","page":7,"a":284},{"id":285,"en":"Library","hint":"","full":"Library","ar":"مكتبة","pdf":"","page":7,"a":285},{"id":286,"en":"Lie down","hint":"(verb)","full":"Lie down (verb)","ar":"يستلقي","pdf":"","page":7,"a":286},{"id":287,"en":"Lift","hint":"(verb)","full":"Lift (verb)","ar":"يرفع","pdf":"","page":7,"a":287},{"id":288,"en":"Light","hint":"(/dark)","full":"Light (/dark)","ar":"فاتح / مضيء (عكس مظلم)","pdf":"مضئ / مظلم","page":7,"a":288},{"id":289,"en":"Light","hint":"(/heavy)","full":"Light (/heavy)","ar":"خفيف (عكس ثقيل)","pdf":"خفيف / ثقيل","page":7,"a":289},{"id":290,"en":"Light","hint":"(noun)","full":"Light (noun)","ar":"نور","pdf":"","page":7,"a":290},{"id":291,"en":"Lip","hint":"","full":"Lip","ar":"شفة","pdf":"","page":7,"a":291},{"id":292,"en":"Listen","hint":"(music) (verb)","full":"Listen (music) (verb)","ar":"يستمع لموسيقى","pdf":"","page":7,"a":292},{"id":293,"en":"Location","hint":"","full":"Location","ar":"موقع","pdf":"","page":7,"a":293},{"id":294,"en":"Lock","hint":"(noun)","full":"Lock (noun)","ar":"قفل","pdf":"يقفل","page":8,"a":294},{"id":295,"en":"Long","hint":"","full":"Long","ar":"طويل","pdf":"","page":8,"a":295},{"id":296,"en":"Loose","hint":"","full":"Loose","ar":"مرتخي","pdf":"","page":8,"a":296},{"id":297,"en":"Lose","hint":"(verb)","full":"Lose (verb)","ar":"يخسر","pdf":"","page":8,"a":297},{"id":298,"en":"Loud","hint":"","full":"Loud","ar":"عال","pdf":"","page":8,"a":298},{"id":299,"en":"Love","hint":"(verb)","full":"Love (verb)","ar":"يحب","pdf":"","page":8,"a":299},{"id":300,"en":"Low","hint":"","full":"Low","ar":"منخفض","pdf":"","page":7,"a":300},{"id":301,"en":"Lunch","hint":"","full":"Lunch","ar":"غداء","pdf":"","page":7,"a":301},{"id":302,"en":"Magazine","hint":"","full":"Magazine","ar":"مجلة","pdf":"","page":7,"a":302},{"id":303,"en":"Male","hint":"","full":"Male","ar":"ذكر","pdf":"","page":7,"a":303},{"id":304,"en":"Man","hint":"","full":"Man","ar":"رجل","pdf":"","page":7,"a":304},{"id":305,"en":"Manager","hint":"","full":"Manager","ar":"مدير","pdf":"","page":7,"a":305},{"id":306,"en":"Map","hint":"","full":"Map","ar":"خريطة","pdf":"","page":7,"a":306},{"id":307,"en":"March","hint":"","full":"March","ar":"مارس","pdf":"","page":7,"a":307},{"id":308,"en":"Market","hint":"","full":"Market","ar":"سوق","pdf":"","page":7,"a":308},{"id":309,"en":"Marriage","hint":"","full":"Marriage","ar":"زواج","pdf":"","page":7,"a":309},{"id":310,"en":"Marry","hint":"(verb)","full":"Marry (verb)","ar":"يتزوج","pdf":"","page":7,"a":310},{"id":311,"en":"Material","hint":"","full":"Material","ar":"مادة / خامة","pdf":"مواد","page":7,"a":311},{"id":312,"en":"May","hint":"","full":"May","ar":"مايو","pdf":"","page":8,"a":312},{"id":313,"en":"Mean","hint":"(/nice)","full":"Mean (/nice)","ar":"لئيم (عكس لطيف)","pdf":"حسن/سيء","page":8,"a":313},{"id":314,"en":"Medicine","hint":"","full":"Medicine","ar":"دواء","pdf":"","page":8,"a":314},{"id":315,"en":"Melt","hint":"","full":"Melt","ar":"يذوب","pdf":"","page":8,"a":315},{"id":316,"en":"Metal","hint":"","full":"Metal","ar":"معدن","pdf":"حديد","page":8,"a":316},{"id":317,"en":"Meter","hint":"","full":"Meter","ar":"متر","pdf":"","page":8,"a":317},{"id":318,"en":"Milk","hint":"","full":"Milk","ar":"حليب","pdf":"","page":8,"a":318},{"id":319,"en":"Million","hint":"","full":"Million","ar":"مليون","pdf":"","page":8,"a":319},{"id":320,"en":"Minute","hint":"","full":"Minute","ar":"دقيقة","pdf":"","page":8,"a":320},{"id":321,"en":"Mix/stir","hint":"(verb)","full":"Mix/stir (verb)","ar":"يخلط/يقلب","pdf":"","page":8,"a":321},{"id":322,"en":"Monday","hint":"","full":"Monday","ar":"اثنين","pdf":"","page":8,"a":322},{"id":323,"en":"Money","hint":"","full":"Money","ar":"مال","pdf":"","page":8,"a":323},{"id":324,"en":"Month","hint":"","full":"Month","ar":"شهر","pdf":"","page":8,"a":324},{"id":325,"en":"Moon","hint":"","full":"Moon","ar":"قمر","pdf":"","page":8,"a":325},{"id":326,"en":"Morning","hint":"","full":"Morning","ar":"الصباح الباكر","pdf":"","page":8,"a":326},{"id":327,"en":"Mother","hint":"","full":"Mother","ar":"أم","pdf":"","page":8,"a":327},{"id":328,"en":"Mountain","hint":"","full":"Mountain","ar":"جبل","pdf":"","page":8,"a":328},{"id":329,"en":"Mouse","hint":"","full":"Mouse","ar":"فأر","pdf":"","page":8,"a":329},{"id":330,"en":"Mouth","hint":"","full":"Mouth","ar":"فم","pdf":"","page":8,"a":330},{"id":331,"en":"Movie","hint":"","full":"Movie","ar":"فيلم","pdf":"","page":8,"a":331},{"id":332,"en":"Murder","hint":"(noun)","full":"Murder (noun)","ar":"جريمة قتل","pdf":"","page":8,"a":332},{"id":333,"en":"Music","hint":"","full":"Music","ar":"موسيقى","pdf":"أغاني","page":8,"a":333},{"id":334,"en":"Narrow","hint":"","full":"Narrow","ar":"ضيق","pdf":"","page":8,"a":334},{"id":335,"en":"Nature","hint":"","full":"Nature","ar":"طبيعة","pdf":"طبيعي","page":8,"a":335},{"id":336,"en":"Neck","hint":"","full":"Neck","ar":"رقبة","pdf":"","page":9,"a":336},{"id":337,"en":"Needle","hint":"","full":"Needle","ar":"إبرة","pdf":"","page":9,"a":337},{"id":338,"en":"Neighbor","hint":"","full":"Neighbor","ar":"جار","pdf":"","page":9,"a":338},{"id":339,"en":"Network","hint":"","full":"Network","ar":"شبكة","pdf":"","page":9,"a":339},{"id":340,"en":"New","hint":"","full":"New","ar":"جديد","pdf":"","page":8,"a":340},{"id":341,"en":"Newspaper","hint":"","full":"Newspaper","ar":"جريدة أخبار","pdf":"","page":8,"a":341},{"id":342,"en":"Nice","hint":"","full":"Nice","ar":"لطيف","pdf":"","page":8,"a":342},{"id":343,"en":"Night","hint":"","full":"Night","ar":"ليل","pdf":"","page":8,"a":343},{"id":344,"en":"Nine","hint":"","full":"Nine","ar":"تسعة","pdf":"","page":8,"a":344},{"id":345,"en":"Nineteen","hint":"","full":"Nineteen","ar":"تسعة عشر","pdf":"","page":8,"a":345},{"id":346,"en":"Ninety","hint":"","full":"Ninety","ar":"تسعون","pdf":"","page":8,"a":346},{"id":347,"en":"No","hint":"","full":"No","ar":"لا","pdf":"","page":8,"a":347},{"id":348,"en":"North","hint":"","full":"North","ar":"شمال","pdf":"","page":8,"a":348},{"id":349,"en":"Nose","hint":"","full":"Nose","ar":"أنف","pdf":"","page":8,"a":349},{"id":350,"en":"Note","hint":"(on a paper)","full":"Note (on a paper)","ar":"ملاحظة","pdf":"","page":8,"a":350},{"id":351,"en":"November","hint":"","full":"November","ar":"نوفمبر","pdf":"","page":8,"a":351},{"id":352,"en":"Nuclear","hint":"","full":"Nuclear","ar":"نووي","pdf":"","page":8,"a":352},{"id":353,"en":"Number","hint":"","full":"Number","ar":"رقم","pdf":"","page":8,"a":353},{"id":354,"en":"Ocean","hint":"","full":"Ocean","ar":"محيط","pdf":"","page":9,"a":354},{"id":355,"en":"October","hint":"","full":"October","ar":"أكتوبر","pdf":"","page":9,"a":355},{"id":356,"en":"Office","hint":"","full":"Office","ar":"مكتب","pdf":"","page":9,"a":356},{"id":357,"en":"Oil","hint":"","full":"Oil","ar":"زيت","pdf":"","page":9,"a":357},{"id":358,"en":"Old","hint":"(/new)","full":"Old (/new)","ar":"قديم (عكس جديد)","pdf":"قديم/ جديد","page":9,"a":358},{"id":359,"en":"Old","hint":"(/young)","full":"Old (/young)","ar":"كبير السن (عكس صغير)","pdf":"كبير / يافع","page":9,"a":359},{"id":360,"en":"One","hint":"","full":"One","ar":"واحد","pdf":"","page":9,"a":360},{"id":361,"en":"Open","hint":"(verb)","full":"Open (verb)","ar":"يفتح","pdf":"","page":9,"a":361},{"id":362,"en":"Orange","hint":"(color)","full":"Orange (color)","ar":"لون برتقالي","pdf":"","page":9,"a":362},{"id":363,"en":"Orange","hint":"(food)","full":"Orange (food)","ar":"برتقالة","pdf":"","page":9,"a":363},{"id":364,"en":"Outside","hint":"","full":"Outside","ar":"بالخارج","pdf":"","page":9,"a":364},{"id":365,"en":"Page","hint":"","full":"Page","ar":"صفحة","pdf":"","page":9,"a":365},{"id":366,"en":"Pain","hint":"","full":"Pain","ar":"ألم","pdf":"","page":9,"a":366},{"id":367,"en":"Paint","hint":"","full":"Paint","ar":"طلاء / دهان","pdf":"رسمة","page":9,"a":367},{"id":368,"en":"Pants","hint":"","full":"Pants","ar":"بنطال","pdf":"","page":9,"a":368},{"id":369,"en":"Paper","hint":"","full":"Paper","ar":"ورقة","pdf":"","page":9,"a":369},{"id":370,"en":"Parent","hint":"","full":"Parent","ar":"أحد الوالدين","pdf":"الأبوين","page":9,"a":370},{"id":371,"en":"Park","hint":"(location)","full":"Park (location)","ar":"حديقة عامة / منتزه","pdf":"يركن","page":9,"a":371},{"id":372,"en":"Pass","hint":"(verb)","full":"Pass (verb)","ar":"يمرّ / يمرّر","pdf":"يمرر","page":9,"a":372},{"id":373,"en":"Patient","hint":"(noun)","full":"Patient (noun)","ar":"مريض","pdf":"","page":9,"a":373},{"id":374,"en":"Pattern","hint":"","full":"Pattern","ar":"نمط","pdf":"","page":9,"a":374},{"id":375,"en":"Pay","hint":"(Verb)","full":"Pay (Verb)","ar":"يدفع","pdf":"","page":9,"a":375},{"id":376,"en":"Peace","hint":"","full":"Peace","ar":"سلام","pdf":"","page":9,"a":376},{"id":377,"en":"Pen","hint":"","full":"Pen","ar":"قلم","pdf":"","page":9,"a":377},{"id":378,"en":"Pencil","hint":"","full":"Pencil","ar":"قلم رصاص","pdf":"","page":10,"a":378},{"id":379,"en":"Person","hint":"","full":"Person","ar":"شخص","pdf":"","page":10,"a":379},{"id":380,"en":"Photograph","hint":"","full":"Photograph","ar":"صورة فوتوغرافية","pdf":"","page":9,"a":380},{"id":381,"en":"Piece","hint":"","full":"Piece","ar":"قطعة","pdf":"","page":9,"a":381},{"id":382,"en":"Pig","hint":"","full":"Pig","ar":"خنزير","pdf":"","page":9,"a":382},{"id":383,"en":"Pink","hint":"","full":"Pink","ar":"وردي","pdf":"","page":9,"a":383},{"id":384,"en":"Plane","hint":"","full":"Plane","ar":"طائرة","pdf":"","page":9,"a":384},{"id":385,"en":"Plant","hint":"(noun)","full":"Plant (noun)","ar":"نبات","pdf":"","page":9,"a":385},{"id":386,"en":"Plastic","hint":"","full":"Plastic","ar":"بلاستيك","pdf":"","page":9,"a":386},{"id":387,"en":"Plate","hint":"","full":"Plate","ar":"طبق","pdf":"","page":9,"a":387},{"id":388,"en":"Play","hint":"(verb)","full":"Play (verb)","ar":"يلعب","pdf":"","page":9,"a":388},{"id":389,"en":"Player","hint":"","full":"Player","ar":"لاعب","pdf":"","page":9,"a":389},{"id":390,"en":"Pocket","hint":"","full":"Pocket","ar":"جيب","pdf":"","page":9,"a":390},{"id":391,"en":"Poison","hint":"(noun)","full":"Poison (noun)","ar":"سم","pdf":"","page":9,"a":391},{"id":392,"en":"Police","hint":"","full":"Police","ar":"شرطة","pdf":"","page":9,"a":392},{"id":393,"en":"Pool","hint":"","full":"Pool","ar":"حمام سباحة","pdf":"","page":9,"a":393},{"id":394,"en":"Poor","hint":"","full":"Poor","ar":"فقير","pdf":"","page":9,"a":394},{"id":395,"en":"Pork","hint":"","full":"Pork","ar":"لحم خنزير","pdf":"","page":9,"a":395},{"id":396,"en":"Pound","hint":"(weight)","full":"Pound (weight)","ar":"رطل (باوند)","pdf":"باوند","page":10,"a":396},{"id":397,"en":"Pray","hint":"(verb)","full":"Pray (verb)","ar":"يصلي","pdf":"","page":10,"a":397},{"id":398,"en":"President","hint":"","full":"President","ar":"رئيس","pdf":"","page":10,"a":398},{"id":399,"en":"Price","hint":"","full":"Price","ar":"سعر","pdf":"","page":10,"a":399},{"id":400,"en":"Priest","hint":"","full":"Priest","ar":"كاهن","pdf":"","page":10,"a":400},{"id":401,"en":"Prison","hint":"","full":"Prison","ar":"السجن","pdf":"","page":10,"a":401},{"id":402,"en":"Program","hint":"(computer)","full":"Program (computer)","ar":"برنامج","pdf":"","page":10,"a":402},{"id":403,"en":"Pull","hint":"(verb)","full":"Pull (verb)","ar":"يسحب","pdf":"","page":10,"a":403},{"id":404,"en":"Push","hint":"(verb)","full":"Push (verb)","ar":"يدفع","pdf":"","page":10,"a":404},{"id":405,"en":"Queen","hint":"","full":"Queen","ar":"ملكة","pdf":"","page":10,"a":405},{"id":406,"en":"Quiet","hint":"","full":"Quiet","ar":"هادئ","pdf":"","page":10,"a":406},{"id":407,"en":"Race","hint":"(ethnicity)","full":"Race (ethnicity)","ar":"عرق","pdf":"","page":10,"a":407},{"id":408,"en":"Race","hint":"(sport)","full":"Race (sport)","ar":"سباق","pdf":"","page":10,"a":408},{"id":409,"en":"Radio","hint":"","full":"Radio","ar":"راديو","pdf":"","page":10,"a":409},{"id":410,"en":"Rain","hint":"(noun)","full":"Rain (noun)","ar":"مطر","pdf":"","page":10,"a":410},{"id":411,"en":"Red","hint":"","full":"Red","ar":"أحمر","pdf":"","page":10,"a":411},{"id":412,"en":"Religion","hint":"","full":"Religion","ar":"دين","pdf":"","page":10,"a":412},{"id":413,"en":"Reporter","hint":"","full":"Reporter","ar":"مراسل","pdf":"","page":10,"a":413},{"id":414,"en":"Restaurant","hint":"","full":"Restaurant","ar":"مطعم","pdf":"","page":10,"a":414},{"id":415,"en":"Rice","hint":"","full":"Rice","ar":"أرز","pdf":"","page":10,"a":415},{"id":416,"en":"Rich","hint":"","full":"Rich","ar":"غني","pdf":"","page":10,"a":416},{"id":417,"en":"Right","hint":"(direction)","full":"Right (direction)","ar":"يمين","pdf":"","page":10,"a":417},{"id":418,"en":"Ring","hint":"","full":"Ring","ar":"خاتم","pdf":"","page":10,"a":418},{"id":419,"en":"River","hint":"","full":"River","ar":"نهر","pdf":"","page":10,"a":419},{"id":420,"en":"Roof","hint":"","full":"Roof","ar":"سطح","pdf":"","page":10,"a":420},{"id":421,"en":"Room","hint":"(in a house)","full":"Room (in a house)","ar":"غرفة","pdf":"","page":10,"a":421},{"id":422,"en":"Root","hint":"","full":"Root","ar":"جذر","pdf":"","page":10,"a":422},{"id":423,"en":"Run","hint":"(verb)","full":"Run (verb)","ar":"يركض","pdf":"","page":10,"a":423},{"id":424,"en":"Sad","hint":"","full":"Sad","ar":"حزين","pdf":"حزن","page":10,"a":424},{"id":425,"en":"Salt","hint":"","full":"Salt","ar":"ملح","pdf":"","page":10,"a":425},{"id":426,"en":"Sand","hint":"","full":"Sand","ar":"رمال","pdf":"","page":10,"a":426},{"id":427,"en":"Saturday","hint":"","full":"Saturday","ar":"السبت","pdf":"","page":10,"a":427},{"id":428,"en":"School","hint":"","full":"School","ar":"مدرسة","pdf":"","page":10,"a":428},{"id":429,"en":"Science","hint":"","full":"Science","ar":"علوم","pdf":"","page":10,"a":429},{"id":430,"en":"Screen","hint":"","full":"Screen","ar":"شاشة","pdf":"","page":10,"a":430},{"id":431,"en":"Sea","hint":"","full":"Sea","ar":"بحر","pdf":"","page":10,"a":431},{"id":432,"en":"Season","hint":"","full":"Season","ar":"موسم","pdf":"","page":10,"a":432},{"id":433,"en":"Second","hint":"(2nd)","full":"Second (2nd)","ar":"الثاني","pdf":"","page":10,"a":433},{"id":434,"en":"Second","hint":"(time)","full":"Second (time)","ar":"ثانية (وحدة زمن)","pdf":"للمرة الثانية","page":10,"a":434},{"id":435,"en":"Secretary","hint":"","full":"Secretary","ar":"سكرتير","pdf":"سكرتارية","page":10,"a":435},{"id":436,"en":"See","hint":"(a bird)","full":"See (a bird)","ar":"يرى طائر","pdf":"","page":10,"a":436},{"id":437,"en":"Seed","hint":"","full":"Seed","ar":"بذرة","pdf":"","page":10,"a":437},{"id":438,"en":"Sell","hint":"(verb)","full":"Sell (verb)","ar":"يبيع","pdf":"","page":11,"a":438},{"id":439,"en":"September","hint":"","full":"September","ar":"سبتمبر","pdf":"","page":11,"a":439},{"id":440,"en":"Seven","hint":"","full":"Seven","ar":"سبعة","pdf":"","page":11,"a":440},{"id":441,"en":"Seventeen","hint":"","full":"Seventeen","ar":"سبعة عشر","pdf":"","page":11,"a":441},{"id":442,"en":"Seventy","hint":"","full":"Seventy","ar":"سبعون","pdf":"","page":11,"a":442},{"id":443,"en":"Sex","hint":"(gender)","full":"Sex (gender)","ar":"نوع","pdf":"","page":11,"a":443},{"id":444,"en":"Sex","hint":"(the act)","full":"Sex (the act)","ar":"الجنس","pdf":"","page":11,"a":444},{"id":445,"en":"Shake","hint":"(verb)","full":"Shake (verb)","ar":"يرج","pdf":"","page":11,"a":445},{"id":446,"en":"Shallow","hint":"","full":"Shallow","ar":"ضحل","pdf":"سطحي","page":11,"a":446},{"id":447,"en":"She","hint":"","full":"She","ar":"هي","pdf":"","page":11,"a":447},{"id":448,"en":"Ship","hint":"","full":"Ship","ar":"سفينة","pdf":"","page":11,"a":448},{"id":449,"en":"Shirt","hint":"","full":"Shirt","ar":"قميص","pdf":"","page":11,"a":449},{"id":450,"en":"Shoes","hint":"","full":"Shoes","ar":"حذاء","pdf":"","page":11,"a":450},{"id":451,"en":"Shoot","hint":"(a gun)","full":"Shoot (a gun)","ar":"يطلق النار","pdf":"","page":11,"a":451},{"id":452,"en":"Short","hint":"(long)","full":"Short (long)","ar":"قصير (عكس طويل في المسافة)","pdf":"قصير/طويل المسافة","page":11,"a":452},{"id":453,"en":"Short","hint":"(vs.tall)","full":"Short (vs.tall)","ar":"قصير القامة (عكس طويل)","pdf":"قصير/طويل القامة","page":11,"a":453},{"id":454,"en":"Shoulder","hint":"","full":"Shoulder","ar":"كتف","pdf":"","page":11,"a":454},{"id":455,"en":"Sick","hint":"","full":"Sick","ar":"مريض","pdf":"","page":11,"a":455},{"id":456,"en":"Side","hint":"","full":"Side","ar":"جانب","pdf":"","page":11,"a":456},{"id":457,"en":"Sign","hint":"(noun)","full":"Sign (noun)","ar":"علامة","pdf":"","page":11,"a":457},{"id":458,"en":"Sign","hint":"(verb)","full":"Sign (verb)","ar":"يوقع","pdf":"","page":11,"a":458},{"id":459,"en":"Silver","hint":"","full":"Silver","ar":"فضة","pdf":"فضي","page":11,"a":459},{"id":460,"en":"Sing","hint":"(verb)","full":"Sing (verb)","ar":"يغني","pdf":"","page":11,"a":460},{"id":461,"en":"Sister","hint":"","full":"Sister","ar":"أخت","pdf":"","page":11,"a":461},{"id":462,"en":"Sit","hint":"(verb)","full":"Sit (verb)","ar":"يجلس","pdf":"","page":11,"a":462},{"id":463,"en":"Six","hint":"","full":"Six","ar":"ستة","pdf":"","page":11,"a":463},{"id":464,"en":"Sixteen","hint":"","full":"Sixteen","ar":"ستة عشر","pdf":"","page":11,"a":464},{"id":465,"en":"Sixty","hint":"","full":"Sixty","ar":"ستون","pdf":"","page":11,"a":465},{"id":466,"en":"Skin","hint":"","full":"Skin","ar":"بشرة","pdf":"","page":11,"a":466},{"id":467,"en":"Skirt","hint":"","full":"Skirt","ar":"تنورة","pdf":"","page":11,"a":467},{"id":468,"en":"Sky","hint":"","full":"Sky","ar":"سماء","pdf":"","page":11,"a":468},{"id":469,"en":"Sleep","hint":"(verb)","full":"Sleep (verb)","ar":"ينام","pdf":"","page":11,"a":469},{"id":470,"en":"Slow","hint":"","full":"Slow","ar":"بطيء","pdf":"بطئ","page":11,"a":470},{"id":471,"en":"Small/little","hint":"","full":"Small/little","ar":"صغير","pdf":"","page":11,"a":471},{"id":472,"en":"Smell","hint":"(verb)","full":"Smell (verb)","ar":"يشم","pdf":"","page":11,"a":472},{"id":473,"en":"Smile","hint":"(verb)","full":"Smile (verb)","ar":"يبتسم","pdf":"","page":11,"a":473},{"id":474,"en":"Snow","hint":"(verb)","full":"Snow (verb)","ar":"يتساقط الثلج","pdf":"ثلج","page":11,"a":474},{"id":475,"en":"Soap","hint":"","full":"Soap","ar":"صابونة","pdf":"","page":11,"a":475},{"id":476,"en":"Soft","hint":"","full":"Soft","ar":"ناعم","pdf":"","page":11,"a":476},{"id":477,"en":"Soil/earth","hint":"","full":"Soil/earth","ar":"تربة الأرض","pdf":"","page":11,"a":477},{"id":478,"en":"Soldier","hint":"","full":"Soldier","ar":"جندي","pdf":"","page":11,"a":478},{"id":479,"en":"Son","hint":"","full":"Son","ar":"ابن","pdf":"إبن","page":11,"a":479},{"id":480,"en":"Song","hint":"","full":"Song","ar":"أغنية","pdf":"","page":11,"a":480},{"id":481,"en":"Sound","hint":"","full":"Sound","ar":"صوت","pdf":"","page":11,"a":481},{"id":482,"en":"Soup","hint":"","full":"Soup","ar":"شوربة","pdf":"","page":12,"a":482},{"id":483,"en":"South","hint":"","full":"South","ar":"جنوب","pdf":"","page":12,"a":483},{"id":484,"en":"Space","hint":"(outer space)","full":"Space (outer space)","ar":"الفضاء","pdf":"فضاء","page":12,"a":484},{"id":485,"en":"Speak/say","hint":"(verb)","full":"Speak/say (verb)","ar":"يتحدث","pdf":"","page":12,"a":485},{"id":486,"en":"Spoon","hint":"","full":"Spoon","ar":"ملعقة","pdf":"","page":12,"a":486},{"id":487,"en":"Sport","hint":"","full":"Sport","ar":"رياضة","pdf":"","page":12,"a":487},{"id":488,"en":"Spring","hint":"(season)","full":"Spring (season)","ar":"ربيع","pdf":"","page":12,"a":488},{"id":489,"en":"Square","hint":"","full":"Square","ar":"مربع","pdf":"","page":12,"a":489},{"id":490,"en":"Stain","hint":"","full":"Stain","ar":"بقعة","pdf":"","page":12,"a":490},{"id":491,"en":"Stand","hint":"(verb)","full":"Stand (verb)","ar":"يقف","pdf":"","page":12,"a":491},{"id":492,"en":"Star","hint":"","full":"Star","ar":"نجمة","pdf":"","page":12,"a":492},{"id":493,"en":"Stone","hint":"","full":"Stone","ar":"صخرة","pdf":"","page":12,"a":493},{"id":494,"en":"Stop","hint":"(verb)","full":"Stop (verb)","ar":"يتوقف","pdf":"","page":12,"a":494},{"id":495,"en":"Store/shop","hint":"","full":"Store/shop","ar":"متجر","pdf":"","page":12,"a":495},{"id":496,"en":"Straight","hint":"","full":"Straight","ar":"مستقيم","pdf":"","page":12,"a":496},{"id":497,"en":"Street/road","hint":"","full":"Street/road","ar":"طريق","pdf":"","page":12,"a":497},{"id":498,"en":"Strong","hint":"","full":"Strong","ar":"قوي","pdf":"","page":12,"a":498},{"id":499,"en":"Student","hint":"","full":"Student","ar":"طالب","pdf":"","page":12,"a":499},{"id":500,"en":"Sugar","hint":"","full":"Sugar","ar":"سكر","pdf":"","page":12,"a":500},{"id":501,"en":"Suit","hint":"(noun)","full":"Suit (noun)","ar":"بدلة","pdf":"","page":12,"a":501},{"id":502,"en":"Summer","hint":"","full":"Summer","ar":"صيف","pdf":"","page":12,"a":502},{"id":503,"en":"Sun","hint":"","full":"Sun","ar":"شمس","pdf":"","page":12,"a":503},{"id":504,"en":"Sunday","hint":"","full":"Sunday","ar":"الأحد","pdf":"","page":12,"a":504},{"id":505,"en":"Sweet","hint":"(noun)","full":"Sweet (noun)","ar":"حلوى","pdf":"حلوي","page":12,"a":505},{"id":506,"en":"Swim","hint":"(verb)","full":"Swim (verb)","ar":"يسبح","pdf":"يعوم","page":12,"a":506},{"id":507,"en":"T-shirt","hint":"","full":"T-shirt","ar":"تي شيرت","pdf":"","page":12,"a":507},{"id":508,"en":"Table","hint":"","full":"Table","ar":"طاولة","pdf":"","page":12,"a":508},{"id":509,"en":"Tall","hint":"","full":"Tall","ar":"طويل","pdf":"","page":12,"a":509},{"id":510,"en":"Taste","hint":"(verb)","full":"Taste (verb)","ar":"يتذوق","pdf":"","page":12,"a":510},{"id":511,"en":"Tea","hint":"","full":"Tea","ar":"شاي","pdf":"","page":12,"a":511},{"id":512,"en":"Teach","hint":"(verb)","full":"Teach (verb)","ar":"يُدرِّس / يُعلِّم","pdf":"يدرس","page":12,"a":512},{"id":513,"en":"Teacher","hint":"","full":"Teacher","ar":"مدرس","pdf":"","page":12,"a":513},{"id":514,"en":"Team","hint":"","full":"Team","ar":"فريق","pdf":"","page":12,"a":514},{"id":515,"en":"Tear","hint":"(drop)","full":"Tear (drop)","ar":"دمعة","pdf":"","page":12,"a":515},{"id":516,"en":"Technology","hint":"","full":"Technology","ar":"تكنولوجيا","pdf":"","page":12,"a":516},{"id":517,"en":"Telephone","hint":"","full":"Telephone","ar":"هاتف","pdf":"","page":12,"a":517},{"id":518,"en":"Television","hint":"","full":"Television","ar":"تلفاز","pdf":"","page":12,"a":518},{"id":519,"en":"Temperature","hint":"","full":"Temperature","ar":"درجة الحرارة","pdf":"","page":12,"a":519},{"id":520,"en":"Ten","hint":"","full":"Ten","ar":"عشرة","pdf":"","page":12,"a":520},{"id":521,"en":"Theater","hint":"","full":"Theater","ar":"مسرح","pdf":"","page":12,"a":521},{"id":522,"en":"They","hint":"","full":"They","ar":"هم","pdf":"","page":12,"a":522},{"id":523,"en":"Thick","hint":"","full":"Thick","ar":"سميك","pdf":"","page":12,"a":523},{"id":524,"en":"Thin","hint":"","full":"Thin","ar":"رفيع","pdf":"","page":13,"a":524},{"id":525,"en":"Think","hint":"(verb)","full":"Think (verb)","ar":"يفكر","pdf":"","page":13,"a":525},{"id":526,"en":"Third","hint":"(3rd)","full":"Third (3rd)","ar":"الثالث","pdf":"","page":13,"a":526},{"id":527,"en":"Thirteen","hint":"","full":"Thirteen","ar":"ثلاثة عشر","pdf":"ثالثة عشر","page":13,"a":527},{"id":528,"en":"Thirty","hint":"","full":"Thirty","ar":"ثلاثون","pdf":"","page":13,"a":528},{"id":529,"en":"Thousand","hint":"","full":"Thousand","ar":"ألف","pdf":"الف","page":13,"a":529},{"id":530,"en":"Three","hint":"","full":"Three","ar":"ثلاثة","pdf":"","page":13,"a":530},{"id":531,"en":"Throw","hint":"(verb)","full":"Throw (verb)","ar":"يرمي","pdf":"","page":13,"a":531},{"id":532,"en":"Thursday","hint":"","full":"Thursday","ar":"الخميس","pdf":"","page":13,"a":532},{"id":533,"en":"Ticket","hint":"(train)","full":"Ticket (train)","ar":"تذكرة قطار","pdf":"","page":13,"a":533},{"id":534,"en":"Tight","hint":"","full":"Tight","ar":"مشدود","pdf":"","page":13,"a":534},{"id":535,"en":"Time","hint":"(noun)","full":"Time (noun)","ar":"وقت","pdf":"","page":13,"a":535},{"id":536,"en":"Tire","hint":"(of a car)","full":"Tire (of a car)","ar":"إطار السيارة","pdf":"","page":13,"a":536},{"id":537,"en":"Toe","hint":"","full":"Toe","ar":"إصبع القدم","pdf":"","page":13,"a":537},{"id":538,"en":"Tongue","hint":"","full":"Tongue","ar":"لسان","pdf":"","page":13,"a":538},{"id":539,"en":"Tool","hint":"","full":"Tool","ar":"أداة","pdf":"","page":13,"a":539},{"id":540,"en":"Tooth","hint":"","full":"Tooth","ar":"سِنّ (أسنان)","pdf":"سنة ) اسنان(","page":12,"a":540},{"id":541,"en":"Top","hint":"","full":"Top","ar":"القمة","pdf":"","page":12,"a":541},{"id":542,"en":"Touch","hint":"(verb)","full":"Touch (verb)","ar":"يلمس","pdf":"","page":13,"a":542},{"id":543,"en":"Town","hint":"","full":"Town","ar":"مدينة","pdf":"","page":13,"a":543},{"id":544,"en":"Train","hint":"(noun)","full":"Train (noun)","ar":"قطار","pdf":"","page":13,"a":544},{"id":545,"en":"Train station","hint":"","full":"Train station","ar":"محطة قطار","pdf":"","page":13,"a":545},{"id":546,"en":"Transportation","hint":"","full":"Transportation","ar":"وسائل النقل","pdf":"","page":13,"a":546},{"id":547,"en":"Tree","hint":"","full":"Tree","ar":"شجرة","pdf":"","page":13,"a":547},{"id":548,"en":"Truck","hint":"","full":"Truck","ar":"شاحنة","pdf":"","page":13,"a":548},{"id":549,"en":"Tuesday","hint":"","full":"Tuesday","ar":"الثلاثاء","pdf":"","page":13,"a":549},{"id":550,"en":"Turn","hint":"(verb)","full":"Turn (verb)","ar":"يستدير / يلتفّ","pdf":"منعطف","page":13,"a":550},{"id":551,"en":"Twelve","hint":"","full":"Twelve","ar":"اثنا عشر","pdf":"أثني عشر","page":13,"a":551},{"id":552,"en":"Twenty","hint":"","full":"Twenty","ar":"عشرون","pdf":"","page":13,"a":552},{"id":553,"en":"Twenty","hint":"(one,etc.)","full":"Twenty (one,etc.)","ar":"واحد و عشرون","pdf":"","page":13,"a":553},{"id":554,"en":"Two","hint":"","full":"Two","ar":"اثنان","pdf":"","page":13,"a":554},{"id":555,"en":"Ugly","hint":"","full":"Ugly","ar":"قبيح","pdf":"","page":13,"a":555},{"id":556,"en":"University","hint":"","full":"University","ar":"جامعة","pdf":"","page":13,"a":556},{"id":557,"en":"Up","hint":"","full":"Up","ar":"أعلى","pdf":"","page":13,"a":557},{"id":558,"en":"Valley","hint":"","full":"Valley","ar":"الوادي","pdf":"","page":13,"a":558},{"id":559,"en":"Verb","hint":"","full":"Verb","ar":"فعل","pdf":"","page":13,"a":559},{"id":560,"en":"Victim","hint":"","full":"Victim","ar":"ضحية","pdf":"","page":13,"a":560},{"id":561,"en":"Voice","hint":"(noun)","full":"Voice (noun)","ar":"صوت","pdf":"","page":13,"a":561},{"id":562,"en":"Vowel","hint":"","full":"Vowel","ar":"حرف متحرك","pdf":"","page":13,"a":562},{"id":563,"en":"Waiter","hint":"","full":"Waiter","ar":"نادل","pdf":"","page":13,"a":563},{"id":564,"en":"Wake up","hint":"(verb)","full":"Wake up (verb)","ar":"يستيقظ","pdf":"","page":13,"a":564},{"id":565,"en":"Walk","hint":"(verb)","full":"Walk (verb)","ar":"يمشي","pdf":"","page":13,"a":565},{"id":566,"en":"Wall","hint":"","full":"Wall","ar":"حائط","pdf":"","page":14,"a":566},{"id":567,"en":"War","hint":"","full":"War","ar":"حرب","pdf":"","page":14,"a":567},{"id":568,"en":"Warm","hint":"(adjective)","full":"Warm (adjective)","ar":"دافئ","pdf":"","page":14,"a":568},{"id":569,"en":"Wash","hint":"(verb)","full":"Wash (verb)","ar":"يغسل","pdf":"","page":14,"a":569},{"id":570,"en":"Watch","hint":"(TV) (verb)","full":"Watch (TV) (verb)","ar":"يشاهد التلفاز","pdf":"","page":14,"a":570},{"id":571,"en":"Water","hint":"(noun)","full":"Water (noun)","ar":"ماء","pdf":"","page":14,"a":571},{"id":572,"en":"Wave","hint":"(ocean)","full":"Wave (ocean)","ar":"موجة بحر","pdf":"","page":14,"a":572},{"id":573,"en":"We","hint":"","full":"We","ar":"نحن","pdf":"","page":14,"a":573},{"id":574,"en":"Weak","hint":"","full":"Weak","ar":"ضعيف","pdf":"","page":14,"a":574},{"id":575,"en":"Wear","hint":"(verb)","full":"Wear (verb)","ar":"يرتدي","pdf":"","page":14,"a":575},{"id":576,"en":"Wedding","hint":"","full":"Wedding","ar":"حفل زفاف","pdf":"","page":14,"a":576},{"id":577,"en":"Wednesday","hint":"","full":"Wednesday","ar":"الأربعاء","pdf":"","page":14,"a":577},{"id":578,"en":"Week","hint":"","full":"Week","ar":"أسبوع","pdf":"","page":14,"a":578},{"id":579,"en":"Weight","hint":"","full":"Weight","ar":"وزن","pdf":"","page":14,"a":579},{"id":580,"en":"West","hint":"","full":"West","ar":"الغرب","pdf":"","page":13,"a":580},{"id":581,"en":"Wet","hint":"(adjective)","full":"Wet (adjective)","ar":"مبتل","pdf":"","page":13,"a":581},{"id":582,"en":"White","hint":"","full":"White","ar":"أبيض","pdf":"","page":13,"a":582},{"id":583,"en":"Wide","hint":"","full":"Wide","ar":"واسع","pdf":"","page":13,"a":583},{"id":584,"en":"Wife","hint":"","full":"Wife","ar":"زوجة","pdf":"","page":14,"a":584},{"id":585,"en":"Win","hint":"(verb)","full":"Win (verb)","ar":"يفوز","pdf":"","page":14,"a":585},{"id":586,"en":"Wind","hint":"(noun)","full":"Wind (noun)","ar":"رياح","pdf":"","page":14,"a":586},{"id":587,"en":"Window","hint":"","full":"Window","ar":"نافذة","pdf":"","page":14,"a":587},{"id":588,"en":"Wine","hint":"","full":"Wine","ar":"نبيذ","pdf":"","page":14,"a":588},{"id":589,"en":"Wing","hint":"","full":"Wing","ar":"جناح","pdf":"","page":14,"a":589},{"id":590,"en":"Winter","hint":"","full":"Winter","ar":"شتاء","pdf":"","page":14,"a":590},{"id":591,"en":"Woman","hint":"","full":"Woman","ar":"امرأة","pdf":"مرأة","page":14,"a":591},{"id":592,"en":"Wood","hint":"","full":"Wood","ar":"خشب","pdf":"","page":14,"a":592},{"id":593,"en":"Work","hint":"(verb)","full":"Work (verb)","ar":"يعمل","pdf":"","page":14,"a":593},{"id":594,"en":"World","hint":"","full":"World","ar":"عالم","pdf":"","page":14,"a":594},{"id":595,"en":"Write","hint":"(verb)","full":"Write (verb)","ar":"يكتب","pdf":"","page":14,"a":595},{"id":596,"en":"Yard","hint":"","full":"Yard","ar":"ساحة","pdf":"","page":14,"a":596},{"id":597,"en":"Year","hint":"","full":"Year","ar":"سنة","pdf":"","page":14,"a":597},{"id":598,"en":"Yellow","hint":"","full":"Yellow","ar":"أصفر","pdf":"","page":14,"a":598},{"id":599,"en":"Yes","hint":"","full":"Yes","ar":"نعم","pdf":"","page":14,"a":599},{"id":600,"en":"You","hint":"(singular/plural)","full":"You (singular/plural)","ar":"أنت/أنتم","pdf":"","page":14,"a":600},{"id":601,"en":"Young","hint":"","full":"Young","ar":"صغير السن","pdf":"","page":14,"a":601},{"id":602,"en":"Zero","hint":"","full":"Zero","ar":"صفر","pdf":"","page":14,"a":602}];
@@ -3684,6 +3801,7 @@ const CONFUSABLE_ID_MAP = (() => {
 
 function pairKeyOf(pair){
   if(!pair) return '';
+  if(pair.customId) return 'cp_' + pair.customId;
   return Math.min(pair.idA, pair.idB) + '_' + Math.max(pair.idA, pair.idB);
 }
 
@@ -4121,6 +4239,7 @@ function migrate(s){
   if(typeof s.rpIndex!=='number') s.rpIndex=0;
   if(typeof s.doneToday!=='number') s.doneToday=0;
   if(!s.compareStats || typeof s.compareStats!=='object' || Array.isArray(s.compareStats)) s.compareStats={};
+  if(!Array.isArray(s.customPairs)) s.customPairs=[];
   if(!s.goals || typeof s.goals!=='object' || Array.isArray(s.goals)){
     s.goals={skipped:true, completed_at:null, answers:[]};
   }else{
@@ -4175,7 +4294,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -4789,13 +4908,13 @@ function findSentenceById(sid){
   return null;
 }
 
-function playAudioBlob(blob, btn, seq){
+function playAudioBlob(blob, btn, seq, slow){
   if(seq !== sentPlaySeq) return;
   if(sentObjUrl){ try{ URL.revokeObjectURL(sentObjUrl); }catch(e){} }
   sentObjUrl = URL.createObjectURL(blob);
   const myUrl = sentObjUrl;
   player.src = myUrl;
-  player.playbackRate = 1;
+  player.playbackRate = slow ? 0.72 : 1;
   player.preservesPitch = true;
   if(btn){ btn.classList.add('playing'); playingBtn = btn; }
   const cleanup = () => {
@@ -4808,7 +4927,7 @@ function playAudioBlob(blob, btn, seq){
   if(p && p.catch) p.catch(() => cleanup());
 }
 
-async function playSentenceAudio(item, btn){
+async function playSentenceAudio(item, btn, slow){
   if(!item) return;
   if(btn && btn.classList.contains('playing')){ stopAudio(); return; }
   if(btn && btn.classList.contains('is-loading')) return;
@@ -4819,7 +4938,7 @@ async function playSentenceAudio(item, btn){
   const cached = await idbGet('audio', item.id);
   if(cached && cached.blob){
     if(btn) btn.classList.add('is-cached');
-    playAudioBlob(cached.blob, btn, seq);
+    playAudioBlob(cached.blob, btn, seq, slow);
     return;
   }
 
@@ -4837,7 +4956,7 @@ async function playSentenceAudio(item, btn){
       btn.innerHTML = I.volume;
     }
     syncUnitDownloadUi();
-    playAudioBlob(blob, btn, seq);
+    playAudioBlob(blob, btn, seq, slow);
   }catch(e){
     if(btn){
       btn.classList.remove('is-loading');
@@ -6133,47 +6252,55 @@ function buildStudyCardMarkup(w, opts){
   const backPlayBtnId = o.backPlayBtnId || 'pBtn2';
   const backSlowBtnId = o.backSlowBtnId || '';
   const frontPrompt = o.frontPrompt || 'اكتب الكلمة الإنجليزية التي تسمعها';
-  const isLong = (w.en || '').length > (compact ? 10 : 14);
+  const enLen = (w.en || '').length;
+  const isLong = enLen > (compact ? 10 : 14);
+  const wordSizeCls = (compact && enLen > 24) ? ' sentence' : (isLong ? ' long' : '');
+  const effectiveMode = (mode === 'write' && o.listenOnly) ? 'listen' : mode;
   const audioBtns = '<div class="audio-row">'
     + '<button class="playbtn" id="' + playBtnId + '" type="button" aria-label="استمع للنطق">' + I.volume + '</button>'
     + '<button class="slowbtn" id="' + slowBtnId + '" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button></div>';
-  const enBlock = '<div class="word ' + (isLong ? 'long' : '') + '">' + esc(w.en) + '</div>'
+  const enBlock = '<div class="word' + wordSizeCls + '">' + esc(w.en) + '</div>'
     + (w.hint ? '<div class="hint">' + esc(w.hint) + '</div>' : '');
-  const arBlock = '<div class="meaning">' + esc(w.ar) + '</div>'
+  const arBlock = (w.ar ? '<div class="meaning">' + esc(w.ar) + '</div>' : '')
     + (w.note ? '<div class="pdfnote">' + esc(w.note) + '</div>' : '');
 
   let front = '';
-  if(mode === 'read') front = enBlock + audioBtns;
-  else if(mode === 'listen') front = '<div class="muted small">استمع… ما هذه الكلمة؟ وما معناها؟</div>' + audioBtns;
-  else front = '<div class="muted tiny">' + esc(frontPrompt) + '</div>'
-    + '<div class="meaning" style="' + (compact ? 'margin-top:4px' : 'font-size:26px;margin-top:6px') + '">' + esc(w.ar) + '</div>' + audioBtns
-    + '<input id="' + inputId + '" class="en' + (compact ? ' cmp-input' : '') + '" dir="ltr" placeholder="type here…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(typedVal) + '"'
-    + (compact ? '' : ' style="margin-top:14px;text-align:center;font-size:18px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);width:min(100%,320px)"') + '>';
+  if(effectiveMode === 'read') front = enBlock + audioBtns;
+  else if(effectiveMode === 'listen'){
+    front = '<div class="muted ' + (compact ? 'tiny' : 'small') + '">' + esc(o.listenPrompt || 'استمع… ما هذه الكلمة؟ وما معناها؟') + '</div>'
+      + (w.ar ? '<div class="meaning" style="margin-top:6px">' + esc(w.ar) + '</div>' : '')
+      + audioBtns;
+  } else {
+    front = '<div class="muted tiny">' + esc(frontPrompt) + '</div>'
+      + '<div class="meaning" style="' + (compact ? 'margin-top:4px' : 'font-size:26px;margin-top:6px') + '">' + esc(w.ar) + '</div>' + audioBtns
+      + '<input id="' + inputId + '" class="en' + (compact ? ' cmp-input' : '') + '" dir="ltr" placeholder="type here…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(typedVal) + '"'
+      + (compact ? '' : ' style="margin-top:14px;text-align:center;font-size:18px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);width:min(100%,320px)"') + '>';
+  }
 
   let back = '';
   if(isFlipped){
     let verdict = '';
-    if(mode === 'write'){
+    if(effectiveMode === 'write'){
       const ok = checkTyped(typedVal, w);
       verdict = '<div class="' + (compact ? 'cmp-verdict' : '') + '" style="font-weight:700;color:' + (ok ? 'var(--ok)' : 'var(--again)') + ';margin-bottom:4px">'
         + (ok ? 'صحيح' : 'الإجابة: ' + esc(w.en)) + '</div>';
       if(!ok && typedVal) verdict = '<div style="font-size:' + (compact ? '11.5px' : '13px') + ';color:var(--again)">كتبت: ' + esc(typedVal) + '</div>' + verdict;
     }
-    const enEcho = '<div class="word ' + (isLong ? 'long' : '') + '"'
-      + (compact ? '' : ' style="font-size:' + (mode === 'read' ? '20px' : 'clamp(22px,6vw,30px)') + ';color:' + (mode === 'read' ? 'var(--muted)' : 'var(--ink)') + '"')
+    const enEcho = '<div class="word' + wordSizeCls + '"'
+      + (compact ? '' : ' style="font-size:' + (effectiveMode === 'read' ? '20px' : 'clamp(22px,6vw,30px)') + ';color:' + (effectiveMode === 'read' ? 'var(--muted)' : 'var(--ink)') + '"')
       + '>' + esc(w.en) + '</div>'
       + (compact && w.hint ? '<div class="hint">' + esc(w.hint) + '</div>' : '');
     const backAudio = '<div class="audio-row" style="margin-top:' + (compact ? '10px' : '16px') + '">'
       + '<button class="playbtn" id="' + backPlayBtnId + '" type="button" aria-label="استمع">' + I.volume + '</button>'
       + (backSlowBtnId ? '<button class="slowbtn" id="' + backSlowBtnId + '" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button>' : '')
       + '</div>';
-    back = verdict + enEcho + '<div class="sep"></div>' + arBlock + backAudio;
+    back = verdict + enEcho + (arBlock ? '<div class="sep"></div>' + arBlock : '') + backAudio;
   }
 
   const metaFront = o.metaFront || (w.base ? ('كلمة رقم ' + (w.id + 1) + ' من ' + BASE_COUNT + ' · صفحة ' + w.page + ' في الكتيب') : 'من كلماتك · ' + esc(w.ar));
   const metaBack = o.metaBack || (w.base ? ('صفحة ' + w.page) : 'من كلماتك');
-  const frontBot = botPoses(mode === 'listen' ? 'thinking' : 'reading', ['reading', 'thinking']);
-  const backBot = mode === 'write'
+  const frontBot = botPoses(effectiveMode === 'listen' ? 'thinking' : 'reading', ['reading', 'thinking']);
+  const backBot = effectiveMode === 'write'
     ? (checkTyped(typedVal, w) ? botPoses('excited', ['excited', 'crying']) : botPoses('crying', ['crying', 'excited']))
     : botPoses('explaining', ['explaining', 'reading', 'excited', 'dizzy', 'shrug', 'determined', 'crying', 'trophy']);
 
@@ -6388,20 +6515,168 @@ function undo(){
 /* ---------- compare ---------- */
 let compareState = null;
 
+function getAllComparePairs(){
+  const list = CONFUSABLE_PAIRS.map((p, i) => ({
+    idx: i,
+    isCustom: false,
+    pairKey: pairKeyOf(p),
+    idA: p.idA,
+    idB: p.idB,
+    a: { kind: 'word', uid: 'w' + p.idA },
+    b: { kind: 'word', uid: 'w' + p.idB }
+  }));
+  (S.customPairs || []).forEach(cp => {
+    if(!cp || !cp.a || !cp.b) return;
+    list.push({
+      idx: list.length,
+      isCustom: true,
+      customId: cp.id,
+      pairKey: 'cp_' + cp.id,
+      a: cp.a,
+      b: cp.b
+    });
+  });
+  return list;
+}
+
+function resolveCompareEntry(ref){
+  if(!ref) return null;
+  if(ref.kind === 'word'){
+    const w = ref.uid ? byUid(ref.uid) : null;
+    if(w){
+      return {
+        ...w,
+        kind: 'word',
+        uid: w.uid,
+        metaFront: w.base ? ('كلمة رقم ' + (w.id + 1)) : 'من كلماتك',
+        metaBack: w.base ? ('صفحة ' + w.page) : 'من كلماتك'
+      };
+    }
+    return {
+      kind: 'manual',
+      en: ref.en || '',
+      ar: ref.ar || '',
+      hint: '',
+      note: '',
+      metaFront: 'كلمة مخصّصة',
+      metaBack: 'كلمة مخصّصة'
+    };
+  }
+  if(ref.kind === 'sentence'){
+    const live = ref.sid ? findSentenceById(ref.sid) : null;
+    const s = live || ref;
+    return {
+      kind: 'sentence',
+      id: ref.sid || s.id,
+      sid: ref.sid || s.id,
+      en: s.en || '',
+      ar: s.ar || '',
+      hint: '',
+      note: s.note || '',
+      audio_path: s.audio_path || ref.audio_path || '',
+      metaFront: 'كتاب 5000 جملة',
+      metaBack: (live && live.unit) ? live.unit : 'كتاب 5000 جملة'
+    };
+  }
+  return {
+    kind: 'manual',
+    en: ref.en || '',
+    ar: ref.ar || '',
+    hint: '',
+    note: '',
+    metaFront: 'إدخال يدوي',
+    metaBack: 'مقارنة مخصّصة'
+  };
+}
+
+function playCompareEntry(entry, slow, btn){
+  if(!entry) return;
+  if(entry.kind === 'word' && entry.uid){
+    const w = byUid(entry.uid);
+    if(w) return playWord(w, slow, btn);
+  }
+  if(entry.kind === 'sentence'){
+    return playSentenceAudio({ id: entry.sid, en: entry.en, ar: entry.ar, audio_path: entry.audio_path }, btn, slow);
+  }
+  return playNaturalAudio(entry.en, slow, btn);
+}
+
+function serializeCompareRef(entry){
+  if(!entry) return null;
+  if(entry.kind === 'word') return { kind: 'word', uid: entry.uid, en: entry.en, ar: entry.ar || '' };
+  if(entry.kind === 'sentence') return { kind: 'sentence', sid: entry.sid, en: entry.en, ar: entry.ar || '', audio_path: entry.audio_path || '' };
+  return { kind: 'manual', en: entry.en, ar: entry.ar || '' };
+}
+
+function saveCustomPair(refA, refB){
+  const a = serializeCompareRef(refA);
+  const b = serializeCompareRef(refB);
+  if(!a || !b || !a.en || !b.en) return null;
+  S.customPairs = S.customPairs || [];
+  const cp = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), a, b, createdAt: Date.now() };
+  S.customPairs.push(cp);
+  saveNow();
+  return CONFUSABLE_PAIRS.length + S.customPairs.length - 1;
+}
+
+function deleteCustomPair(customId){
+  if(!customId || !Array.isArray(S.customPairs)) return;
+  const idx = S.customPairs.findIndex(x => x && x.id === customId);
+  if(idx === -1) return;
+  S.customPairs.splice(idx, 1);
+  saveNow();
+}
+
+function startCustomCompare(refA, refB, opts){
+  const o = opts || {};
+  const returnView = o.returnView || (compareState && compareState.returnView) || 'browse';
+  if(o.save){
+    const savedIdx = saveCustomPair(refA, refB);
+    if(savedIdx !== null){
+      startCompare(savedIdx, returnView, null);
+      toast('تم حفظ الزوج وبدء المقارنة');
+      return;
+    }
+  }
+  compareState = {
+    pairIndex: -1,
+    isEphemeral: true,
+    pairKey: 'ephem_' + norm(refA.en) + '_' + norm(refB.en),
+    entryA: serializeCompareRef(refA),
+    entryB: serializeCompareRef(refB),
+    returnView,
+    fromStudyPair: null,
+    flipped: false,
+    typedA: '',
+    typedB: '',
+    quizTarget: null,
+    quizChoice: null
+  };
+  show('compare');
+}
+
 function startCompare(pairIndex, returnView, fromStudyPair){
-  if(!CONFUSABLE_PAIRS.length) return;
-  const total = CONFUSABLE_PAIRS.length;
+  const all = getAllComparePairs();
+  if(!all.length) return;
+  const total = all.length;
   const idx = ((Number(pairIndex) || 0) % total + total) % total;
-  const pair = CONFUSABLE_PAIRS[idx];
-  let idA = pair.idA, idB = pair.idB;
+  const pair = all[idx];
+  let entryA = pair.a, entryB = pair.b;
   if(fromStudyPair){
     const wa = byUid(fromStudyPair.uidA), wb = byUid(fromStudyPair.uidB);
-    if(wa && wb && wa.base && wb.base){ idA = wa.id; idB = wb.id; }
+    if(wa && wb && wa.base && wb.base){
+      entryA = { kind: 'word', uid: wa.uid };
+      entryB = { kind: 'word', uid: wb.uid };
+    }
   }
   compareState = {
     pairIndex: idx,
-    idA,
-    idB,
+    isCustom: !!pair.isCustom,
+    customId: pair.customId || null,
+    isEphemeral: false,
+    pairKey: pair.pairKey,
+    entryA,
+    entryB,
     returnView: returnView || 'browse',
     fromStudyPair: fromStudyPair || null,
     flipped: false,
@@ -6438,9 +6713,9 @@ function bindCompareAudioButtons(wA, wB){
     ['#cmpPlayBackB', wB, false],
     ['#cmpSlowBackB', wB, true]
   ];
-  bindings.forEach(([sel, word, isSlow]) => {
+  bindings.forEach(([sel, entry, isSlow]) => {
     const btn = $(sel);
-    if(btn) btn.onclick = e => { e.stopPropagation(); playWord(word, isSlow, btn); };
+    if(btn) btn.onclick = e => { e.stopPropagation(); playCompareEntry(entry, isSlow, btn); };
   });
 }
 
@@ -6449,9 +6724,9 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
   if(!mount || !compareState || !compareState.flipped) return;
   if(!compareState.quizTarget) compareState.quizTarget = Math.random() < 0.5 ? 'A' : 'B';
 
-  const pair = CONFUSABLE_PAIRS[compareState.pairIndex];
-  const key = pairKeyOf(pair);
-  const st = (S.compareStats && S.compareStats[key]) || { attempts: 0, correct: 0 };
+  const allPairs = getAllComparePairs();
+  const key = compareState.pairKey || '';
+  const st = (key && S.compareStats && S.compareStats[key]) || { attempts: 0, correct: 0 };
   const targetSide = compareState.quizTarget;
   const targetWord = targetSide === 'A' ? wA : wB;
   const choice = compareState.quizChoice;
@@ -6464,25 +6739,28 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
       if(side === targetSide) cls += ' is-correct';
       else if(side === choice) cls += ' is-wrong';
     }
+    const longCls = (w.en || '').length > 18 ? ' is-long' : '';
     return '<button class="' + cls + '" id="cmpChoice' + side + '" type="button"' + (answered ? ' disabled' : '') + '>'
-      + '<span class="en-lbl" dir="ltr">' + esc(w.en) + '</span>'
-      + (answered ? '<span class="ar-lbl">' + esc(w.ar) + '</span>' : '')
+      + '<span class="en-lbl' + longCls + '" dir="ltr">' + esc(w.en) + '</span>'
+      + (answered && w.ar ? '<span class="ar-lbl">' + esc(w.ar) + '</span>' : '')
       + '</button>';
   };
 
   let feedbackHtml = '';
   if(answered){
+    const arNote = targetWord.ar ? ' (' + esc(targetWord.ar) + ')' : '';
     feedbackHtml = '<div class="cmp-quiz-feedback" style="color:' + (isCorrect ? 'var(--ok)' : 'var(--again)') + '">'
       + (isCorrect
-        ? 'أحسنت! استمعت وميّزت كلمة «' + esc(targetWord.en) + '» بنجاح 🎉'
-        : 'الإجابة الصحيحة هي «' + esc(targetWord.en) + '» (' + esc(targetWord.ar) + ') — استمع للفارق مرة أخرى.')
+        ? 'أحسنت! استمعت وميّزت «' + esc(targetWord.en) + '» بنجاح'
+        : 'الإجابة الصحيحة هي «' + esc(targetWord.en) + '»' + arNote + ' — استمع للفارق مرة أخرى.')
       + '</div>';
   }
 
+  const nextIdx = compareState.isEphemeral ? 0 : (compareState.pairIndex + 1);
   const actionsHtml = answered
     ? '<div class="cmp-quiz-actions">'
       + '<button class="btn soft sm" id="cmpQuizRetry" type="button">' + I.shuffle + ' جولة أخرى</button>'
-      + '<button class="btn pri sm" id="cmpQuizNextPair" type="button">الزوج التالي ' + I['chev-left'] + '</button>'
+      + (allPairs.length > 0 ? '<button class="btn pri sm" id="cmpQuizNextPair" type="button">الزوج التالي ' + I['chev-left'] + '</button>' : '')
       + (compareState.fromStudyPair
         ? '<button class="btn cta sm" id="cmpApproveStudy" type="button">' + I.check + ' اعتماد مراجعة الزوجين (جيد)</button>'
           + '<button class="btn soft sm" id="cmpReturnStudy" type="button">العودة للمراجعة</button>'
@@ -6493,7 +6771,7 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
   mount.innerHTML = '<div class="card cmp-quiz-card" id="cmpQuizCard">'
     + '<div class="cmp-quiz-head"><h3>اختبار التمييز النهائي</h3>'
     + '<span class="cmp-quiz-stat">التمييز: ' + st.correct + ' / ' + st.attempts + '</span></div>'
-    + '<p class="muted small" style="margin:0">يُشغَّل صوت إحدى الكلمتين عشوائيًا — استمع واختر الكلمة الصحيحة:</p>'
+    + '<p class="muted small" style="margin:0">يُشغَّل صوت أحد الطرفين عشوائيًا — استمع واختر الصحيح:</p>'
     + '<div class="audio-row" style="justify-content:center;margin-top:14px">'
     + '<button class="playbtn" id="cmpQuizPlay" type="button" aria-label="استمع لصوت الاختبار">' + I.volume + '</button>'
     + '<button class="slowbtn" id="cmpQuizSlow" type="button" aria-label="نطق بطيء" dir="ltr">' + I.snail + ' 0.7×</button>'
@@ -6504,8 +6782,8 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
     + '</div>';
 
   const qp = $('#cmpQuizPlay'), qs = $('#cmpQuizSlow');
-  if(qp) qp.onclick = () => playWord(targetWord, false, qp);
-  if(qs) qs.onclick = () => playWord(targetWord, true, qs);
+  if(qp) qp.onclick = () => playCompareEntry(targetWord, false, qp);
+  if(qs) qs.onclick = () => playCompareEntry(targetWord, true, qs);
 
   if(!answered){
     ['A', 'B'].forEach(side => {
@@ -6514,13 +6792,15 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
       btn.onclick = () => {
         if(!compareState || compareState.quizChoice !== null) return;
         compareState.quizChoice = side;
-        S.compareStats = S.compareStats || {};
-        const prevSt = S.compareStats[key] || { attempts: 0, correct: 0, lastAt: 0 };
-        prevSt.attempts = (prevSt.attempts || 0) + 1;
-        if(side === targetSide) prevSt.correct = (prevSt.correct || 0) + 1;
-        prevSt.lastAt = Date.now();
-        S.compareStats[key] = prevSt;
-        save();
+        if(key){
+          S.compareStats = S.compareStats || {};
+          const prevSt = S.compareStats[key] || { attempts: 0, correct: 0, lastAt: 0 };
+          prevSt.attempts = (prevSt.attempts || 0) + 1;
+          if(side === targetSide) prevSt.correct = (prevSt.correct || 0) + 1;
+          prevSt.lastAt = Date.now();
+          S.compareStats[key] = prevSt;
+          save();
+        }
         renderCompareQuiz(wA, wB, false);
         if(side === targetSide){
           const qCard = $('#cmpQuizCard');
@@ -6539,7 +6819,7 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
     const nextPairBtn = $('#cmpQuizNextPair');
     if(nextPairBtn) nextPairBtn.onclick = () => {
       if(!compareState) return;
-      startCompare(compareState.pairIndex + 1, compareState.returnView, null);
+      startCompare(nextIdx, compareState.returnView, null);
     };
     const approveBtn = $('#cmpApproveStudy');
     if(approveBtn) approveBtn.onclick = () => {
@@ -6556,45 +6836,99 @@ function renderCompareQuiz(wA, wB, autoplayQuiz){
   if(autoplayQuiz){
     setTimeout(() => {
       if(compareState && compareState.flipped && $('#v-compare').classList.contains('on')){
-        playWord(targetWord, false, $('#cmpQuizPlay'));
+        playCompareEntry(targetWord, false, $('#cmpQuizPlay'));
       }
     }, 320);
   }
 }
 
+function cmpPairOptionLabel(p, displayNum){
+  const wa = resolveCompareEntry(p.a), wb = resolveCompareEntry(p.b);
+  const st = S.compareStats && S.compareStats[p.pairKey];
+  const mark = (st && st.correct > 0) ? ' ✓' : '';
+  const clipTxt = t => {
+    const s = String(t || '');
+    return s.length > 22 ? s.slice(0, 20) + '…' : s;
+  };
+  return displayNum + '. ' + esc(clipTxt(wa ? wa.en : '')) + ' ↔ ' + esc(clipTxt(wb ? wb.en : '')) + mark;
+}
+
 function renderCompare(autoplayQuiz){
   if(!compareState) return;
-  const idx = compareState.pairIndex;
-  const wA = WORDS[compareState.idA], wB = WORDS[compareState.idB];
+  const allPairs = getAllComparePairs();
+  const isEphem = !!compareState.isEphemeral;
+  const idx = isEphem ? -1 : compareState.pairIndex;
+  const wA = resolveCompareEntry(compareState.entryA);
+  const wB = resolveCompareEntry(compareState.entryB);
   if(!wA || !wB) return;
 
-  $('#compareNum').innerHTML = '<span dir="ltr">' + (idx + 1) + '/' + CONFUSABLE_PAIRS.length + '</span>';
+  $('#compareNum').innerHTML = isEphem
+    ? '<span>مخصّص</span>'
+    : '<span dir="ltr">' + (idx + 1) + '/' + allPairs.length + '</span>';
+
   const prevBtn = $('#cmpPrevBtn'), nextBtn = $('#cmpNextBtn'), sel = $('#cmpPairSelect'), backBtn = $('#compareBack');
+  const delBtn = $('#cmpDelPairBtn'), saveEphemBtn = $('#cmpSaveEphemeralBtn'), customBtn = $('#cmpCustomBtn');
   if(prevBtn){
     prevBtn.innerHTML = I['chev-right'];
-    prevBtn.onclick = () => startCompare(idx - 1, compareState.returnView, null);
+    prevBtn.onclick = () => startCompare(isEphem ? 0 : (idx - 1), compareState.returnView, null);
   }
   if(nextBtn){
     nextBtn.innerHTML = I['chev-left'];
-    nextBtn.onclick = () => startCompare(idx + 1, compareState.returnView, null);
+    nextBtn.onclick = () => startCompare(isEphem ? 0 : (idx + 1), compareState.returnView, null);
   }
   if(backBtn) backBtn.onclick = () => exitCompare();
+  if(delBtn){
+    const showDel = !isEphem && !!compareState.isCustom && !!compareState.customId;
+    delBtn.style.display = showDel ? 'inline-flex' : 'none';
+    delBtn.innerHTML = I.trash;
+    delBtn.onclick = () => {
+      if(!compareState || !compareState.customId) return;
+      deleteCustomPair(compareState.customId);
+      toast('تم حذف الزوج المخصّص');
+      startCompare(Math.max(0, idx - 1), compareState.returnView, null);
+    };
+  }
+  if(saveEphemBtn){
+    saveEphemBtn.style.display = isEphem ? 'inline-flex' : 'none';
+    saveEphemBtn.onclick = () => {
+      if(!compareState) return;
+      const savedIdx = saveCustomPair(compareState.entryA, compareState.entryB);
+      if(savedIdx !== null){
+        toast('تم حفظ الزوج في أزواجك المخصّصة');
+        startCompare(savedIdx, compareState.returnView, null);
+      }
+    };
+  }
+  if(customBtn) customBtn.onclick = () => openCustomCompareSheet();
+
   if(sel){
-    sel.innerHTML = CONFUSABLE_PAIRS.map((p, i) => {
-      const wa = WORDS[p.idA], wb = WORDS[p.idB];
-      const st = S.compareStats && S.compareStats[pairKeyOf(p)];
-      const mark = (st && st.correct > 0) ? ' ✓' : '';
-      return '<option value="' + i + '"' + (i === idx ? ' selected' : '') + '>'
-        + (i + 1) + '. ' + esc(wa ? wa.en : p.idA) + ' ↔ ' + esc(wb ? wb.en : p.idB) + mark + '</option>';
-    }).join('');
-    sel.onchange = e => startCompare(+e.target.value, compareState.returnView, null);
+    const builtIn = allPairs.filter(p => !p.isCustom);
+    const customList = allPairs.filter(p => p.isCustom);
+    let optsHtml = isEphem ? '<option value="__ephem__" selected>مقارنة مخصّصة حالية</option>' : '';
+    optsHtml += '<optgroup label="أزواج التطبيق (' + builtIn.length + ')">'
+      + builtIn.map((p, i) => '<option value="' + p.idx + '"' + (!isEphem && p.idx === idx ? ' selected' : '') + '>' + cmpPairOptionLabel(p, i + 1) + '</option>').join('')
+      + '</optgroup>';
+    if(customList.length){
+      optsHtml += '<optgroup label="أزواجي المخصّصة (' + customList.length + ')">'
+        + customList.map((p, i) => '<option value="' + p.idx + '"' + (!isEphem && p.idx === idx ? ' selected' : '') + '>' + cmpPairOptionLabel(p, i + 1) + '</option>').join('')
+        + '</optgroup>';
+    }
+    sel.innerHTML = optsHtml;
+    sel.onchange = e => {
+      if(e.target.value === '__ephem__') return;
+      startCompare(+e.target.value, compareState.returnView, null);
+    };
   }
 
   const A = $('#compareArea');
   if(!A) return;
+  const listenOnlyA = !wA.ar || (wA.en || '').trim().length > 32 || wA.kind === 'sentence';
+  const listenOnlyB = !wB.ar || (wB.en || '').trim().length > 32 || wB.kind === 'sentence';
   const cardAHtml = buildStudyCardMarkup(wA, {
     mode: 'write',
     compact: true,
+    listenOnly: listenOnlyA,
+    listenPrompt: wA.kind === 'sentence' ? 'استمع للجملة وقارن' : 'استمع للنطق وقارن',
     flipped: compareState.flipped,
     typed: compareState.typedA,
     cardId: 'cmpCardA',
@@ -6604,13 +6938,15 @@ function renderCompare(autoplayQuiz){
     backPlayBtnId: 'cmpPlayBackA',
     backSlowBtnId: 'cmpSlowBackA',
     frontPrompt: 'اسمع واكتب الكلمة',
-    badgeHtml: '<span class="badge">الكلمة ١</span>',
-    metaFront: 'كلمة رقم ' + (wA.id + 1),
-    metaBack: 'صفحة ' + wA.page
+    badgeHtml: '<span class="badge">الطرف ١</span>',
+    metaFront: wA.metaFront || 'الطرف الأول',
+    metaBack: wA.metaBack || 'الطرف الأول'
   });
   const cardBHtml = buildStudyCardMarkup(wB, {
     mode: 'write',
     compact: true,
+    listenOnly: listenOnlyB,
+    listenPrompt: wB.kind === 'sentence' ? 'استمع للجملة وقارن' : 'استمع للنطق وقارن',
     flipped: compareState.flipped,
     typed: compareState.typedB,
     cardId: 'cmpCardB',
@@ -6620,9 +6956,9 @@ function renderCompare(autoplayQuiz){
     backPlayBtnId: 'cmpPlayBackB',
     backSlowBtnId: 'cmpSlowBackB',
     frontPrompt: 'اسمع واكتب الكلمة',
-    badgeHtml: '<span class="badge rev">الكلمة ٢</span>',
-    metaFront: 'كلمة رقم ' + (wB.id + 1),
-    metaBack: 'صفحة ' + wB.page
+    badgeHtml: '<span class="badge rev">الطرف ٢</span>',
+    metaFront: wB.metaFront || 'الطرف الثاني',
+    metaBack: wB.metaBack || 'الطرف الثاني'
   });
 
   A.innerHTML = '<div class="cmp-grid">' + cardAHtml + cardBHtml + '</div>'
@@ -6637,7 +6973,7 @@ function renderCompare(autoplayQuiz){
   if(inA && !compareState.flipped){
     inA.oninput = e => { if(compareState) compareState.typedA = e.target.value; };
     inA.onkeydown = e => {
-      if(e.key === 'Enter'){ e.preventDefault(); if(inB) inB.focus(); }
+      if(e.key === 'Enter'){ e.preventDefault(); if(inB) inB.focus(); else flipCompare(); }
       e.stopPropagation();
     };
   }
@@ -6650,6 +6986,168 @@ function renderCompare(autoplayQuiz){
   }
   if(fb) fb.onclick = flipCompare;
   if(compareState.flipped) renderCompareQuiz(wA, wB, !!autoplayQuiz);
+}
+
+/* ---------- custom compare picker sheet ---------- */
+let cmpPickerDraft = {
+  slot: 'A',
+  src: { A: 'words', B: 'words' },
+  q: { A: '', B: '' },
+  entryA: null,
+  entryB: null,
+  loadingSent: false
+};
+
+function renderCustomCompareSheet(){
+  const slot = cmpPickerDraft.slot;
+  const src = cmpPickerDraft.src[slot] || 'words';
+  const tabA = $('#cmpSlotTabA'), tabB = $('#cmpSlotTabB');
+  const valA = $('#cmpSlotValA'), valB = $('#cmpSlotValB');
+  if(tabA){
+    tabA.classList.toggle('on', slot === 'A');
+    tabA.setAttribute('aria-selected', slot === 'A' ? 'true' : 'false');
+  }
+  if(tabB){
+    tabB.classList.toggle('on', slot === 'B');
+    tabB.setAttribute('aria-selected', slot === 'B' ? 'true' : 'false');
+  }
+  if(valA) valA.textContent = cmpPickerDraft.entryA ? cmpPickerDraft.entryA.en : 'لم يُختر بعد';
+  if(valB) valB.textContent = cmpPickerDraft.entryB ? cmpPickerDraft.entryB.en : 'لم يُختر بعد';
+
+  $$('[data-cmp-src]').forEach(b => b.classList.toggle('on', b.dataset.cmpSrc === src));
+
+  const searchWrap = $('#cmpPickerSearchWrap'), manualWrap = $('#cmpManualWrap');
+  const startBtn = $('#cmpCustomStartBtn');
+  if(startBtn) startBtn.disabled = !(cmpPickerDraft.entryA && cmpPickerDraft.entryB);
+
+  if(src === 'manual'){
+    if(searchWrap) searchWrap.style.display = 'none';
+    if(manualWrap) manualWrap.style.display = 'flex';
+    const curEntry = slot === 'A' ? cmpPickerDraft.entryA : cmpPickerDraft.entryB;
+    const enInp = $('#cmpManualEn'), arInp = $('#cmpManualAr');
+    if(enInp) enInp.value = (curEntry && curEntry.kind === 'manual') ? (curEntry.en || '') : '';
+    if(arInp) arInp.value = (curEntry && curEntry.kind === 'manual') ? (curEntry.ar || '') : '';
+    return;
+  }
+
+  if(searchWrap) searchWrap.style.display = 'block';
+  if(manualWrap) manualWrap.style.display = 'none';
+  const searchInp = $('#cmpPickerSearch');
+  if(searchInp) searchInp.value = cmpPickerDraft.q[slot] || '';
+  const query = (cmpPickerDraft.q[slot] || '').trim().toLowerCase();
+  const listEl = $('#cmpPickerList'), metaEl = $('#cmpPickerMeta');
+  if(!listEl || !metaEl) return;
+
+  const curSelected = slot === 'A' ? cmpPickerDraft.entryA : cmpPickerDraft.entryB;
+  let items = [];
+  if(src === 'words'){
+    const ordered = WORDS.slice().sort((x, y) => (x.base === y.base ? 0 : (x.base ? 1 : -1)));
+    const filtered = query
+      ? ordered.filter(w => w.en.toLowerCase().includes(query) || (w.ar || '').toLowerCase().includes(query))
+      : ordered;
+    items = filtered.slice(0, 30).map(w => ({
+      kind: 'word',
+      uid: w.uid,
+      en: w.en,
+      ar: w.ar || '',
+      isSel: !!(curSelected && curSelected.kind === 'word' && curSelected.uid === w.uid)
+    }));
+    metaEl.textContent = query
+      ? ('نتائج مطابقة: ' + filtered.length + (filtered.length > 30 ? ' (أول 30)' : ''))
+      : ('كلمات التطبيق وكلماتي (' + WORDS.length + ' عنصرًا) — ابحث للاختيار');
+  } else if(src === 'sentences'){
+    if(!sentData){
+      metaEl.textContent = 'جارٍ تحميل كتاب 5000 جملة…';
+      listEl.innerHTML = '';
+      if(!cmpPickerDraft.loadingSent){
+        cmpPickerDraft.loadingSent = true;
+        loadSentencesData(false).then(() => {
+          cmpPickerDraft.loadingSent = false;
+          if($('#cmpCustomSheet').classList.contains('on')) renderCustomCompareSheet();
+        }).catch(() => {
+          cmpPickerDraft.loadingSent = false;
+          if(metaEl) metaEl.textContent = 'تعذّر تحميل كتاب 5000 جملة — يمكنك المحاولة مجددًا أو الكتابة يدويًا';
+        });
+      }
+      return;
+    }
+    const allSent = [];
+    for(let ui = 0; ui < sentData.units.length; ui++){
+      const u = sentData.units[ui];
+      for(let si = 0; si < u.items.length; si++){
+        const it = u.items[si];
+        if(!query || it.en.toLowerCase().includes(query) || (it.ar || '').toLowerCase().includes(query)){
+          allSent.push(it);
+          if(!query && allSent.length >= 30) break;
+        }
+      }
+      if(!query && allSent.length >= 30) break;
+    }
+    items = allSent.slice(0, 30).map(it => ({
+      kind: 'sentence',
+      sid: it.id,
+      en: it.en,
+      ar: it.ar || '',
+      audio_path: it.audio_path || '',
+      isSel: !!(curSelected && curSelected.kind === 'sentence' && curSelected.sid === it.id)
+    }));
+    metaEl.textContent = query
+      ? ('نتائج من كتاب 5000 جملة: ' + allSent.length + (allSent.length > 30 ? ' (أول 30)' : ''))
+      : 'اختر جملة أو ابحث بالإنجليزية أو العربية داخل كتاب 5000 جملة';
+  }
+
+  if(!items.length){
+    listEl.innerHTML = '<div class="small muted" style="padding:12px;text-align:center">لا توجد نتائج مطابقة — جرّب كلمة أخرى أو استخدم «كتابة يدوية»</div>';
+    return;
+  }
+
+  listEl.innerHTML = items.map((it, i) =>
+    '<div class="cmp-picker-row' + (it.isSel ? ' on' : '') + '" data-pick-idx="' + i + '" role="button" tabindex="0">'
+    + '<span class="cmp-picker-txt"><span class="cmp-picker-en" dir="ltr">' + esc(it.en) + '</span>'
+    + (it.ar ? '<span class="cmp-picker-ar">' + esc(it.ar) + '</span>' : '') + '</span>'
+    + '<button type="button" class="cmp-picker-play" data-pick-play="' + i + '" aria-label="استمع">' + I.volume + '</button>'
+    + '</div>'
+  ).join('');
+
+  listEl.querySelectorAll('[data-pick-play]').forEach(pb => {
+    pb.onclick = e => {
+      e.stopPropagation();
+      const it = items[+pb.dataset.pickPlay];
+      if(it) playCompareEntry(it, false, pb);
+    };
+  });
+  listEl.querySelectorAll('[data-pick-idx]').forEach(row => {
+    const choose = () => {
+      const it = items[+row.dataset.pickIdx];
+      if(!it) return;
+      if(slot === 'A'){
+        cmpPickerDraft.entryA = serializeCompareRef(it);
+        if(!cmpPickerDraft.entryB) cmpPickerDraft.slot = 'B';
+      } else {
+        cmpPickerDraft.entryB = serializeCompareRef(it);
+      }
+      renderCustomCompareSheet();
+    };
+    row.onclick = choose;
+    row.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); choose(); } };
+  });
+}
+
+function openCustomCompareSheet(){
+  cmpPickerDraft = {
+    slot: 'A',
+    src: { A: 'words', B: 'words' },
+    q: { A: '', B: '' },
+    entryA: null,
+    entryB: null,
+    loadingSent: false
+  };
+  const enInp = $('#cmpManualEn'), arInp = $('#cmpManualAr'), chk = $('#cmpSaveCustomChk');
+  if(enInp) enInp.value = '';
+  if(arInp) arInp.value = '';
+  if(chk) chk.checked = true;
+  renderCustomCompareSheet();
+  $('#cmpCustomSheet').classList.add('on');
 }
 
 /* ---------- repeat ---------- */
@@ -7972,23 +8470,40 @@ const GOALS_QUESTIONS = [
 const GUIDE_SECTIONS = [
   {
     title: '1. جزء الإنتاجية (كيف تحصل أعلى إنتاجية وبأقل مجهود)',
-    text: 'واحدة من أكبر العقبات التي من المحتمل أن تواجهك أثناء المذاكرة هي إحساسك بأنك لا تنجز، تظل تدرس لوقت كثير، ولكن في نهاية اليوم تجد نفسك لم تنجز ما كنت تريده. **مجهود كبير مقابل إنجاز بسيط = معادلة خاسرة.**\n\nأما **المعادلة الرابحة = أقل مجهود بأعلى إنتاجية ممكنة**، وهذا ما ستتعلمه في هذا القسم. بالإضافة لجزء مهم جدًا عن كيفية بناء العادات (**إذا أتقنت بناء العادات = سيكون نجاحك مسألة وقت فقط**).\n\n### الكتيّبات المطلوبة في هذا القسم:\n- **كتيب عمل لا أعذار**\n- **كتيب العادات**\n- **كتيب التسويف**',
-    booklets: ['كتيب عمل لا أعذار', 'كتيب العادات', 'كتيب التسويف']
+    text: 'واحدة من أكبر العقبات التي من المحتمل أن تواجهك أثناء المذاكرة هي إحساسك بأنك لا تنجز، تظل تدرس لوقت كثير، ولكن في نهاية اليوم تجد نفسك لم تنجز ما كنت تريده. **مجهود كبير مقابل إنجاز بسيط = معادلة خاسرة.**\n\nأما **المعادلة الرابحة = أقل مجهود بأعلى إنتاجية ممكنة**، وهذا ما ستتعلمه في هذا القسم. بالإضافة لجزء مهم جدًا عن كيفية بناء العادات (**إذا أتقنت بناء العادات = سيكون نجاحك مسألة وقت فقط**).\n\n### الكتيّبات المطلوبة في هذا القسم:\n- **عمل بلا أعذار**\n- **هندسة العادات**\n- **أسباب التسويف وبناء الأهداف**',
+    booklets: [
+      { label: 'عمل بلا أعذار', refId: 'booklet-16' },
+      { label: 'هندسة العادات', refId: 'booklet-03' },
+      { label: 'أسباب التسويف وبناء الأهداف', refId: 'booklet-05' }
+    ]
   },
   {
     title: '2. أساليب وطرق تعلم اللغات (بدون تلك الخطوة من الصعب أن تتعلم الإنجليزية)',
-    text: 'متعددو اللغات أو ما يُطلق عليهم الـ **polyglots** وهم أشهر ناس تتحدث اللغات في العالم، أتقنوا ست وسبع لغات وأحيانًا عشرة، نشروا كتب ومحاضرات عديدة عن كيفية تعلم اللغات، مثل كتاب **Master english fast** و **The linguist** وغيرهم الكثير.\n\n### الكتيّبات المطلوبة في هذا القسم:\n- **بداخل عقل متعددي اللغات**\n- **ازاي تتعلم انجليزي زي م اتعلمت عربي**\n- **أشهر 15 خرافات تمنعك من إتقان الإنجليزية**\n- **ازاي تتعلم انجليزي زي الاطفال**\n- **كتيب ذاكرة ضد النسيان**\n\n> إحصائياً: **70%** من الأشخاص الذين أهملوا "أساليب وطرق تعلم اللغات" لم يتعلموا اللغة إلى الان، كن مختلفاً عنهم وانضم إلي **نادي الـ 30%**.',
-    booklets: ['بداخل عقل متعددي اللغات', 'ازاي تتعلم انجليزي زي م اتعلمت عربي', 'أشهر 15 خرافات تمنعك من إتقان الإنجليزية', 'ازاي تتعلم انجليزي زي الاطفال', 'كتيب ذاكرة ضد النسيان']
+    text: 'متعددو اللغات أو ما يُطلق عليهم الـ **polyglots** وهم أشهر ناس تتحدث اللغات في العالم، أتقنوا ست وسبع لغات وأحيانًا عشرة، نشروا كتب ومحاضرات عديدة عن كيفية تعلم اللغات، مثل كتاب **Master english fast** و **The linguist** وغيرهم الكثير.\n\n### الكتيّبات المطلوبة في هذا القسم:\n- **ما بداخل عقل متعددي اللغات**\n- **كيف تتعلم الإنجليزية كالعربية**\n- **أشهر 10 خرافات تمنعك من تعلم الإنجليزية**\n- **كيف تتعلم الإنجليزية مثل الأطفال**\n- **ذاكرة ضد النسيان**\n\n> إحصائياً: **70%** من الأشخاص الذين أهملوا "أساليب وطرق تعلم اللغات" لم يتعلموا اللغة إلى الآن، كن مختلفاً عنهم وانضم إلى **نادي الـ 30%**.',
+    booklets: [
+      { label: 'ما بداخل عقل متعددي اللغات', refId: 'booklet-13' },
+      { label: 'كيف تتعلم الإنجليزية كالعربية', refId: 'booklet-17' },
+      { label: 'أشهر 10 خرافات تمنعك من تعلم الإنجليزية', refId: 'booklet-14' },
+      { label: 'كيف تتعلم الإنجليزية مثل الأطفال', refId: 'booklet-11' },
+      { label: 'ذاكرة ضد النسيان', refId: 'booklet-10' }
+    ]
   },
   {
     title: '3. مواد مذاكرة اللغة ذاتها',
-    text: 'بعدما تنتهي من الخطوات السابقة، ستنتقل إلى عملية المذاكرة نفسها وهنا ينقسم الأمر إلى شقين:\n- **كتاب أهم 5000 جملة تحتاجهم في الإنجليزية**\n- **مواد خطة الـ 300 يوم**\n\nحتى تعرف كيفية مذاكرتهم ستقرأ كتيب **خريطة اللغة الإنجليزية** وستجد فيه خطة المذاكرة بشكل مفصل، بحيث تكون جاهزاً للتطبيق مباشرة.',
-    booklets: ['كتاب أهم 5000 جملة تحتاجهم في الإنجليزية', 'مواد خطة الـ 300 يوم', 'خريطة اللغة الإنجليزية']
+    text: 'بعدما تنتهي من الخطوات السابقة، ستنتقل إلى عملية المذاكرة نفسها وهنا ينقسم الأمر إلى شقين:\n- **كتاب أهم 5000 جملة تحتاجهم في الإنجليزية**\n- **خطة الـ300 يوم**\n\nحتى تعرف كيفية مذاكرتهم ستقرأ كتيب **دليلك لإتقان اللغة — خريطة الطريق** وستجد فيه خطة المذاكرة بشكل مفصل، بحيث تكون جاهزاً للتطبيق مباشرة.',
+    booklets: [
+      { label: 'كتاب أهم 5000 جملة', view: 'sentences' },
+      { label: 'خطة الـ300 يوم', view: 'plan' },
+      { label: 'دليلك لإتقان اللغة — خريطة الطريق', refId: 'booklet-12' }
+    ]
   },
   {
     title: '4. المهارات الشخصية الحياتية (مهارات مضاعفة الأرباح)',
     text: 'انت بنسبة كبيرة تتعلم اللغة لكي تستخدمها في قطاع الأعمال (عالم التجارة والوظائف والعمل الحر) هذا العالم الواسع يحتاج إلى مهارات من نوع خاص، وأنا كنت حريص على تعليمك تلك المهارات لتنطلق بكل قوة.\n\nلابد أن تستوعب أن **المهارات الشخصية الحياتية** هي التي ستقودك إلى مضاعفة أرباحك المالية، كما أن الفرق الجوهري بين أي اثنين في قطاع الأعمال، هو في مدى إتقانهم للمهارات الشخصية والحياتية.\n\n### الكتيّبات المطلوبة في هذا القسم:\n- **51 قانون لا يقبل الجدل في التفاوض**\n- **مقابلة عمل بلا أخطاء**',
-    booklets: ['51 قانون لا يقبل الجدل في التفاوض', 'مقابلة عمل بلا أخطاء']
+    booklets: [
+      { label: '51 قانون لا يقبل الجدل في التفاوض', soon: true },
+      { label: 'مقابلة عمل بلا أخطاء', soon: true }
+    ]
   }
 ];
 
@@ -8062,9 +8577,18 @@ function renderGuide(){
     const statusIcon = isDone
       ? '<span style="color:var(--pri,#3B82F6);display:inline-flex;width:18px;height:18px">' + I.check + '</span>'
       : (isLocked ? '<span style="color:var(--muted);display:inline-flex;width:16px;height:16px">' + I.lock + '</span>' : '');
-    const bookletsHtml = sec.booklets.map(b =>
-      '<div class="guide-booklet"><span>' + esc(b) + '</span><span class="guide-soon">' + I.lock + ' قريبًا</span></div>'
-    ).join('');
+    const bookletsHtml = sec.booklets.map(b => {
+      if(b && !b.soon && (b.refId || b.view)){
+        const kind = b.refId ? 'ref' : 'view';
+        const target = b.refId || b.view;
+        return '<button type="button" class="guide-booklet guide-booklet-btn" data-guide-kind="' + kind + '" data-guide-open="' + esc(target) + '">'
+          + '<span>' + esc(b.label) + '</span>'
+          + '<span class="guide-go">افتح ' + I['chev-left'] + '</span>'
+          + '</button>';
+      }
+      const lbl = (typeof b === 'string') ? b : (b && b.label) || '';
+      return '<div class="guide-booklet"><span>' + esc(lbl) + '</span><span class="guide-soon">' + I.lock + ' قريبًا</span></div>';
+    }).join('');
     const actionHtml = (!isLocked && idx === step && step < GUIDE_SECTIONS.length)
       ? '<button type="button" class="btn pri" style="width:100%" data-guide-next="' + idx + '">'
         + (idx === GUIDE_SECTIONS.length - 1 ? 'أتممت القراءة' : 'فهمت، انتقل للقسم التالي')
@@ -8077,7 +8601,7 @@ function renderGuide(){
       + '</div>'
       + '<div class="guide-sec-body">'
       + '<div class="guide-text">' + renderRichMarkdown(sec.text) + '</div>'
-      + '<div class="guide-booklets-lbl">الكتيّبات المرفقة في هذا القسم:</div>'
+      + '<div class="guide-booklets-lbl">المواد والكتيّبات المرفقة في هذا القسم:</div>'
       + '<div class="guide-booklets">' + bookletsHtml + '</div>'
       + actionHtml
       + '</div>'
@@ -8091,6 +8615,16 @@ function renderGuide(){
       if(idx > curStep) return;
       guideOpenIdx = (guideOpenIdx === idx) ? -1 : idx;
       renderGuide();
+    };
+  });
+  wrap.querySelectorAll('[data-guide-open]').forEach(btn => {
+    btn.onclick = () => {
+      const kind = btn.dataset.guideKind;
+      const target = btn.dataset.guideOpen;
+      if(kind === 'ref'){ openReferenceItem(target, 'guide'); return; }
+      if(target === 'sentences'){ openSentences('guide'); return; }
+      if(target === 'plan'){ planReturnView = 'guide'; show('plan'); return; }
+      show(target);
     };
   });
   wrap.querySelectorAll('[data-guide-next]').forEach(b => {
@@ -8369,6 +8903,75 @@ if(bocm) bocm.onclick = () => {
 const bct = $('#browseCompareTxt');
 if(bct) bct.textContent = 'تدرّب على التمييز السمعي بين ' + CONFUSABLE_PAIRS.length + ' زوجًا متشابه النطق';
 
+// Custom Compare Picker Sheet events
+const ccs = $('#cmpCustomSheet');
+if(ccs){
+  ccs.addEventListener('click', e => { if(e.target.id === 'cmpCustomSheet') ccs.classList.remove('on'); });
+  const cCancel = $('#cmpCustomCancelBtn');
+  if(cCancel) cCancel.onclick = () => ccs.classList.remove('on');
+  const slotA = $('#cmpSlotTabA'), slotB = $('#cmpSlotTabB');
+  if(slotA) slotA.onclick = () => { cmpPickerDraft.slot = 'A'; renderCustomCompareSheet(); };
+  if(slotB) slotB.onclick = () => { cmpPickerDraft.slot = 'B'; renderCustomCompareSheet(); };
+  $$('[data-cmp-src]').forEach(btn => {
+    btn.onclick = () => {
+      cmpPickerDraft.src[cmpPickerDraft.slot] = btn.dataset.cmpSrc;
+      renderCustomCompareSheet();
+    };
+  });
+  const pSearch = $('#cmpPickerSearch');
+  if(pSearch){
+    pSearch.addEventListener('input', e => {
+      cmpPickerDraft.q[cmpPickerDraft.slot] = e.target.value;
+      renderCustomCompareSheet();
+    });
+  }
+  const syncManualDraft = () => {
+    const en = ($('#cmpManualEn') && $('#cmpManualEn').value || '').trim();
+    const ar = ($('#cmpManualAr') && $('#cmpManualAr').value || '').trim();
+    const key = cmpPickerDraft.slot === 'A' ? 'entryA' : 'entryB';
+    cmpPickerDraft[key] = en ? { kind: 'manual', en, ar } : null;
+    const valEl = cmpPickerDraft.slot === 'A' ? $('#cmpSlotValA') : $('#cmpSlotValB');
+    if(valEl) valEl.textContent = en || 'لم يُختر بعد';
+    const sBtn = $('#cmpCustomStartBtn');
+    if(sBtn) sBtn.disabled = !(cmpPickerDraft.entryA && cmpPickerDraft.entryB);
+  };
+  if($('#cmpManualEn')) $('#cmpManualEn').addEventListener('input', syncManualDraft);
+  if($('#cmpManualAr')) $('#cmpManualAr').addEventListener('input', syncManualDraft);
+  const mTest = $('#cmpManualTestBtn');
+  if(mTest) mTest.onclick = () => {
+    const en = ($('#cmpManualEn') && $('#cmpManualEn').value || '').trim();
+    if(!en){ toast('اكتب كلمة أو جملة بالإنجليزية أولاً'); return; }
+    playNaturalAudio(en, false, mTest);
+  };
+  const mApply = $('#cmpManualApplyBtn');
+  if(mApply) mApply.onclick = () => {
+    const en = ($('#cmpManualEn') && $('#cmpManualEn').value || '').trim();
+    const ar = ($('#cmpManualAr') && $('#cmpManualAr').value || '').trim();
+    if(!en){ toast('اكتب كلمة أو جملة بالإنجليزية أولاً'); return; }
+    const entry = { kind: 'manual', en, ar };
+    if(cmpPickerDraft.slot === 'A'){
+      cmpPickerDraft.entryA = entry;
+      if(!cmpPickerDraft.entryB) cmpPickerDraft.slot = 'B';
+    } else {
+      cmpPickerDraft.entryB = entry;
+    }
+    renderCustomCompareSheet();
+    toast('تم اعتماد الطرف');
+  };
+  const cStart = $('#cmpCustomStartBtn');
+  if(cStart) cStart.onclick = () => {
+    const a = cmpPickerDraft.entryA, b = cmpPickerDraft.entryB;
+    if(!a || !b){ toast('اختر الطرفين أولاً'); return; }
+    if(norm(a.en) && norm(a.en) === norm(b.en)){
+      toast('اختر كلمتين أو جملتين مختلفتين للمقارنة');
+      return;
+    }
+    const shouldSave = !!($('#cmpSaveCustomChk') && $('#cmpSaveCustomChk').checked);
+    ccs.classList.remove('on');
+    startCustomCompare(a, b, { save: shouldSave, returnView: (compareState && compareState.returnView) || 'browse' });
+  };
+}
+
 // Debounced search
 let searchDebounceTimer = null;
 $('#search').oninput = e => {
@@ -8394,7 +8997,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
@@ -8479,7 +9082,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,STAGE2_LESSONS,PLAN_STAGE2_DAYS,PLAN_ALL_DAYS,generateStage2LessonDays,REFERENCE_LIBRARY,HOW_TO_LEARN_EXPANDED,renderRichMarkdown,openReferenceItem,togglePlanPrepDone,getLearningPathState,playWord,addCustom,startCompare,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,STAGE2_LESSONS,PLAN_STAGE2_DAYS,PLAN_ALL_DAYS,generateStage2LessonDays,REFERENCE_LIBRARY,HOW_TO_LEARN_EXPANDED,renderRichMarkdown,openReferenceItem,togglePlanPrepDone,getLearningPathState,playWord,addCustom,startCompare,startCustomCompare,openCustomCompareSheet,player,voices:()=>voices};
 })();
 </script>
 </body>
