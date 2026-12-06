@@ -2175,24 +2175,58 @@ body.dark .study-compare-suggest{
   gap:12px;
   text-align:start;
   cursor:pointer;
-  padding:14px 16px;
+  padding:15px 16px;
+  border-inline-start:3.5px solid var(--orange);
 }
-.cat-entry-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.cat-entry-card:hover{border-color:var(--line-strong);border-inline-start-color:var(--orange);box-shadow:var(--shadow-md)}
 .cat-entry-card:active{transform:scale(.99)}
 .cat-entry-ico{
   width:42px;height:42px;
   border-radius:13px;
   background:var(--orange-soft);
-  color:var(--orange);
+  color:var(--orange-ink);
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
 }
 .cat-entry-ico svg{width:20px;height:20px}
 .cat-entry-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .cat-entry-copy b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25}
-.cat-entry-copy span{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-entry-copy span{font-size:12.5px;line-height:1.45}
 .cat-entry-arr{color:var(--faint);flex-shrink:0}
 .cat-entry-arr svg{width:18px;height:18px}
+
+.lib-books-wrap{margin-bottom:14px}
+.lib-books-head{
+  display:flex;align-items:center;gap:10px;
+  margin:0 2px 8px;font-size:12px;font-weight:800;color:var(--muted);
+}
+.lib-books-head::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.lib-books-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.lib-book-card{
+  display:flex;flex-direction:column;gap:6px;text-align:start;cursor:pointer;min-width:0;
+  padding:13px 13px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  border-inline-start:3.5px solid var(--orange);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease);
+}
+.lib-book-card:hover{border-color:var(--line-strong);border-inline-start-color:var(--orange);box-shadow:var(--shadow-md)}
+.lib-book-card:active{transform:scale(.98)}
+.lib-book-card.is-sentences{border-inline-start-color:var(--green)}
+.lib-book-card.is-sentences:hover{border-inline-start-color:var(--green)}
+.lib-book-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.lib-book-ico{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--orange-soft);color:var(--orange-ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.lib-book-card.is-sentences .lib-book-ico{background:var(--green-soft);color:var(--green-ink)}
+.lib-book-ico svg{width:18px;height:18px}
+.lib-book-title{font-size:14px;font-weight:800;color:var(--ink);line-height:1.3}
+.lib-book-desc{font-size:12px;color:var(--muted);line-height:1.45}
 
 #v-categories .study-top{margin-bottom:14px}
 .reg-grid{
@@ -2594,6 +2628,186 @@ html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
   padding:28px 18px;text-align:center;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow-sm);
 }
+
+/* ============ 300-day plan ============ */
+.plan-entry-card{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;
+  padding:15px 16px;margin-top:10px;
+  border-inline-start:3.5px solid var(--orange);
+}
+.plan-entry-card:hover{border-color:var(--line-strong);border-inline-start-color:var(--orange);box-shadow:var(--shadow-md)}
+.plan-entry-card:active{transform:scale(.99)}
+.plan-entry-ico{
+  width:42px;height:42px;border-radius:13px;
+  background:var(--orange-soft);color:var(--orange-ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.plan-entry-ico svg{width:20px;height:20px}
+.plan-entry-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.plan-entry-copy b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25}
+.plan-entry-copy span{font-size:12.5px}
+
+.lpath-plan-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;margin-bottom:14px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  font-size:13px;font-weight:700;color:var(--ink);text-align:start;
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease);
+}
+.lpath-plan-btn:hover{border-color:var(--orange);box-shadow:var(--shadow-md)}
+.lpath-plan-btn-l{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.lpath-plan-btn-l svg{width:16px;height:16px;color:var(--orange);flex-shrink:0}
+.lpath-plan-btn-r{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--orange-ink);white-space:nowrap;flex-shrink:0}
+.lpath-plan-btn-r svg{width:15px;height:15px;color:var(--orange)}
+
+#v-plan .study-top{margin-bottom:12px}
+.plan-path-pill{order:0;margin-inline-start:0;flex-shrink:0;cursor:pointer;transition:border-color .18s var(--ease)}
+.plan-path-pill:hover{border-color:var(--orange)}
+.plan-path-pill svg{width:14px;height:14px;color:var(--orange)}
+
+.plan-top-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:12px 14px;margin-bottom:16px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.plan-top-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plan-top-info b{font-size:14px;font-weight:800;color:var(--ink)}
+.plan-top-info span{font-size:12px;color:var(--muted)}
+.plan-jump-btn{flex-shrink:0}
+.plan-jump-btn svg{width:15px;height:15px;color:var(--orange)}
+
+.plan-list{display:flex;flex-direction:column;gap:14px}
+
+.plan-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.plan-card.is-current{
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px var(--orange-soft),var(--shadow-md);
+}
+.plan-card.is-done{
+  border-color:color-mix(in srgb,var(--green) 36%,var(--line));
+}
+
+.plan-card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 16px;
+  background:var(--navy-2);color:#F8FAFC;
+}
+.plan-card.is-current .plan-card-head{
+  background:linear-gradient(135deg,#F97316 0%,#EA580C 100%);color:#FFFFFF;
+}
+.plan-card.is-done .plan-card-head{
+  background:linear-gradient(135deg,#16A34A 0%,#15803D 100%);color:#FFFFFF;
+}
+.plan-card-day{font-size:15px;font-weight:800;letter-spacing:-.1px}
+.plan-card-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 9px;border-radius:999px;
+  background:rgba(255,255,255,0.2);color:#FFFFFF;
+  font-size:11.5px;font-weight:800;white-space:nowrap;
+}
+.plan-card-badge svg{width:13px;height:13px}
+
+.plan-card-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.plan-checklist{display:flex;flex-direction:column;gap:8px}
+
+.plan-item{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--bg);
+  cursor:pointer;user-select:none;
+  transition:border-color .18s var(--ease),background .18s var(--ease);
+}
+.plan-item:hover{border-color:var(--line-strong)}
+.plan-chk{
+  position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;
+}
+.plan-chk-box{
+  width:20px;height:20px;border-radius:6px;flex-shrink:0;margin-top:2px;
+  border:2px solid var(--line-strong);background:var(--surface);
+  display:grid;place-items:center;color:#FFFFFF;
+  transition:background .15s var(--ease),border-color .15s var(--ease);
+}
+.plan-chk-box svg{width:13px;height:13px;opacity:0;transform:scale(.7);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.plan-item.is-checked .plan-chk-box{background:var(--green);border-color:var(--green)}
+.plan-item.is-checked .plan-chk-box svg{opacity:1;transform:scale(1)}
+.plan-chk:focus-visible + .plan-chk-box{outline:2px solid var(--orange);outline-offset:2px}
+
+.plan-item-txt{
+  flex:1;min-width:0;font-size:14px;line-height:1.55;color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.plan-item.is-checked .plan-item-txt{
+  color:var(--muted);text-decoration:line-through;
+}
+
+.plan-item.is-bonus{
+  border-style:dashed;
+  border-color:color-mix(in srgb,var(--amber) 45%,var(--line));
+  background:var(--amber-soft);
+}
+.plan-bonus-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:800;color:#92400E;
+  margin-inline-end:6px;vertical-align:middle;
+}
+html[data-theme="dark"] .plan-bonus-tag{color:var(--amber)}
+.plan-bonus-tag svg{width:12px;height:12px}
+
+.plan-milestone{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 12px;border-radius:12px;
+  background:var(--green-soft);
+  border:1px solid color-mix(in srgb,var(--green) 32%,var(--line));
+}
+.plan-milestone svg{width:17px;height:17px;color:var(--green-ink);flex-shrink:0;margin-top:2px}
+.plan-ms-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.plan-ms-lbl{font-size:11.5px;font-weight:800;color:var(--green-ink)}
+.plan-ms-txt{font-size:13.5px;line-height:1.55;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+
+.plan-card.is-rest{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--amber) 11%,var(--surface)),color-mix(in srgb,var(--orange) 6%,var(--surface)));
+  border:1.5px solid color-mix(in srgb,var(--amber) 38%,var(--line));
+}
+.plan-rest-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-bottom:1px solid color-mix(in srgb,var(--amber) 24%,var(--line));
+}
+.plan-rest-title-row{display:flex;align-items:center;gap:8px;color:#92400E;font-weight:800;font-size:14px}
+html[data-theme="dark"] .plan-rest-title-row{color:var(--amber)}
+.plan-rest-title-row svg{width:18px;height:18px}
+.plan-rest-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;
+  background:var(--orange-soft);color:var(--orange-ink);
+}
+.plan-card.is-rest.is-done .plan-rest-badge{background:var(--green-soft);color:var(--green-ink)}
+.plan-rest-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.plan-rest-hero{margin:0;font-size:17px;font-weight:800;color:var(--ink);line-height:1.45}
+.plan-rest-note{
+  padding:11px 13px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);
+  font-size:13.5px;line-height:1.65;color:var(--ink);overflow-wrap:anywhere;
+}
+.plan-rest-btn{align-self:flex-start}
+.plan-rest-btn.is-done{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 40%,var(--line));color:var(--green-ink)}
+
+.plan-locked-sec{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.plan-locked-card{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 15px;border-radius:15px;
+  background:var(--surface);border:1px dashed var(--line-strong);
+  opacity:.72;
+}
+.plan-locked-day{font-size:14px;font-weight:800;color:var(--ink)}
+.plan-locked-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+.plan-locked-tag svg{width:14px;height:14px}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2683,23 +2897,31 @@ html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
       </div>
     </div>
 
-    <!-- Categories Entry Card -->
+    <!-- Independent Books Library -->
+    <div class="sent-home-sep"><span>الكتب الدراسية</span></div>
     <button class="card cat-entry-card" id="homeCatBtn" type="button">
-      <span class="cat-entry-ico" data-ico="layers"></span>
+      <span class="cat-entry-ico" data-ico="book"></span>
       <span class="cat-entry-copy">
-        <b>التصنيفات والمواضيع</b>
-        <span class="small muted">تصفّح حسب السجل اللغوي أو الموضوع</span>
+        <b>كتاب 603 كلمة</b>
+        <span class="small muted">أقسام السجل اللغوي والمواضيع (7 سجلات · 16 موضوعًا)</span>
       </span>
       <span class="cat-entry-arr" data-ico="chev-left"></span>
     </button>
 
-    <!-- Separated 5000 Sentences Track -->
-    <div class="sent-home-sep"><span>مسار الجمل اليومية</span></div>
-    <button class="card sent-entry-card" id="homeSentBtn" type="button">
+    <button class="card sent-entry-card" id="homeSentBtn" type="button" style="margin-top:10px">
       <span class="sent-entry-ico" data-ico="message"></span>
       <span class="sent-entry-copy">
-        <b>أهم 5000 جملة</b>
-        <span class="small muted">دروس ومواقف صوتية منفصلة عن الكلمات</span>
+        <b>كتاب 5000 جملة</b>
+        <span class="small muted">61 وحدة ودروس صوتية منفصلة عن الكلمات</span>
+      </span>
+      <span class="cat-entry-arr" data-ico="chev-left"></span>
+    </button>
+
+    <button class="card plan-entry-card" id="homePlanBtn" type="button" style="margin-top:14px">
+      <span class="plan-entry-ico" data-ico="calendar"></span>
+      <span class="plan-entry-copy">
+        <b>خطة الـ300 يوم</b>
+        <span class="small muted" id="homePlanSub">اليوم 1 من 300 · مهامك اليومية</span>
       </span>
       <span class="cat-entry-arr" data-ico="chev-left"></span>
     </button>
@@ -2795,6 +3017,28 @@ html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
 
   <!-- BROWSE -->
   <section class="view" id="v-browse">
+    <div class="lib-books-wrap" aria-label="مكتبة المحتوى">
+      <div class="lib-books-head"><span>مكتبة المحتوى</span></div>
+      <div class="lib-books-grid">
+        <button type="button" class="lib-book-card is-words" id="libBook603Btn">
+          <div class="lib-book-top">
+            <span class="lib-book-ico" data-ico="book"></span>
+            <span class="cat-entry-arr" data-ico="chev-left"></span>
+          </div>
+          <b class="lib-book-title">كتاب 603 كلمة</b>
+          <span class="lib-book-desc">السجل اللغوي والمواضيع</span>
+        </button>
+        <button type="button" class="lib-book-card is-sentences" id="libBook5000Btn">
+          <div class="lib-book-top">
+            <span class="lib-book-ico" data-ico="message"></span>
+            <span class="cat-entry-arr" data-ico="chev-left"></span>
+          </div>
+          <b class="lib-book-title">كتاب 5000 جملة</b>
+          <span class="lib-book-desc">61 وحدة ودروس صوتية</span>
+        </button>
+      </div>
+    </div>
+
     <!-- Quick Resume Banner -->
     <div class="resume-banner" id="browseResumeBanner">
       <div class="rb-left">
@@ -2854,7 +3098,7 @@ html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
   <section class="view" id="v-categories">
     <div class="study-top">
       <button class="iconbtn" id="categoriesBack" aria-label="رجوع" data-ico="arrow-right"></button>
-      <div class="cmp-head-title">التصنيفات</div>
+      <div class="cmp-head-title">كتاب 603 كلمة</div>
       <span class="num" id="catTotalCount">603 كلمة</span>
     </div>
     <div class="sec"><h2>السجل اللغوي</h2><span class="small muted">7 أقسام</span></div>
@@ -2992,15 +3236,30 @@ html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
       <div class="hstat lpath-streak-pill" id="pathStreakPill"></div>
     </div>
     <div class="lpath-status" id="pathStatus"></div>
+    <button type="button" class="lpath-plan-btn" id="pathToPlanBtn">
+      <span class="lpath-plan-btn-l"><span data-ico="calendar"></span><span id="pathToPlanLabel">خطة الـ300 يوم · اليوم 1</span></span>
+      <span class="lpath-plan-btn-r">عرض التفاصيل <span data-ico="chev-left"></span></span>
+    </button>
     <div id="pathOlderWrap"></div>
     <div class="lpath-canvas" id="pathCanvas"></div>
+  </section>
+
+  <!-- 300-DAY PLAN -->
+  <section class="view" id="v-plan">
+    <div class="study-top">
+      <button class="iconbtn" id="planBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">خطة الـ300 يوم</div>
+      <button type="button" class="hstat plan-path-pill" id="planToPathBtn"><span data-ico="jump"></span> المسار</button>
+    </div>
+    <div class="plan-top-bar" id="planTopBar"></div>
+    <div class="plan-list" id="planList"></div>
   </section>
 
   <!-- SENTENCES UNITS -->
   <section class="view" id="v-sentences">
     <div class="study-top">
       <button class="iconbtn" id="sentBack" aria-label="رجوع" data-ico="arrow-right"></button>
-      <div class="cmp-head-title">أهم 5000 جملة</div>
+      <div class="cmp-head-title">كتاب 5000 جملة</div>
       <span class="num" id="sentTotalPill"></span>
     </div>
     <div id="sentUnitsBody"></div>
@@ -3499,6 +3758,9 @@ const I = {
   flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 4 5 5.5 5 9a5 5 0 0 1-10 0c0-1.5.6-2.6 1.5-3.5C9 9 10 9.5 10 11c0-3 2-4.5 2-9z"/></svg>',
   compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/><path d="M3 8V3h5"/><path d="M3 3l6 6"/><path d="M16 21h5v-5"/><path d="M15 15l6 6"/></svg>',
   message:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
   install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><path d="M10.5 18.5h3"/></svg>'
 };
 const BOT_POSES = {
@@ -3723,6 +3985,12 @@ function migrate(s){
       };
     }
   }
+  if(!s.plan || typeof s.plan!=='object' || Array.isArray(s.plan)){
+    s.plan={checks:{},restDone:{}};
+  }else{
+    if(!s.plan.checks || typeof s.plan.checks!=='object' || Array.isArray(s.plan.checks)) s.plan.checks={};
+    if(!s.plan.restDone || typeof s.plan.restDone!=='object' || Array.isArray(s.plan.restDone)) s.plan.restDone={};
+  }
   return s;
 }
 function load(){
@@ -3735,7 +4003,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{}},rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -4063,6 +4331,11 @@ function openCategories(fromView = 'home'){
   catReturnView = fromView || 'home';
   show('categories');
 }
+let sentReturnView = 'home';
+function openSentences(fromView = 'home'){
+  sentReturnView = fromView || 'home';
+  show('sentences');
+}
 function renderCategories(){
   const regGrid = $('#catRegisterGrid'), topicBox = $('#catTopicChips');
   if(!regGrid || !topicBox) return;
@@ -4086,7 +4359,7 @@ function renderCategories(){
       + '<span class="reg-en" dir="ltr">' + esc(d.en) + '</span>'
       + '</span>'
       + '<span class="reg-sub">'
-      + (disabled ? '<span class="reg-soon">قريبًا</span>' : '<span class="reg-count">' + count + ' كلمة</span>')
+      + (disabled ? '<span class="reg-count">0 كلمة</span>' : '<span class="reg-count">' + count + ' كلمة</span>')
       + '</span>'
       + '</button>';
   }).join('');
@@ -4123,12 +4396,13 @@ function show(v, opts){
     catFilter = opts.catFilter;
   }
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : ((v==='path'||v==='sentences'||v==='unit') ? 'home' : v)));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : ((v==='sentences'||v==='unit') ? sentReturnView : (v==='guide' ? 'settings' : ((v==='path'||v==='plan') ? 'home' : v))));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
   if(v==='path') renderLearningPath();
+  if(v==='plan') renderPlan300(opts);
   if(v==='sentences') renderSentencesUnits();
   if(v==='unit') renderSentenceUnit();
   if(v==='study'){ if(cur===null) startStudy(); else renderCard(false); }
@@ -4566,8 +4840,151 @@ async function renderSentenceUnit(){
   });
 }
 
-/* ---------- learning path ---------- */
+/* ---------- 300-day plan & unified learning path ---------- */
+const PLAN_TOTAL_DAYS = 300;
+const PLAN_DAYS_SEED = [
+  {
+    day_number: 1,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 5 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة الأولى من دورة EFY.', kind: 'external_course' },
+      { text: 'لك مطلق الحرية في زيادة أي مصدر خارجي للتعلّم.', kind: 'bonus' }
+    ]
+  },
+  {
+    day_number: 2,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 5 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الثاني من الحلقة الأولى من دورة EFY (بطريقة الـ Shadowing، قم بعمل تظليل).', kind: 'external_course' }
+    ],
+    milestone_text: 'تستطيع تقديم نفسك والآخرين بطريقة بسيطة.'
+  },
+  {
+    day_number: 3,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 6 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة الثانية من دورة EFY.', kind: 'external_course' }
+    ]
+  },
+  {
+    day_number: 4,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 7 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الثاني من الحلقة الثانية من دورة EFY.', kind: 'external_course' }
+    ],
+    milestone_text: 'تستطيع الحديث عن أفراد عائلتك بشكل بسيط.'
+  },
+  {
+    day_number: 5,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 5 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة الثالثة من دورة EFY.', kind: 'external_course' },
+      { text: 'أطلق لنفسك العنان إن أردت إضافة مصدر خارجي إضافي.', kind: 'bonus' }
+    ]
+  },
+  {
+    day_number: 6,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 7 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الثاني من الحلقة الثالثة من دورة EFY.', kind: 'external_course' }
+    ],
+    milestone_text: 'تقدر على التوصيف الجسدي لأي شخص بتفصيل.'
+  },
+  {
+    day_number: 7,
+    type: 'rest',
+    title: 'اليوم عطلة أيها البطل.',
+    checklist: [],
+    special_note: 'لا تنسَ أن تُجلس أحد المقربين لك أمامك لتعرّفه بنفسك وتحدّثه عن عائلتك وتصفه شكله. (مارس ما تعلّمته)'
+  },
+  {
+    day_number: 8,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 8 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة الرابعة من دورة EFY.', kind: 'external_course' },
+      { text: 'زد ما شئت إن أردت.', kind: 'bonus' }
+    ]
+  },
+  {
+    day_number: 9,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 7 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الثاني من الحلقة الرابعة من دورة EFY.', kind: 'external_course' }
+    ],
+    milestone_text: 'تستطيع التحدث عن موطن نشأتك وأن تتحدث ببعض المعلومات عن اللغات.'
+  },
+  {
+    day_number: 10,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 5 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة الخامسة من دورة EFY. (لا تنسَ أن تُقلّدهم وأن تنطق مثلهم وأن تتمرّن بضمير).', kind: 'external_course' },
+      { text: 'غرّد خارج الخطة إن أحببت.', kind: 'bonus' }
+    ]
+  },
+  {
+    day_number: 11,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 7 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الثاني من الحلقة الخامسة من دورة EFY.', kind: 'external_course' }
+    ],
+    milestone_text: 'ستستطيع التحدث بشكل موسّع عن أهمية اللغات وخاصة الإنجليزية، وتُعد هذه الحلقة امتدادًا للتي قبلها.'
+  },
+  {
+    day_number: 12,
+    type: 'normal',
+    checklist: [
+      { text: 'حفظ 5 جمل من الكتاب يوميًا.', kind: 'habit' },
+      { text: 'مذاكرة الجزء الأول من الحلقة السادسة من دورة EFY.', kind: 'external_course' },
+      { text: 'انطلق فيما تحب من اختيارك الخاص.', kind: 'bonus' }
+    ]
+  }
+];
+
+const PLAN_DAYS_MAP = {};
+PLAN_DAYS_SEED.forEach(d => { PLAN_DAYS_MAP[d.day_number] = d; });
+
+function saveNow(){
+  clearTimeout(saveTimer);
+  try{ canStore ? localStorage.setItem(KEY, JSON.stringify(S)) : (memStore = S); }
+  catch(e){ canStore = false; memStore = S; toast('تعذّر الحفظ: مساحة المتصفح ممتلئة'); }
+}
+
+function isPlanDayComplete(dayNum){
+  const d = PLAN_DAYS_MAP[dayNum];
+  if(!d) return false;
+  const plan = S.plan || {};
+  if(d.type === 'rest') return !!(plan.restDone && plan.restDone[dayNum]);
+  const checks = plan.checks || {};
+  const list = Array.isArray(d.checklist) ? d.checklist : [];
+  if(!list.length) return false;
+  const reqIdxs = [];
+  list.forEach((it, idx) => { if(it.kind !== 'bonus') reqIdxs.push(idx); });
+  if(!reqIdxs.length) return list.some((_, idx) => !!checks[dayNum + '_' + idx]);
+  return reqIdxs.every(idx => !!checks[dayNum + '_' + idx]);
+}
+
+function getPlanProgressDay(streakDay){
+  let contig = 1;
+  while(contig <= PLAN_TOTAL_DAYS && isPlanDayComplete(contig)) contig++;
+  let curDay = Math.max(streakDay || 1, contig);
+  while(curDay <= PLAN_TOTAL_DAYS && isPlanDayComplete(curDay)) curDay++;
+  return Math.min(PLAN_TOTAL_DAYS, Math.max(1, curDay));
+}
+
 let studyReturnView = 'home';
+let planReturnView = 'home';
+let planLockedLimit = 18;
+
 function startDailyStudy(fromView){
   const i = pickNext();
   if(i === null){ toast('لا توجد بطاقات مستحقة الآن'); return; }
@@ -4581,13 +4998,15 @@ function getLearningPathState(){
   const t = today(), y = dayKeyOffset(-1);
   const st = S.streak || { n: 0, last: '' };
   const streakN = Math.max(0, Number(st.n) || 0);
-  const doneToday = st.last === t && streakN > 0;
+  const streakDoneToday = st.last === t && streakN > 0;
   const activeYesterday = st.last === y && streakN > 0;
-  const todayDayNum = doneToday ? streakN : (activeYesterday ? streakN + 1 : 1);
-  const activeStreak = doneToday ? streakN : (activeYesterday ? streakN : 0);
+  const streakDayNum = streakDoneToday ? streakN : (activeYesterday ? streakN + 1 : 1);
+  const activeStreak = streakDoneToday ? streakN : (activeYesterday ? streakN : 0);
+  const todayDayNum = getPlanProgressDay(streakDayNum);
+  const doneToday = streakDoneToday && todayDayNum === streakDayNum;
   const startDay = Math.max(1, todayDayNum - 14);
   const endDay = Math.max(startDay + 7, todayDayNum + 6);
-  return { t, y, doneToday, activeYesterday, todayDayNum, activeStreak, startDay, endDay };
+  return { t, y, doneToday, streakDoneToday, activeYesterday, streakDayNum, todayDayNum, activeStreak, startDay, endDay };
 }
 
 function pathNodeOffset(dayNum){
@@ -4642,11 +5061,13 @@ function renderLearningPath(){
         + '<span class="lpath-status-tag done">' + I.check + ' أُنجز</span>';
   }else if(isResetState){
     statusEl.innerHTML = '<span>تصفّر العداد لغياب يوم · متبقي: <b>' + dueNow + '</b></span>'
-      + '<span class="lpath-status-tag reset">' + I.rotate + ' اليوم 1</span>';
+      + '<span class="lpath-status-tag reset">' + I.rotate + ' اليوم ' + st.todayDayNum + '</span>';
   }else{
     statusEl.innerHTML = '<span>اليوم <b>' + st.todayDayNum + '</b> · متبقي لإنهاء اليوم: <b>' + dueNow + '</b></span>'
       + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
   }
+  const ptl = $('#pathToPlanLabel');
+  if(ptl) ptl.textContent = 'خطة الـ300 يوم · اليوم ' + st.todayDayNum;
 
   if(st.startDay > 1){
     olderEl.innerHTML = '<div class="lpath-older">' + I.check + ' الأيام <span dir="ltr">1–' + (st.startDay - 1) + '</span> مكتملة</div>';
@@ -4774,6 +5195,166 @@ function renderLearningPath(){
   }
 }
 
+function scrollToPlanDay(dayNum, instant){
+  const card = $('#planDayCard_' + dayNum);
+  if(!card) return;
+  requestAnimationFrame(() => {
+    try{ card.scrollIntoView({ block: 'center', behavior: instant ? 'instant' : 'smooth' }); }catch(e){}
+  });
+}
+
+function togglePlanCheck(dayNum, itemIdx){
+  S.plan = S.plan || { checks: {}, restDone: {} };
+  S.plan.checks = S.plan.checks || {};
+  const key = dayNum + '_' + itemIdx;
+  if(S.plan.checks[key]) delete S.plan.checks[key];
+  else S.plan.checks[key] = true;
+  saveNow();
+  renderPlan300({ noScroll: true });
+  renderHome();
+  if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath();
+}
+
+function togglePlanRestDone(dayNum){
+  S.plan = S.plan || { checks: {}, restDone: {} };
+  S.plan.restDone = S.plan.restDone || {};
+  if(S.plan.restDone[dayNum]) delete S.plan.restDone[dayNum];
+  else S.plan.restDone[dayNum] = true;
+  saveNow();
+  renderPlan300({ noScroll: true });
+  renderHome();
+  if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath();
+}
+
+function renderPlan300(opts){
+  const topEl = $('#planTopBar');
+  const listEl = $('#planList');
+  if(!topEl || !listEl) return;
+
+  const st = getLearningPathState();
+  const curDay = st.todayDayNum;
+  const checks = (S.plan && S.plan.checks) || {};
+  const restDone = (S.plan && S.plan.restDone) || {};
+  const completedCount = PLAN_DAYS_SEED.filter(d => isPlanDayComplete(d.day_number)).length;
+
+  topEl.innerHTML = '<div class="plan-top-info">'
+    + '<b>اليوم الحالي: <span dir="ltr">' + curDay + ' / ' + PLAN_TOTAL_DAYS + '</span></b>'
+    + '<span>أيام مكتملة من الخطة: <b>' + completedCount + '</b></span>'
+    + '</div>'
+    + '<button type="button" class="btn soft sm plan-jump-btn" id="planJumpTodayBtn">'
+    + I.jump + ' انتقل لليوم ' + curDay
+    + '</button>';
+
+  const seedHtml = PLAN_DAYS_SEED.map(day => {
+    const dNum = day.day_number;
+    const isCurrent = dNum === curDay;
+    const isDone = isPlanDayComplete(dNum) || (dNum < curDay && !isCurrent);
+
+    if(day.type === 'rest'){
+      const restChecked = !!restDone[dNum];
+      const cls = 'plan-card is-rest' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
+      const badgeTxt = isCurrent ? 'اليوم الحالي' : (isDone ? 'مكتمل' : 'يوم راحة');
+      return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
+        + '<div class="plan-rest-head">'
+        + '<span class="plan-rest-title-row">' + I.sun + '<span>اليوم ' + dNum + '</span></span>'
+        + '<span class="plan-rest-badge">' + (isDone ? I.check + ' ' : '') + badgeTxt + '</span>'
+        + '</div>'
+        + '<div class="plan-rest-body">'
+        + '<h3 class="plan-rest-hero">' + esc(day.title || 'اليوم عطلة أيها البطل.') + '</h3>'
+        + (day.special_note ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>' : '')
+        + '<button type="button" class="btn soft sm plan-rest-btn' + (restChecked ? ' is-done' : '') + '" data-rest-day="' + dNum + '">'
+        + (restChecked ? (I.check + ' تمّ يوم الراحة') : (I.check + ' أتممت يوم الراحة'))
+        + '</button>'
+        + '</div>'
+        + '</article>';
+    }
+
+    const cls = 'plan-card' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
+    const badgeHtml = isCurrent
+      ? '<span class="plan-card-badge">اليوم الحالي</span>'
+      : (isDone ? '<span class="plan-card-badge">' + I.check + ' مكتمل</span>' : '');
+
+    const itemsHtml = (day.checklist || []).map((item, idx) => {
+      const checked = !!checks[dNum + '_' + idx];
+      const isBonus = item.kind === 'bonus';
+      const itemCls = 'plan-item' + (isBonus ? ' is-bonus' : '') + (checked ? ' is-checked' : '');
+      return '<label class="' + itemCls + '">'
+        + '<input type="checkbox" class="plan-chk" data-plan-day="' + dNum + '" data-plan-idx="' + idx + '"' + (checked ? ' checked' : '') + '>'
+        + '<span class="plan-chk-box" aria-hidden="true">' + I.check + '</span>'
+        + '<span class="plan-item-txt">'
+        + (isBonus ? '<span class="plan-bonus-tag">' + I.sparkles + ' إضافي</span>' : '')
+        + esc(item.text)
+        + '</span>'
+        + '</label>';
+    }).join('');
+
+    const msHtml = day.milestone_text
+      ? '<div class="plan-milestone">'
+        + I.flag
+        + '<div class="plan-ms-body">'
+        + '<span class="plan-ms-lbl">إنجاز</span>'
+        + '<span class="plan-ms-txt">' + esc(day.milestone_text) + '</span>'
+        + '</div></div>'
+      : '';
+
+    const noteHtml = day.special_note
+      ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>'
+      : '';
+
+    return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
+      + '<div class="plan-card-head">'
+      + '<span class="plan-card-day">اليوم ' + dNum + '</span>'
+      + badgeHtml
+      + '</div>'
+      + '<div class="plan-card-body">'
+      + '<div class="plan-checklist">' + itemsHtml + '</div>'
+      + msHtml
+      + noteHtml
+      + '</div>'
+      + '</article>';
+  }).join('');
+
+  const maxSeedDay = PLAN_DAYS_SEED[PLAN_DAYS_SEED.length - 1].day_number;
+  const visibleLockedEnd = Math.min(PLAN_TOTAL_DAYS, Math.max(planLockedLimit, curDay + 2));
+  const lockedCards = [];
+  for(let d = maxSeedDay + 1; d <= visibleLockedEnd; d++){
+    const isCurLocked = d === curDay;
+    lockedCards.push(
+      '<div class="plan-locked-card' + (isCurLocked ? ' is-current' : '') + '" id="planDayCard_' + d + '">'
+      + '<span class="plan-locked-day">اليوم ' + d + (isCurLocked ? ' · اليوم الحالي' : '') + '</span>'
+      + '<span class="plan-locked-tag">' + I.lock + ' سيُضاف قريبًا</span>'
+      + '</div>'
+    );
+  }
+  const moreBtnHtml = visibleLockedEnd < PLAN_TOTAL_DAYS
+    ? '<button type="button" class="btn soft block" id="planMoreLockedBtn">عرض المزيد من الأيام المقفلة (' + (visibleLockedEnd + 1) + '–' + PLAN_TOTAL_DAYS + ')</button>'
+    : '';
+
+  listEl.innerHTML = seedHtml
+    + '<div class="plan-locked-sec">' + lockedCards.join('') + moreBtnHtml + '</div>';
+
+  const jumpBtn = $('#planJumpTodayBtn');
+  if(jumpBtn) jumpBtn.onclick = () => scrollToPlanDay(curDay, false);
+
+  listEl.querySelectorAll('.plan-chk').forEach(chk => {
+    chk.onchange = () => togglePlanCheck(+chk.dataset.planDay, +chk.dataset.planIdx);
+  });
+  listEl.querySelectorAll('[data-rest-day]').forEach(btn => {
+    btn.onclick = () => togglePlanRestDone(+btn.dataset.restDay);
+  });
+  const moreBtn = $('#planMoreLockedBtn');
+  if(moreBtn){
+    moreBtn.onclick = () => {
+      planLockedLimit = Math.min(PLAN_TOTAL_DAYS, visibleLockedEnd + 30);
+      renderPlan300({ noScroll: true });
+    };
+  }
+
+  if(!(opts && opts.noScroll) && curDay > 1){
+    scrollToPlanDay(curDay, false);
+  }
+}
+
 /* ---------- home ---------- */
 function setupApkDownloadButtons(){
   const btns = [$('#btnMainDownloadApk'), $('#hdrApkBtn'), $('#downloadApkBtn'), $('#btnDownloadApkSettings')];
@@ -4842,6 +5423,11 @@ function renderHome(){
   const active = st.last===today() || st.last===yesterday;
   $('#streakWrap').innerHTML=I.flame+' سلسلة <b>'+(active?(st.n||0):0)+'</b> يوم';
   $('#todayReviews').innerHTML='مراجعات اليوم <b>'+(S.doneToday||0)+'</b>';
+  const hps=$('#homePlanSub');
+  if(hps){
+    const lp=getLearningPathState();
+    hps.textContent='اليوم '+lp.todayDayNum+' من '+PLAN_TOTAL_DAYS+' · مهامك اليومية';
+  }
   $$('.mode').forEach(m=>{
     const n=m.dataset.mode;
     m.setAttribute('aria-pressed', S.settings.mode===n?'true':'false');
@@ -6466,7 +7052,7 @@ function importData(file){
       const s=JSON.parse(r.result);
       if(!s.cards) throw 0;
       S=migrate(s); save(); rebuildWords();
-      renderHome(); renderSettings(); if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath(); toast('تم الاستيراد');
+      renderHome(); renderSettings(); if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath(); if($('#v-plan') && $('#v-plan').classList.contains('on')) renderPlan300({noScroll:true}); toast('تم الاستيراد');
     }catch(e){ toast('ملف غير صالح'); }
   };
   r.readAsText(file);
@@ -6480,12 +7066,18 @@ $$('.tab').forEach(t=>t.onclick=()=>{
 });
 const hpb = $('#homePathBtn'); if(hpb) hpb.onclick = () => show('path');
 const pb = $('#pathBack'); if(pb) pb.onclick = () => show('home');
-const hsb = $('#homeSentBtn'); if(hsb) hsb.onclick = () => show('sentences');
-const sbk = $('#sentBack'); if(sbk) sbk.onclick = () => show('home');
+const ptp = $('#pathToPlanBtn'); if(ptp) ptp.onclick = () => { planReturnView = 'path'; show('plan'); };
+const hpnb = $('#homePlanBtn'); if(hpnb) hpnb.onclick = () => { planReturnView = 'home'; show('plan'); };
+const plbk = $('#planBack'); if(plbk) plbk.onclick = () => show(planReturnView || 'home');
+const plpth = $('#planToPathBtn'); if(plpth) plpth.onclick = () => show('path');
+const hsb = $('#homeSentBtn'); if(hsb) hsb.onclick = () => openSentences('home');
+const sbk = $('#sentBack'); if(sbk) sbk.onclick = () => show(sentReturnView || 'home');
 const ubk = $('#unitBack'); if(ubk) ubk.onclick = () => show('sentences');
 const pdc = $('#pathDayClose'); if(pdc) pdc.onclick = () => $('#pathDaySheet').classList.remove('on');
 const pds = $('#pathDaySheet'); if(pds) pds.addEventListener('click', e => { if(e.target.id === 'pathDaySheet') pds.classList.remove('on'); });
 const hcb = $('#homeCatBtn'); if(hcb) hcb.onclick = () => openCategories('home');
+const lb603 = $('#libBook603Btn'); if(lb603) lb603.onclick = () => openCategories('browse');
+const lb5000 = $('#libBook5000Btn'); if(lb5000) lb5000.onclick = () => openSentences('browse');
 const cbbBack = $('#categoriesBack'); if(cbbBack) cbbBack.onclick = () => show(catReturnView || 'home');
 const bbc = $('#btnBrowseCategories'); if(bbc) bbc.onclick = () => openCategories('browse');
 const bbcc = $('#btnBrowseChangeCat'); if(bbcc) bbcc.onclick = () => openCategories('browse');
@@ -6690,7 +7282,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{}},rpIndex:0,lastStudiedUid:'',custom:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
@@ -6716,6 +7308,7 @@ document.addEventListener('visibilitychange',()=>{
   if(S.day!==prevDay || prevResetAt!==curResetAt){
     renderHome();
     if($('#v-path') && $('#v-path').classList.contains('on')) renderLearningPath();
+    if($('#v-plan') && $('#v-plan').classList.contains('on')) renderPlan300({noScroll:true});
   }
 });
 window.addEventListener('beforeunload',()=>{ try{ canStore&&localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} });
@@ -6774,7 +7367,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,playWord,addCustom,startCompare,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,getLearningPathState,playWord,addCustom,startCompare,player,voices:()=>voices};
 })();
 </script>
 </body>
