@@ -3110,7 +3110,7 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
       <span class="plan-entry-ico" data-ico="calendar"></span>
       <span class="plan-entry-copy">
         <b>خطة الـ300 يوم</b>
-        <span class="small muted" id="homePlanSub">اليوم 1 من 300 · مهامك اليومية</span>
+        <span class="small muted" id="homePlanSub">اليوم 1 من 278 · مهامك اليومية</span>
       </span>
       <span class="cat-entry-arr" data-ico="chev-left"></span>
     </button>
@@ -3469,7 +3469,7 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
     </div>
     <div class="lpath-status" id="pathStatus"></div>
     <button type="button" class="lpath-plan-btn" id="pathToPlanBtn">
-      <span class="lpath-plan-btn-l"><span data-ico="calendar"></span><span id="pathToPlanLabel">خطة الـ300 يوم · اليوم 1</span></span>
+      <span class="lpath-plan-btn-l"><span data-ico="calendar"></span><span id="pathToPlanLabel">خطة الـ300 يوم · اليوم <span dir="ltr">1 / 278</span></span></span>
       <span class="lpath-plan-btn-r">عرض التفاصيل <span data-ico="chev-left"></span></span>
     </button>
     <div id="pathPrepWrap"></div>
@@ -5134,7 +5134,7 @@ async function renderSentenceUnit(){
 }
 
 /* ---------- 300-day plan & unified learning path ---------- */
-const PLAN_TOTAL_DAYS = 300;
+const TOTAL_PLAN_DAYS = 278;
 const PLAN_DAYS_SEED = [
   {
     day_number: 1,
@@ -5576,15 +5576,15 @@ function isPlanDayComplete(dayNum){
 
 function getPlanProgressDay(streakDay){
   let contig = 1;
-  while(contig <= PLAN_TOTAL_DAYS && isPlanDayComplete(contig)) contig++;
+  while(contig <= TOTAL_PLAN_DAYS && isPlanDayComplete(contig)) contig++;
   let curDay = Math.max(streakDay || 1, contig);
-  while(curDay <= PLAN_TOTAL_DAYS && isPlanDayComplete(curDay)) curDay++;
-  return Math.min(PLAN_TOTAL_DAYS, Math.max(1, curDay));
+  while(curDay <= TOTAL_PLAN_DAYS && isPlanDayComplete(curDay)) curDay++;
+  return Math.min(TOTAL_PLAN_DAYS, Math.max(1, curDay));
 }
 
 let studyReturnView = 'home';
 let planReturnView = 'home';
-let planLockedLimit = 284;
+let planLockedLimit = TOTAL_PLAN_DAYS;
 const openStage2Lessons = new Set();
 
 function startDailyStudy(fromView){
@@ -5607,7 +5607,7 @@ function getLearningPathState(){
   const todayDayNum = getPlanProgressDay(streakDayNum);
   const doneToday = streakDoneToday && todayDayNum === streakDayNum;
   const startDay = Math.max(1, todayDayNum - 14);
-  const endDay = Math.max(startDay + 7, todayDayNum + 6);
+  const endDay = Math.min(TOTAL_PLAN_DAYS, Math.max(startDay + 7, todayDayNum + 6));
   return { t, y, doneToday, streakDoneToday, activeYesterday, streakDayNum, todayDayNum, activeStreak, startDay, endDay };
 }
 
@@ -5731,7 +5731,7 @@ function renderLearningPath(){
       + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
   }
   const ptl = $('#pathToPlanLabel');
-  if(ptl) ptl.textContent = 'خطة الـ300 يوم · اليوم ' + st.todayDayNum;
+  if(ptl) ptl.innerHTML = 'خطة الـ300 يوم · اليوم <span dir="ltr">' + st.todayDayNum + ' / ' + TOTAL_PLAN_DAYS + '</span>';
 
   const prepWrap = $('#pathPrepWrap');
   if(prepWrap){
@@ -5989,7 +5989,7 @@ function renderPlan300(opts){
   }
 
   topEl.innerHTML = '<div class="plan-top-info">'
-    + '<b>اليوم الحالي: <span dir="ltr">' + curDay + ' / ' + PLAN_TOTAL_DAYS + '</span></b>'
+    + '<b>اليوم الحالي: <span dir="ltr">' + curDay + ' / ' + TOTAL_PLAN_DAYS + '</span></b>'
     + '<span>أيام مكتملة من الخطة: <b>' + completedCount + '</b></span>'
     + '</div>'
     + '<button type="button" class="btn soft sm plan-jump-btn" id="planJumpTodayBtn">'
@@ -6035,7 +6035,7 @@ function renderPlan300(opts){
     + '</ul></div></aside>';
 
   const maxDefinedDay = PLAN_ALL_DAYS[PLAN_ALL_DAYS.length - 1].day_number;
-  const visibleLockedEnd = Math.min(PLAN_TOTAL_DAYS, Math.max(planLockedLimit, curDay + 2));
+  const visibleLockedEnd = Math.min(TOTAL_PLAN_DAYS, Math.max(planLockedLimit, curDay + 2));
   const lockedCards = [];
   for(let d = maxDefinedDay + 1; d <= visibleLockedEnd; d++){
     const isCurLocked = d === curDay;
@@ -6046,8 +6046,8 @@ function renderPlan300(opts){
       + '</div>'
     );
   }
-  const moreBtnHtml = visibleLockedEnd < PLAN_TOTAL_DAYS
-    ? '<button type="button" class="btn soft block" id="planMoreLockedBtn">عرض المزيد من الأيام المقفلة (' + (visibleLockedEnd + 1) + '–' + PLAN_TOTAL_DAYS + ')</button>'
+  const moreBtnHtml = visibleLockedEnd < TOTAL_PLAN_DAYS
+    ? '<button type="button" class="btn soft block" id="planMoreLockedBtn">عرض المزيد من الأيام المقفلة (' + (visibleLockedEnd + 1) + '–' + TOTAL_PLAN_DAYS + ')</button>'
     : '';
 
   listEl.innerHTML = renderPrepStepCardHtml('planPrepCard')
@@ -6080,7 +6080,7 @@ function renderPlan300(opts){
   const moreBtn = $('#planMoreLockedBtn');
   if(moreBtn){
     moreBtn.onclick = () => {
-      planLockedLimit = Math.min(PLAN_TOTAL_DAYS, visibleLockedEnd + 30);
+      planLockedLimit = Math.min(TOTAL_PLAN_DAYS, visibleLockedEnd + 30);
       renderPlan300({ noScroll: true });
     };
   }
@@ -6161,7 +6161,7 @@ function renderHome(){
   const hps=$('#homePlanSub');
   if(hps){
     const lp=getLearningPathState();
-    hps.textContent='اليوم '+lp.todayDayNum+' من '+PLAN_TOTAL_DAYS+' · مهامك اليومية';
+    hps.textContent='اليوم '+lp.todayDayNum+' من '+TOTAL_PLAN_DAYS+' · مهامك اليومية';
   }
   $$('.mode').forEach(m=>{
     const n=m.dataset.mode;
