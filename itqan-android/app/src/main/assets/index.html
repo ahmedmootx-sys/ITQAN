@@ -2796,6 +2796,47 @@ html[data-theme="dark"] .plan-rest-title-row{color:var(--amber)}
 .plan-rest-btn.is-done{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 40%,var(--line));color:var(--green-ink)}
 
 .plan-locked-sec{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.plan-level-list{display:flex;flex-direction:column;gap:10px}
+.plan-level-group{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+.plan-level-group.is-current{border-color:var(--orange)}
+.plan-level-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 14px;background:transparent;border:none;text-align:start;cursor:pointer;
+  color:var(--ink);
+}
+.plan-level-head:hover{background:var(--bg)}
+.plan-level-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.plan-level-title{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.35}
+.plan-level-sub{font-size:12px;color:var(--muted)}
+.plan-level-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.plan-level-prog{
+  font-size:12px;font-weight:800;color:var(--muted);
+  padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+}
+.plan-level-group.is-done .plan-level-prog{background:var(--green-soft);color:var(--green-ink);border-color:color-mix(in srgb,var(--green) 32%,var(--line))}
+.plan-level-chev{color:var(--faint);display:inline-flex;transition:transform .2s var(--ease)}
+.plan-level-chev svg{width:17px;height:17px}
+.plan-level-group.is-open .plan-level-chev{transform:rotate(-90deg)}
+.plan-level-body{
+  display:flex;flex-direction:column;gap:12px;
+  padding:12px;border-top:1px solid var(--line);background:var(--bg);
+}
+.plan-stage-note{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:14px;border-radius:16px;margin-top:6px;
+  background:var(--amber-soft);
+  border:1px solid color-mix(in srgb,var(--amber) 38%,var(--line));
+  border-inline-start:3.5px solid var(--amber);
+}
+.plan-stage-note > svg{width:18px;height:18px;color:#B45309;flex-shrink:0;margin-top:2px}
+html[data-theme="dark"] .plan-stage-note > svg{color:var(--amber)}
+.plan-stage-note-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.plan-stage-note-title{font-size:13.5px;font-weight:800;color:#92400E}
+html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
+.plan-stage-note-list{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.6;color:var(--ink)}
 .plan-locked-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:12px 15px;border-radius:15px;
@@ -3990,6 +4031,7 @@ function migrate(s){
   }else{
     if(!s.plan.checks || typeof s.plan.checks!=='object' || Array.isArray(s.plan.checks)) s.plan.checks={};
     if(!s.plan.restDone || typeof s.plan.restDone!=='object' || Array.isArray(s.plan.restDone)) s.plan.restDone={};
+    if(!s.plan.lessonTitles || typeof s.plan.lessonTitles!=='object' || Array.isArray(s.plan.lessonTitles)) s.plan.lessonTitles={};
   }
   return s;
 }
@@ -5178,8 +5220,88 @@ const PLAN_DAYS_SEED = [
   }
 ];
 
+const STAGE2_START_DAY = 39;
+const STAGE2_DAYS_PER_LESSON = 8;
+const STAGE2_LESSONS = Array.from({ length: 30 }, (_, i) => ({
+  lesson: i + 1,
+  title: 'الدرس ' + (i + 1)
+}));
+
+function getStage2LessonTitle(lessonNum){
+  const custom = (typeof S !== 'undefined' && S.plan && S.plan.lessonTitles) ? S.plan.lessonTitles[lessonNum] : '';
+  if(typeof custom === 'string' && custom.trim()) return custom.trim();
+  const def = STAGE2_LESSONS.find(x => x.lesson === lessonNum);
+  return def ? def.title : ('الدرس ' + lessonNum);
+}
+
+function generateStage2LessonDays(lessonNum, startDay){
+  const title = getStage2LessonTitle(lessonNum);
+  const templates = [
+    [
+      { text: 'حفظ 7 جمل من كتاب 5000 جملة', kind: 'habit' },
+      { text: 'استماع لمحادثة ' + title + ' من 10 إلى 15 مرة (فهم كل كلمة، الاستعانة بملفات المفردات).', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'استماع آخر 10-15 مرة (' + title + ').', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'استماع عميق 10-15 مرة (بدون النظر للنص المكتوب).', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'بدء التقليد/الشادونج للصفحة الأولى من المحادثة.', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'الشادونج للصفحة الثانية.', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'مراجعة/إعادة التقليد.', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'الاستماع لملف "MS" (القصة القصيرة) مرتين والإجابة عن أسئلته.', kind: 'external_course' }
+    ],
+    [
+      { text: 'نفس الحفظ (7 جمل من كتاب 5000 جملة)', kind: 'habit' },
+      { text: 'الاستماع لملف "MS-POV" من 7 إلى 10 مرات، ثم حكي القصة أمام المرآة بأزمنة مختلفة (ماضٍ/حاضر/مستقبل).', kind: 'external_course' }
+    ]
+  ];
+  return templates.map((checklist, idx) => ({
+    day_number: startDay + idx,
+    type: 'normal',
+    stage: 2,
+    lesson: lessonNum,
+    lesson_day: idx + 1,
+    lesson_title: title,
+    checklist
+  }));
+}
+
+function generateStage2Days(){
+  const out = [];
+  STAGE2_LESSONS.forEach((item, idx) => {
+    out.push(...generateStage2LessonDays(item.lesson, STAGE2_START_DAY + idx * STAGE2_DAYS_PER_LESSON));
+  });
+  return out;
+}
+
+const PLAN_STAGE2_DAYS = generateStage2Days();
+const PLAN_ALL_DAYS = PLAN_DAYS_SEED.concat(PLAN_STAGE2_DAYS);
 const PLAN_DAYS_MAP = {};
-PLAN_DAYS_SEED.forEach(d => { PLAN_DAYS_MAP[d.day_number] = d; });
+PLAN_ALL_DAYS.forEach(d => { PLAN_DAYS_MAP[d.day_number] = d; });
+
+const STAGE2_PERMANENT_NOTE = {
+  title: 'ملاحظات دائمة بعد إتمام المستويات الثلاثين (~4 أشهر)',
+  points: [
+    'إضافة كتاب English Grammar in Use بعد الشهرين الأولين: درس يومي مع حل أسئلته.',
+    'تذكير بأولوية الحلقات الأربع الأولى من Pronunciation Workshop.',
+    'ممارسة المحادثة باستمرار عبر مواقع تبادل اللغة.'
+  ]
+};
 
 function saveNow(){
   clearTimeout(saveTimer);
@@ -5211,7 +5333,8 @@ function getPlanProgressDay(streakDay){
 
 let studyReturnView = 'home';
 let planReturnView = 'home';
-let planLockedLimit = 44;
+let planLockedLimit = 284;
+const openStage2Lessons = new Set();
 
 function startDailyStudy(fromView){
   const i = pickNext();
@@ -5493,6 +5616,11 @@ function renderLearningPath(){
 }
 
 function scrollToPlanDay(dayNum, instant){
+  const planDay = PLAN_DAYS_MAP[dayNum];
+  if(planDay && planDay.stage === 2 && !openStage2Lessons.has(planDay.lesson)){
+    openStage2Lessons.add(planDay.lesson);
+    renderPlan300({ noScroll: true });
+  }
   const card = $('#planDayCard_' + dayNum);
   if(!card) return;
   requestAnimationFrame(() => {
@@ -5529,6 +5657,64 @@ function togglePlanRestDone(dayNum){
   }
 }
 
+function renderPlanDayCardHtml(day, curDay, checks, restDone){
+  const dNum = day.day_number;
+  const isCurrent = dNum === curDay;
+  const isDone = isPlanDayComplete(dNum) || (dNum < curDay && !isCurrent);
+
+  if(day.type === 'rest'){
+    const restChecked = !!restDone[dNum];
+    const cls = 'plan-card is-rest' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
+    const badgeTxt = isCurrent ? 'اليوم الحالي' : (isDone ? 'مكتمل' : 'يوم راحة');
+    return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
+      + '<div class="plan-rest-head">'
+      + '<span class="plan-rest-title-row">' + I.sun + '<span>اليوم ' + dNum + '</span></span>'
+      + '<span class="plan-rest-badge">' + (isDone ? I.check + ' ' : '') + badgeTxt + '</span>'
+      + '</div>'
+      + '<div class="plan-rest-body">'
+      + '<h3 class="plan-rest-hero">' + esc(day.title || 'اليوم عطلة أيها البطل.') + '</h3>'
+      + (day.special_note ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>' : '')
+      + '<button type="button" class="btn soft sm plan-rest-btn' + (restChecked ? ' is-done' : '') + '" data-rest-day="' + dNum + '">'
+      + (restChecked ? (I.check + ' تمّ يوم الراحة') : (I.check + ' أتممت يوم الراحة'))
+      + '</button>'
+      + '</div>'
+      + '</article>';
+  }
+
+  const cls = 'plan-card' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
+  const badgeHtml = isCurrent
+    ? '<span class="plan-card-badge">اليوم الحالي</span>'
+    : (isDone ? '<span class="plan-card-badge">' + I.check + ' مكتمل</span>' : '');
+  const dayLabel = day.stage === 2
+    ? ('اليوم ' + dNum + ' · اليوم ' + day.lesson_day + ' من ' + STAGE2_DAYS_PER_LESSON)
+    : ('اليوم ' + dNum);
+
+  const itemsHtml = renderPlanChecklistHtml(day, checks);
+  const msHtml = day.milestone_text
+    ? '<div class="plan-milestone">'
+      + I.flag
+      + '<div class="plan-ms-body">'
+      + '<span class="plan-ms-lbl">إنجاز</span>'
+      + '<span class="plan-ms-txt">' + esc(day.milestone_text) + '</span>'
+      + '</div></div>'
+    : '';
+  const noteHtml = day.special_note
+    ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>'
+    : '';
+
+  return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
+    + '<div class="plan-card-head">'
+    + '<span class="plan-card-day">' + esc(dayLabel) + '</span>'
+    + badgeHtml
+    + '</div>'
+    + '<div class="plan-card-body">'
+    + '<div class="plan-checklist">' + itemsHtml + '</div>'
+    + msHtml
+    + noteHtml
+    + '</div>'
+    + '</article>';
+}
+
 function renderPlan300(opts){
   const topEl = $('#planTopBar');
   const listEl = $('#planList');
@@ -5538,7 +5724,12 @@ function renderPlan300(opts){
   const curDay = st.todayDayNum;
   const checks = (S.plan && S.plan.checks) || {};
   const restDone = (S.plan && S.plan.restDone) || {};
-  const completedCount = PLAN_DAYS_SEED.filter(d => isPlanDayComplete(d.day_number)).length;
+  const completedCount = PLAN_ALL_DAYS.filter(d => isPlanDayComplete(d.day_number)).length;
+
+  const curPlanDay = PLAN_DAYS_MAP[curDay];
+  if(curPlanDay && curPlanDay.stage === 2 && openStage2Lessons.size === 0){
+    openStage2Lessons.add(curPlanDay.lesson);
+  }
 
   topEl.innerHTML = '<div class="plan-top-info">'
     + '<b>اليوم الحالي: <span dir="ltr">' + curDay + ' / ' + PLAN_TOTAL_DAYS + '</span></b>'
@@ -5548,67 +5739,48 @@ function renderPlan300(opts){
     + I.jump + ' انتقل لليوم ' + curDay
     + '</button>';
 
-  const seedHtml = PLAN_DAYS_SEED.map(day => {
-    const dNum = day.day_number;
-    const isCurrent = dNum === curDay;
-    const isDone = isPlanDayComplete(dNum) || (dNum < curDay && !isCurrent);
+  const seedHtml = PLAN_DAYS_SEED.map(day => renderPlanDayCardHtml(day, curDay, checks, restDone)).join('');
 
-    if(day.type === 'rest'){
-      const restChecked = !!restDone[dNum];
-      const cls = 'plan-card is-rest' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
-      const badgeTxt = isCurrent ? 'اليوم الحالي' : (isDone ? 'مكتمل' : 'يوم راحة');
-      return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
-        + '<div class="plan-rest-head">'
-        + '<span class="plan-rest-title-row">' + I.sun + '<span>اليوم ' + dNum + '</span></span>'
-        + '<span class="plan-rest-badge">' + (isDone ? I.check + ' ' : '') + badgeTxt + '</span>'
-        + '</div>'
-        + '<div class="plan-rest-body">'
-        + '<h3 class="plan-rest-hero">' + esc(day.title || 'اليوم عطلة أيها البطل.') + '</h3>'
-        + (day.special_note ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>' : '')
-        + '<button type="button" class="btn soft sm plan-rest-btn' + (restChecked ? ' is-done' : '') + '" data-rest-day="' + dNum + '">'
-        + (restChecked ? (I.check + ' تمّ يوم الراحة') : (I.check + ' أتممت يوم الراحة'))
-        + '</button>'
-        + '</div>'
-        + '</article>';
-    }
-
-    const cls = 'plan-card' + (isCurrent ? ' is-current' : '') + (isDone ? ' is-done' : '');
-    const badgeHtml = isCurrent
-      ? '<span class="plan-card-badge">اليوم الحالي</span>'
-      : (isDone ? '<span class="plan-card-badge">' + I.check + ' مكتمل</span>' : '');
-
-    const itemsHtml = renderPlanChecklistHtml(day, checks);
-
-    const msHtml = day.milestone_text
-      ? '<div class="plan-milestone">'
-        + I.flag
-        + '<div class="plan-ms-body">'
-        + '<span class="plan-ms-lbl">إنجاز</span>'
-        + '<span class="plan-ms-txt">' + esc(day.milestone_text) + '</span>'
-        + '</div></div>'
+  const stage2Html = '<div class="plan-level-list">' + STAGE2_LESSONS.map((item, idx) => {
+    const startDay = STAGE2_START_DAY + idx * STAGE2_DAYS_PER_LESSON;
+    const endDay = startDay + STAGE2_DAYS_PER_LESSON - 1;
+    const levelDays = PLAN_STAGE2_DAYS.slice(idx * STAGE2_DAYS_PER_LESSON, (idx + 1) * STAGE2_DAYS_PER_LESSON);
+    const doneInLevel = levelDays.filter(d => isPlanDayComplete(d.day_number) || d.day_number < curDay).length;
+    const isCurrentLevel = curDay >= startDay && curDay <= endDay;
+    const isDoneLevel = doneInLevel === STAGE2_DAYS_PER_LESSON;
+    const isOpen = openStage2Lessons.has(item.lesson);
+    const grpCls = 'plan-level-group' + (isCurrentLevel ? ' is-current' : '') + (isDoneLevel ? ' is-done' : '') + (isOpen ? ' is-open' : '');
+    const titleTxt = getStage2LessonTitle(item.lesson);
+    const bodyHtml = isOpen
+      ? '<div class="plan-level-body">' + levelDays.map(d => renderPlanDayCardHtml(d, curDay, checks, restDone)).join('') + '</div>'
       : '';
+    return '<section class="' + grpCls + '" data-stage2-lesson="' + item.lesson + '">'
+      + '<button type="button" class="plan-level-head" data-toggle-lesson="' + item.lesson + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+      + '<span class="plan-level-meta">'
+      + '<span class="plan-level-title">المستوى ' + item.lesson + ' — ' + esc(titleTxt) + '</span>'
+      + '<span class="plan-level-sub">الأيام <span dir="ltr">' + startDay + '–' + endDay + '</span> · 8 أيام</span>'
+      + '</span>'
+      + '<span class="plan-level-right">'
+      + '<span class="plan-level-prog" dir="ltr">' + doneInLevel + '/8</span>'
+      + '<span class="plan-level-chev">' + I['chev-left'] + '</span>'
+      + '</span>'
+      + '</button>'
+      + bodyHtml
+      + '</section>';
+  }).join('') + '</div>';
 
-    const noteHtml = day.special_note
-      ? '<div class="plan-rest-note">' + esc(day.special_note) + '</div>'
-      : '';
+  const permanentNoteHtml = '<aside class="plan-stage-note" id="stage2PermanentNote" aria-label="توجيهات ما بعد المرحلة الثانية">'
+    + I.info
+    + '<div class="plan-stage-note-body">'
+    + '<div class="plan-stage-note-title">' + esc(STAGE2_PERMANENT_NOTE.title) + '</div>'
+    + '<ul class="plan-stage-note-list">'
+    + STAGE2_PERMANENT_NOTE.points.map(p => '<li>' + esc(p) + '</li>').join('')
+    + '</ul></div></aside>';
 
-    return '<article class="' + cls + '" id="planDayCard_' + dNum + '" data-day="' + dNum + '">'
-      + '<div class="plan-card-head">'
-      + '<span class="plan-card-day">اليوم ' + dNum + '</span>'
-      + badgeHtml
-      + '</div>'
-      + '<div class="plan-card-body">'
-      + '<div class="plan-checklist">' + itemsHtml + '</div>'
-      + msHtml
-      + noteHtml
-      + '</div>'
-      + '</article>';
-  }).join('');
-
-  const maxSeedDay = PLAN_DAYS_SEED[PLAN_DAYS_SEED.length - 1].day_number;
+  const maxDefinedDay = PLAN_ALL_DAYS[PLAN_ALL_DAYS.length - 1].day_number;
   const visibleLockedEnd = Math.min(PLAN_TOTAL_DAYS, Math.max(planLockedLimit, curDay + 2));
   const lockedCards = [];
-  for(let d = maxSeedDay + 1; d <= visibleLockedEnd; d++){
+  for(let d = maxDefinedDay + 1; d <= visibleLockedEnd; d++){
     const isCurLocked = d === curDay;
     lockedCards.push(
       '<div class="plan-locked-card' + (isCurLocked ? ' is-current' : '') + '" id="planDayCard_' + d + '">'
@@ -5623,11 +5795,22 @@ function renderPlan300(opts){
 
   listEl.innerHTML = '<div class="sent-home-sep" style="margin-top:0"><span>المرحلة الأولى · 38 محطة</span></div>'
     + seedHtml
+    + '<div class="sent-home-sep"><span>المرحلة الثانية · 30 مستوى (240 يومًا)</span></div>'
+    + stage2Html
+    + permanentNoteHtml
     + '<div class="plan-locked-sec">' + lockedCards.join('') + moreBtnHtml + '</div>';
 
   const jumpBtn = $('#planJumpTodayBtn');
   if(jumpBtn) jumpBtn.onclick = () => scrollToPlanDay(curDay, false);
 
+  listEl.querySelectorAll('[data-toggle-lesson]').forEach(btn => {
+    btn.onclick = () => {
+      const l = +btn.dataset.toggleLesson;
+      if(openStage2Lessons.has(l)) openStage2Lessons.delete(l);
+      else openStage2Lessons.add(l);
+      renderPlan300({ noScroll: true });
+    };
+  });
   listEl.querySelectorAll('.plan-chk').forEach(chk => {
     chk.onchange = () => togglePlanCheck(+chk.dataset.planDay, +chk.dataset.planIdx);
   });
@@ -7659,7 +7842,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,getLearningPathState,playWord,addCustom,startCompare,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,STAGE2_LESSONS,PLAN_STAGE2_DAYS,PLAN_ALL_DAYS,generateStage2LessonDays,getLearningPathState,playWord,addCustom,startCompare,player,voices:()=>voices};
 })();
 </script>
 </body>
