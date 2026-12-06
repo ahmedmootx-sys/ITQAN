@@ -2477,6 +2477,123 @@ html[data-theme="dark"] .lpath-node.is-today{
 .lpath-day-stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
 .lpath-day-stat b{display:block;font-family:var(--en);font-size:22px;font-weight:800;color:var(--ink);line-height:1.2}
 .lpath-day-stat span{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+
+/* ============ 5000 sentences track ============ */
+.sent-home-sep{
+  display:flex;align-items:center;gap:10px;
+  margin:18px 0 10px;
+  font-size:12px;font-weight:800;color:var(--muted);
+}
+.sent-home-sep::before,.sent-home-sep::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.sent-entry-card{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;
+  padding:15px 16px;margin-top:0;
+  border-inline-start:3.5px solid var(--green);
+}
+.sent-entry-card:hover{border-color:var(--line-strong);border-inline-start-color:var(--green);box-shadow:var(--shadow-md)}
+.sent-entry-card:active{transform:scale(.99)}
+.sent-entry-ico{
+  width:42px;height:42px;border-radius:13px;
+  background:var(--green-soft);color:var(--green-ink);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.sent-entry-ico svg{width:20px;height:20px}
+.sent-entry-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sent-entry-copy b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.25}
+.sent-entry-copy span{font-size:12.5px}
+
+#v-sentences .study-top,#v-unit .study-top{margin-bottom:14px}
+.sent-unit-list{display:flex;flex-direction:column;gap:10px}
+.sent-unit-card{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;
+  padding:15px 16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);
+  transition:border-color .18s var(--ease),box-shadow .18s var(--ease),transform .12s var(--ease);
+}
+.sent-unit-card:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.sent-unit-card:active{transform:scale(.99)}
+.sent-unit-num{
+  width:38px;height:38px;border-radius:12px;flex-shrink:0;
+  background:var(--green-soft);color:var(--green-ink);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--en);font-size:14px;font-weight:800;
+}
+.sent-unit-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sent-unit-title{font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
+.sent-unit-sub{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sent-unit-saved{display:inline-flex;align-items:center;gap:4px;color:var(--green-ink);font-weight:700}
+.sent-unit-saved svg{width:14px;height:14px}
+
+.sent-dl-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 14px;margin-bottom:16px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);
+  font-size:13.5px;font-weight:800;box-shadow:var(--shadow-sm);
+  transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease);
+}
+.sent-dl-btn:hover:not(:disabled){border-color:var(--green);background:var(--surface-raised)}
+.sent-dl-btn.is-done{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 35%,var(--line));color:var(--green-ink)}
+.sent-dl-btn:disabled{opacity:.75;cursor:default}
+.sent-dl-btn svg{width:17px;height:17px;flex-shrink:0}
+
+.sent-sec{margin-bottom:18px}
+.sent-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 2px 10px}
+.sent-sec-ar{font-size:15px;font-weight:800;color:var(--ink);line-height:1.35}
+.sent-sec-en{font-family:var(--en);font-size:12px;font-weight:700;color:var(--muted)}
+
+.sent-list{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.sent-row{padding:13px 14px;border-bottom:1px solid var(--line)}
+.sent-row:last-child{border-bottom:none}
+.sent-row-main{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sent-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sent-en{font-family:var(--en);font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;text-align:left}
+.sent-ar{font-size:13.5px;color:var(--muted);line-height:1.5}
+
+.sent-play{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:var(--bg);border:1px solid var(--line-strong);color:var(--ink);
+  transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .12s var(--ease);
+}
+.sent-play:hover{border-color:var(--green);color:var(--green-ink)}
+.sent-play:active{transform:scale(.94)}
+.sent-play svg{width:18px;height:18px}
+.sent-play.is-cached{border-color:color-mix(in srgb,var(--green) 40%,var(--line));color:var(--green-ink)}
+.sent-play.playing{background:var(--green-soft);border-color:var(--green);color:var(--green-ink);animation:emeraldPulse 1.2s infinite}
+.sent-play.is-loading{border-color:var(--orange);color:var(--orange-ink);cursor:wait}
+.sent-play.is-err{border-color:var(--red);color:#B91C1C;background:var(--red-soft)}
+html[data-theme="dark"] .sent-play.is-err{color:var(--red)}
+
+.sent-spin{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid currentColor;border-top-color:transparent;
+  animation:sentSpin .7s linear infinite;display:inline-block;
+}
+@keyframes sentSpin{to{transform:rotate(360deg)}}
+
+.sent-note{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:10px 12px;border-radius:12px;
+  background:var(--amber-soft);
+  border:1px solid color-mix(in srgb,var(--amber) 36%,var(--line));
+  border-inline-start:3.5px solid var(--amber);
+  font-size:13px;line-height:1.6;color:var(--ink);
+}
+.sent-note svg{width:16px;height:16px;color:#B45309;flex-shrink:0;margin-top:2px}
+html[data-theme="dark"] .sent-note svg{color:var(--amber)}
+.sent-note.is-section{margin-bottom:10px;border-radius:14px}
+.sent-row .sent-note{margin-top:10px}
+.sent-note-body{flex:1;min-width:0}
+.sent-note-lbl{display:block;font-size:11.5px;font-weight:800;color:#92400E;margin-bottom:2px}
+html[data-theme="dark"] .sent-note-lbl{color:var(--amber)}
+
+.sent-state-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:28px 18px;text-align:center;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow-sm);
+}
 </style>
 
 <link rel="manifest" href="manifest.json">
@@ -2572,6 +2689,17 @@ html[data-theme="dark"] .lpath-node.is-today{
       <span class="cat-entry-copy">
         <b>التصنيفات والمواضيع</b>
         <span class="small muted">تصفّح حسب السجل اللغوي أو الموضوع</span>
+      </span>
+      <span class="cat-entry-arr" data-ico="chev-left"></span>
+    </button>
+
+    <!-- Separated 5000 Sentences Track -->
+    <div class="sent-home-sep"><span>مسار الجمل اليومية</span></div>
+    <button class="card sent-entry-card" id="homeSentBtn" type="button">
+      <span class="sent-entry-ico" data-ico="message"></span>
+      <span class="sent-entry-copy">
+        <b>أهم 5000 جملة</b>
+        <span class="small muted">دروس ومواقف صوتية منفصلة عن الكلمات</span>
       </span>
       <span class="cat-entry-arr" data-ico="chev-left"></span>
     </button>
@@ -2866,6 +2994,27 @@ html[data-theme="dark"] .lpath-node.is-today{
     <div class="lpath-status" id="pathStatus"></div>
     <div id="pathOlderWrap"></div>
     <div class="lpath-canvas" id="pathCanvas"></div>
+  </section>
+
+  <!-- SENTENCES UNITS -->
+  <section class="view" id="v-sentences">
+    <div class="study-top">
+      <button class="iconbtn" id="sentBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">أهم 5000 جملة</div>
+      <span class="num" id="sentTotalPill"></span>
+    </div>
+    <div id="sentUnitsBody"></div>
+  </section>
+
+  <!-- SENTENCES UNIT DETAIL -->
+  <section class="view" id="v-unit">
+    <div class="study-top">
+      <button class="iconbtn" id="unitBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title" id="unitTitle">الدرس</div>
+      <span class="num" id="unitCountPill"></span>
+    </div>
+    <div id="unitOfflineWrap"></div>
+    <div id="unitBody"></div>
   </section>
 
 </main>
@@ -3349,6 +3498,7 @@ const I = {
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
   flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 4 5 5.5 5 9a5 5 0 0 1-10 0c0-1.5.6-2.6 1.5-3.5C9 9 10 9.5 10 11c0-3 2-4.5 2-9z"/></svg>',
   compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/><path d="M3 8V3h5"/><path d="M3 3l6 6"/><path d="M16 21h5v-5"/><path d="M15 15l6 6"/></svg>',
+  message:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
   install:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/><path d="M10.5 18.5h3"/></svg>'
 };
 const BOT_POSES = {
@@ -3646,10 +3796,14 @@ function setCard(uid,c){ S.cards[uid]=c; }
 /* ---------- audio ---------- */
 const player=new Audio(); player.preload='auto';
 let playingBtn=null, ttsUtter=null;
+let sentPlaySeq=0, sentObjUrl=null;
 function stopAudio(){
+  sentPlaySeq++;
+  if(sentObjUrl){ try{ URL.revokeObjectURL(sentObjUrl); }catch(e){} sentObjUrl=null; }
   try{ player.pause(); }catch(e){}
   if(window.speechSynthesis){ try{ speechSynthesis.cancel(); }catch(e){} }
   $$('.playing').forEach(b=>b.classList.remove('playing'));
+  $$('.sent-play.is-loading').forEach(b=>{ b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); b.innerHTML=I.volume; });
   playingBtn=null;
   sentenceLoopAbort = true;
   sentenceLoopActive = false;
@@ -3969,12 +4123,14 @@ function show(v, opts){
     catFilter = opts.catFilter;
   }
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : (v==='path' ? 'home' : v)));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : (v==='guide' ? 'settings' : ((v==='path'||v==='sentences'||v==='unit') ? 'home' : v)));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
   if(v==='path') renderLearningPath();
+  if(v==='sentences') renderSentencesUnits();
+  if(v==='unit') renderSentenceUnit();
   if(v==='study'){ if(cur===null) startStudy(); else renderCard(false); }
   if(v==='compare'){ if(!compareState) startCompare(0, 'browse', null); else renderCompare(false); }
   if(v==='repeat'){ renderRepeat(); }
@@ -3983,6 +4139,431 @@ function show(v, opts){
   if(v==='categories'){ renderCategories(); }
   if(v==='settings'){ renderSettings(); }
   if(v==='guide'){ renderGuide(); }
+}
+
+/* ---------- 5000 sentences track (lazy JSON + IndexedDB audio) ---------- */
+const SENT_DB_NAME = 'itqan_sentences_db';
+const SENT_DB_VER = 1;
+const SENT_CDN_JSON = 'https://cdn.jsdelivr.net/gh/ahmedmootx-sys/ITQAN@main/sentences.json';
+let sentDbPromise = null;
+let sentData = null;
+let sentLoadPromise = null;
+let sentActiveUnitId = null;
+let sentCachedIds = new Set();
+let sentDlBusy = false;
+
+function openSentDb(){
+  if(sentDbPromise) return sentDbPromise;
+  if(!('indexedDB' in window)){ sentDbPromise = Promise.resolve(null); return sentDbPromise; }
+  sentDbPromise = new Promise(res => {
+    try{
+      const req = indexedDB.open(SENT_DB_NAME, SENT_DB_VER);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if(!db.objectStoreNames.contains('audio')) db.createObjectStore('audio', { keyPath: 'id' });
+        if(!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'key' });
+      };
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => res(null);
+    }catch(e){ res(null); }
+  });
+  return sentDbPromise;
+}
+
+function idbWrap(req){
+  return new Promise((res, rej) => {
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+
+async function idbGet(store, key){
+  const db = await openSentDb();
+  if(!db) return null;
+  try{ return await idbWrap(db.transaction(store, 'readonly').objectStore(store).get(key)); }
+  catch(e){ return null; }
+}
+
+async function idbPut(store, val){
+  const db = await openSentDb();
+  if(!db) return false;
+  try{ await idbWrap(db.transaction(store, 'readwrite').objectStore(store).put(val)); return true; }
+  catch(e){ return false; }
+}
+
+async function refreshSentCachedIds(){
+  const db = await openSentDb();
+  if(!db) return sentCachedIds;
+  try{
+    const keys = await idbWrap(db.transaction('audio', 'readonly').objectStore('audio').getAllKeys());
+    sentCachedIds = new Set(Array.isArray(keys) ? keys : []);
+  }catch(e){}
+  return sentCachedIds;
+}
+
+function normalizeSentencesPayload(raw){
+  if(!raw) throw new Error('empty');
+  const audioBase = typeof raw.audioBase === 'string' ? raw.audioBase.trim() : '';
+  const unitMetaMap = new Map();
+  const units = [];
+
+  function ensureUnit(id, title){
+    const k = String(id || title || 'u1');
+    if(unitMetaMap.has(k)) return unitMetaMap.get(k);
+    const u = { id: k, unit: String(title || k), sections: [], _secMap: new Map(), items: [] };
+    unitMetaMap.set(k, u);
+    units.push(u);
+    return u;
+  }
+
+  function ensureSection(u, titleEn, titleAr, sectionNote){
+    const key = String(titleEn || titleAr || 'General');
+    if(u._secMap.has(key)){
+      const s = u._secMap.get(key);
+      if(titleAr && !s.title_ar) s.title_ar = titleAr;
+      if(sectionNote && !s.section_note) s.section_note = sectionNote;
+      return s;
+    }
+    const s = { title_en: String(titleEn || key), title_ar: String(titleAr || ''), section_note: sectionNote ? String(sectionNote) : '', items: [] };
+    u._secMap.set(key, s);
+    u.sections.push(s);
+    return s;
+  }
+
+  if(Array.isArray(raw.units)){
+    raw.units.forEach((uDef, idx) => {
+      const u = ensureUnit(uDef.id || ('u' + (idx + 1)), uDef.unit);
+      (uDef.sections || []).forEach(sec => {
+        const sObj = ensureSection(u, sec.title_en, sec.title_ar, sec.section_note);
+        if(Array.isArray(sec.sentences)){
+          sec.sentences.forEach((it, j) => {
+            const item = {
+              id: it.id || (u.id + '_' + (u.items.length + 1)),
+              unit: u.unit,
+              section: sObj.title_en,
+              en: String(it.en || ''),
+              ar: String(it.ar || ''),
+              note: it.note ? String(it.note) : '',
+              audio_path: String(it.audio_path || '')
+            };
+            sObj.items.push(item);
+            u.items.push(item);
+          });
+        }
+      });
+    });
+  }else if(raw.unit && Array.isArray(raw.sections)){
+    return normalizeSentencesPayload({ audioBase, units: [raw] });
+  }
+
+  const itemsList = Array.isArray(raw) ? raw : (Array.isArray(raw.items) ? raw.items : []);
+  const titleToUnit = new Map(units.map(u => [u.unit, u]));
+  itemsList.forEach((it, idx) => {
+    const u = titleToUnit.get(it.unit) || ensureUnit(it.unit_id || it.unit || 'u1', it.unit);
+    titleToUnit.set(u.unit, u);
+    const sObj = ensureSection(u, it.section, it.section_ar, it.section_note);
+    const item = {
+      id: String(it.id || (u.id + '_' + (idx + 1))),
+      unit: u.unit,
+      section: sObj.title_en,
+      en: String(it.en || ''),
+      ar: String(it.ar || ''),
+      note: it.note ? String(it.note) : '',
+      audio_path: String(it.audio_path || '')
+    };
+    sObj.items.push(item);
+    u.items.push(item);
+  });
+
+  units.forEach(u => { delete u._secMap; });
+  const total = units.reduce((acc, u) => acc + u.items.length, 0);
+  return { audioBase, units, total };
+}
+
+async function fetchJsonStrict(url){
+  const res = await fetch(url);
+  if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'ERR'));
+  return res.json();
+}
+
+async function loadSentencesData(forceRetry){
+  if(sentData && !forceRetry) return sentData;
+  if(sentLoadPromise) return sentLoadPromise;
+  sentLoadPromise = (async () => {
+    let raw = null;
+    try{
+      raw = await fetchJsonStrict('./sentences.json');
+      await idbPut('meta', { key: 'sentences_json', value: raw, savedAt: Date.now() });
+    }catch(e){
+      const cached = await idbGet('meta', 'sentences_json');
+      if(cached && cached.value){
+        raw = cached.value;
+      }else if(location.protocol === 'file:'){
+        raw = await fetchJsonStrict(SENT_CDN_JSON);
+        await idbPut('meta', { key: 'sentences_json', value: raw, savedAt: Date.now() });
+      }else{
+        throw e;
+      }
+    }
+    sentData = normalizeSentencesPayload(raw);
+    await refreshSentCachedIds();
+    return sentData;
+  })().finally(() => { sentLoadPromise = null; });
+  return sentLoadPromise;
+}
+
+function resolveSentenceAudioUrl(item){
+  if(!item || !item.audio_path) return '';
+  if(/^https?:\/\//i.test(item.audio_path)) return item.audio_path;
+  const base = (sentData && sentData.audioBase) ? sentData.audioBase : '';
+  if(!base) return item.audio_path;
+  return base.replace(/\/+$/, '') + '/' + item.audio_path.replace(/^\/+/, '');
+}
+
+async function fetchAndCacheSentenceAudio(item){
+  const url = resolveSentenceAudioUrl(item);
+  if(!url) throw new Error('no audio path');
+  const res = await fetch(url);
+  if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : 'ERR'));
+  const blob = await res.blob();
+  if(!blob || !blob.size) throw new Error('empty blob');
+  await idbPut('audio', { id: item.id, blob, path: item.audio_path, savedAt: Date.now() });
+  sentCachedIds.add(item.id);
+  return blob;
+}
+
+function findSentenceById(sid){
+  if(!sentData) return null;
+  for(const u of sentData.units){
+    const hit = u.items.find(x => x.id === sid);
+    if(hit) return hit;
+  }
+  return null;
+}
+
+function playAudioBlob(blob, btn, seq){
+  if(seq !== sentPlaySeq) return;
+  if(sentObjUrl){ try{ URL.revokeObjectURL(sentObjUrl); }catch(e){} }
+  sentObjUrl = URL.createObjectURL(blob);
+  const myUrl = sentObjUrl;
+  player.src = myUrl;
+  player.playbackRate = 1;
+  player.preservesPitch = true;
+  if(btn){ btn.classList.add('playing'); playingBtn = btn; }
+  const cleanup = () => {
+    if(btn) btn.classList.remove('playing');
+    if(sentObjUrl === myUrl){ try{ URL.revokeObjectURL(myUrl); }catch(e){} sentObjUrl = null; }
+  };
+  player.onended = cleanup;
+  player.onerror = () => { cleanup(); toast('تعذّر تشغيل الصوت'); };
+  const p = player.play();
+  if(p && p.catch) p.catch(() => cleanup());
+}
+
+async function playSentenceAudio(item, btn){
+  if(!item) return;
+  if(btn && btn.classList.contains('playing')){ stopAudio(); return; }
+  if(btn && btn.classList.contains('is-loading')) return;
+  stopAudio();
+  const seq = sentPlaySeq;
+  if(btn) btn.classList.remove('is-err');
+
+  const cached = await idbGet('audio', item.id);
+  if(cached && cached.blob){
+    if(btn) btn.classList.add('is-cached');
+    playAudioBlob(cached.blob, btn, seq);
+    return;
+  }
+
+  if(btn){
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true');
+    btn.innerHTML = '<span class="sent-spin" aria-hidden="true"></span>';
+  }
+  try{
+    const blob = await fetchAndCacheSentenceAudio(item);
+    if(btn){
+      btn.classList.remove('is-loading', 'is-err');
+      btn.removeAttribute('aria-busy');
+      btn.classList.add('is-cached');
+      btn.innerHTML = I.volume;
+    }
+    syncUnitDownloadUi();
+    playAudioBlob(blob, btn, seq);
+  }catch(e){
+    if(btn){
+      btn.classList.remove('is-loading');
+      btn.removeAttribute('aria-busy');
+      btn.classList.add('is-err');
+      btn.innerHTML = I.volume;
+    }
+    toast('تعذّر تحميل الصوت — اضغط للمحاولة مجددًا');
+  }
+}
+
+function unitCacheStats(unitObj){
+  const total = unitObj ? unitObj.items.length : 0;
+  let cached = 0;
+  if(unitObj) unitObj.items.forEach(it => { if(sentCachedIds.has(it.id)) cached++; });
+  return { cached, total, allDone: total > 0 && cached === total };
+}
+
+function syncUnitDownloadUi(){
+  const btn = $('#unitDlBtn');
+  if(!btn || !sentData || !sentActiveUnitId || sentDlBusy) return;
+  const u = sentData.units.find(x => x.id === sentActiveUnitId);
+  if(!u) return;
+  const st = unitCacheStats(u);
+  btn.disabled = st.allDone;
+  btn.classList.toggle('is-done', st.allDone);
+  btn.innerHTML = st.allDone
+    ? (I['check-circle'] + '<span>تم تنزيل هذا الدرس للعمل بدون إنترنت</span>')
+    : (I.download + '<span>تنزيل هذا الدرس للعمل بدون إنترنت' + (st.cached ? (' (' + st.cached + '/' + st.total + ')') : '') + '</span>');
+}
+
+async function downloadUnitOffline(unitObj){
+  if(!unitObj || sentDlBusy) return;
+  const missing = unitObj.items.filter(it => !sentCachedIds.has(it.id));
+  if(!missing.length){ syncUnitDownloadUi(); return; }
+  sentDlBusy = true;
+  const btn = $('#unitDlBtn');
+  let done = 0, failed = 0;
+  const updateProg = () => {
+    if(!btn) return;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="sent-spin" aria-hidden="true"></span><span>جاري التنزيل ' + done + ' / ' + missing.length + '...</span>';
+  };
+  updateProg();
+
+  let cursor = 0;
+  const workers = Array.from({ length: Math.min(3, missing.length) }, async () => {
+    while(cursor < missing.length){
+      const it = missing[cursor++];
+      try{
+        await fetchAndCacheSentenceAudio(it);
+        const rowBtn = $('#unitBody') && $('#unitBody').querySelector('.sent-play[data-sid="' + it.id + '"]');
+        if(rowBtn){ rowBtn.classList.add('is-cached'); rowBtn.classList.remove('is-err'); }
+      }catch(e){ failed++; }
+      done++;
+      updateProg();
+    }
+  });
+  await Promise.all(workers);
+  sentDlBusy = false;
+  syncUnitDownloadUi();
+  if(failed === 0) toast('تم تنزيل أصوات الدرس للعمل بدون إنترنت');
+  else toast('تعذّر تنزيل ' + failed + ' ملف صوتي — يمكنك المحاولة مجددًا');
+}
+
+async function renderSentencesUnits(forceRetry){
+  const body = $('#sentUnitsBody');
+  const pill = $('#sentTotalPill');
+  if(!body) return;
+  if(!sentData || forceRetry){
+    body.innerHTML = '<div class="sent-state-box"><span class="sent-spin"></span><span>جاري تحميل الوحدات...</span></div>';
+    if(pill) pill.textContent = '';
+    try{
+      await loadSentencesData(!!forceRetry);
+    }catch(e){
+      body.innerHTML = '<div class="sent-state-box">'
+        + '<span>تعذّر تحميل بيانات الجمل — تحقق من الاتصال بالإنترنت</span>'
+        + '<button type="button" class="btn pri sm" id="sentRetryBtn">' + I.rotate + ' إعادة المحاولة</button>'
+        + '</div>';
+      const rb = $('#sentRetryBtn');
+      if(rb) rb.onclick = () => renderSentencesUnits(true);
+      return;
+    }
+  }else{
+    await refreshSentCachedIds();
+  }
+
+  if(pill) pill.innerHTML = '<span dir="ltr">' + sentData.total + '</span> جملة';
+  if(!sentData.units.length){
+    body.innerHTML = '<div class="sent-state-box"><span>لا توجد وحدات متاحة حاليًا</span></div>';
+    return;
+  }
+
+  body.innerHTML = '<div class="sent-unit-list">' + sentData.units.map((u, idx) => {
+    const st = unitCacheStats(u);
+    const savedHtml = st.allDone
+      ? '<span class="sent-unit-saved">' + I['check-circle'] + ' متاح بدون إنترنت</span>'
+      : (st.cached > 0 ? '<span class="sent-unit-saved">' + st.cached + '/' + st.total + ' محفوظ</span>' : '');
+    return '<button type="button" class="sent-unit-card" data-uid="' + esc(u.id) + '">'
+      + '<span class="sent-unit-num">' + (idx + 1) + '</span>'
+      + '<span class="sent-unit-body">'
+      + '<span class="sent-unit-title">' + esc(u.unit) + '</span>'
+      + '<span class="sent-unit-sub"><span>' + u.sections.length + ' أقسام · ' + st.total + ' جملة</span>' + savedHtml + '</span>'
+      + '</span>'
+      + '<span class="cat-entry-arr">' + I['chev-left'] + '</span>'
+      + '</button>';
+  }).join('') + '</div>';
+
+  body.querySelectorAll('.sent-unit-card').forEach(btn => {
+    btn.onclick = () => { sentActiveUnitId = btn.dataset.uid; show('unit'); };
+  });
+}
+
+async function renderSentenceUnit(){
+  const titleEl = $('#unitTitle');
+  const countEl = $('#unitCountPill');
+  const offWrap = $('#unitOfflineWrap');
+  const body = $('#unitBody');
+  if(!body) return;
+  if(!sentData){
+    try{ await loadSentencesData(false); }
+    catch(e){ show('sentences'); return; }
+  }else{
+    await refreshSentCachedIds();
+  }
+
+  const u = sentData.units.find(x => x.id === sentActiveUnitId) || sentData.units[0];
+  if(!u){ show('sentences'); return; }
+  sentActiveUnitId = u.id;
+  if(titleEl) titleEl.textContent = u.unit;
+  if(countEl) countEl.innerHTML = '<span dir="ltr">' + u.items.length + '</span> جملة';
+
+  if(offWrap){
+    offWrap.innerHTML = '<button type="button" class="sent-dl-btn" id="unitDlBtn"></button>';
+    syncUnitDownloadUi();
+    const dlBtn = $('#unitDlBtn');
+    if(dlBtn) dlBtn.onclick = () => downloadUnitOffline(u);
+  }
+
+  body.innerHTML = u.sections.map(sec => {
+    const secNoteHtml = sec.section_note
+      ? '<div class="sent-note is-section">' + I.info + '<div class="sent-note-body"><span class="sent-note-lbl">ملاحظة</span>' + esc(sec.section_note) + '</div></div>'
+      : '';
+    const rowsHtml = sec.items.map(it => {
+      const isCached = sentCachedIds.has(it.id);
+      const noteHtml = it.note
+        ? '<div class="sent-note">' + I.info + '<div class="sent-note-body"><span class="sent-note-lbl">ملاحظة مهمّة</span>' + esc(it.note) + '</div></div>'
+        : '';
+      return '<div class="sent-row">'
+        + '<div class="sent-row-main">'
+        + '<div class="sent-copy">'
+        + '<div class="sent-en" dir="ltr">' + esc(it.en) + '</div>'
+        + '<div class="sent-ar">' + esc(it.ar) + '</div>'
+        + '</div>'
+        + '<button type="button" class="sent-play' + (isCached ? ' is-cached' : '') + '" data-sid="' + esc(it.id) + '" aria-label="استماع: ' + esc(it.en) + '">' + I.volume + '</button>'
+        + '</div>'
+        + noteHtml
+        + '</div>';
+    }).join('');
+    return '<section class="sent-sec">'
+      + '<div class="sent-sec-head"><span class="sent-sec-ar">' + esc(sec.title_ar || sec.title_en) + '</span>'
+      + (sec.title_en && sec.title_ar ? '<span class="sent-sec-en" dir="ltr">' + esc(sec.title_en) + '</span>' : '')
+      + '</div>'
+      + secNoteHtml
+      + '<div class="sent-list">' + rowsHtml + '</div>'
+      + '</section>';
+  }).join('');
+
+  body.querySelectorAll('.sent-play').forEach(btn => {
+    btn.onclick = () => {
+      const it = findSentenceById(btn.dataset.sid);
+      if(it) playSentenceAudio(it, btn);
+    };
+  });
 }
 
 /* ---------- learning path ---------- */
@@ -5899,6 +6480,9 @@ $$('.tab').forEach(t=>t.onclick=()=>{
 });
 const hpb = $('#homePathBtn'); if(hpb) hpb.onclick = () => show('path');
 const pb = $('#pathBack'); if(pb) pb.onclick = () => show('home');
+const hsb = $('#homeSentBtn'); if(hsb) hsb.onclick = () => show('sentences');
+const sbk = $('#sentBack'); if(sbk) sbk.onclick = () => show('home');
+const ubk = $('#unitBack'); if(ubk) ubk.onclick = () => show('sentences');
 const pdc = $('#pathDayClose'); if(pdc) pdc.onclick = () => $('#pathDaySheet').classList.remove('on');
 const pds = $('#pathDaySheet'); if(pds) pds.addEventListener('click', e => { if(e.target.id === 'pathDaySheet') pds.classList.remove('on'); });
 const hcb = $('#homeCatBtn'); if(hcb) hcb.onclick = () => openCategories('home');
