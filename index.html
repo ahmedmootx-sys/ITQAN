@@ -384,6 +384,64 @@ html[data-theme="dark"] .btn.cta{
   transform:rotate(45deg);
 }
 
+/* ============ companion tips (300-day plan) ============ */
+.ctip-dock{
+  position:fixed;
+  bottom:calc(104px + env(safe-area-inset-bottom,0px));
+  left:50%;
+  transform:translateX(-50%) translateY(12px);
+  width:min(calc(100% - 24px),440px);
+  display:none;
+  align-items:flex-end;
+  gap:10px;
+  z-index:80;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .24s var(--ease),transform .24s var(--ease);
+}
+.ctip-dock.on{
+  display:flex;
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+  pointer-events:auto;
+}
+.ctip-bot{
+  width:64px;height:64px;flex-shrink:0;position:relative;
+}
+.ctip-bot .bot-img{width:64px;height:64px}
+.ctip-bubble{
+  flex:1;min-width:0;position:relative;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  border-radius:16px;
+  padding:12px 14px;
+  box-shadow:var(--shadow-lg);
+  display:flex;flex-direction:column;gap:10px;
+}
+.ctip-bubble::after{
+  content:"";
+  position:absolute;
+  bottom:16px;
+  inset-inline-start:-6px;
+  width:10px;height:10px;
+  background:var(--surface);
+  border-inline-start:1px solid var(--line-strong);
+  border-top:1px solid var(--line-strong);
+  transform:rotate(45deg);
+}
+.ctip-text{
+  margin:0;
+  font-size:13.5px;
+  font-weight:700;
+  line-height:1.7;
+  color:var(--ink);
+}
+.ctip-foot{
+  display:flex;
+  justify-content:flex-end;
+}
+
 /* ============ home ============ */
 .hello{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px;min-height:120px}
 .hero-copy h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.4px}
@@ -3685,6 +3743,8 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
 
 </main>
 
+<div class="ctip-dock" id="companionTipDock" role="status" aria-live="polite"></div>
+
 <nav class="tabbar" aria-label="التنقل">
   <div class="in" id="navIn">
     <button class="tab" data-view="home" aria-current="page">
@@ -4468,6 +4528,7 @@ function migrate(s){
     s.journey.completed=!!s.journey.completed && s.journey.level!==null && s.journey.prep!==null;
   }
   if(!s.libRead || typeof s.libRead!=='object' || Array.isArray(s.libRead)) s.libRead={};
+  if(!Array.isArray(s.seenTips)) s.seenTips=[];
   return s;
 }
 function load(){
@@ -4480,7 +4541,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{},seenTips:[]};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -4869,6 +4930,7 @@ function openBrowseWithCategory(kind, value){
 }
 function show(v, opts){
   stopAudio();
+  if(v !== 'plan' && v !== 'path') hideCompanionTip();
   if((v === 'plan' || v === 'path') && !isPlan300Unlocked()){
     toast('أكمل المراحل السابقة في رحلتك أولًا');
     return;
@@ -5756,6 +5818,130 @@ const STAGE2_PERMANENT_NOTE = {
   ]
 };
 
+const COMPANION_TIPS = [
+  {
+    id: 's1_d1',
+    trigger: { stage: 1, day: 1, point: 'start' },
+    text: 'أهلًا بك في أول يوم فعلي! من اليوم ستحفظ جملًا كاملة لا كلمات مفردة منعزلة — لأن الجملة تمنحك موقفًا حياتيًا يسهل تذكّره، بخلاف الكلمة الجافة.'
+  },
+  {
+    id: 's1_d2',
+    trigger: { stage: 1, day: 2, point: 'start' },
+    text: 'تمرين اليوم اسمه Shadowing: استمع وردّد خلف المتحدث مباشرة بفارق ثانية، محاكيًا نبرته وسرعته. هذا يُدرّب عضلات نطقك لا عقلك فقط.'
+  },
+  {
+    id: 's1_d20',
+    trigger: { stage: 1, day: 20, point: 'start' },
+    text: 'ستتدرب على الفرق بين صوتي P وB لمدة أسبوع كامل — هذا تمرين عضلي للسان والشفاه، كرره يوميًا دون قلق من الإتقان الفوري.'
+  },
+  {
+    id: 's1_d28',
+    trigger: { stage: 1, day: 28, point: 'start' },
+    text: 'صوت الـR من أصعب الأصوات على متحدثي العربية. تمرينك القادم من فيديو متخصص — لا تستعجل، أسبوعان كافيان لتغيير عادة نطق راسخة.'
+  },
+  {
+    id: 's1_d38',
+    trigger: { stage: 1, day: 38, point: 'start' },
+    text: 'مبارك! أنهيت الأساس. من الآن ستبدأ بجمل حقيقية مستخدمة يوميًا، لا تمارين منعزلة.'
+  },
+  {
+    id: 's2_l1_pattern',
+    trigger: { stage: 2, lesson: 1, point: 'start' },
+    text: 'في كل درس ستكرر نمطًا واحدًا: استماع مكثف (10-15 مرة) → تقليد (شادونج) للنص صفحة بصفحة → مراجعة → قصة قصيرة وأسئلتها → حكي القصة بصوتك بأزمنة مختلفة. هذا النمط هو سر الطلاقة، لا تتجاوز خطوة قبل إتقان التي قبلها.'
+  },
+  {
+    id: 's2_l1_warn',
+    trigger: { stage: 2, lesson: 1, point: 'start' },
+    text: 'لا تصدق من يقول لك أن اللغة الإنجليزية لا تحتاج إلا لعشر دقائق من يومك — معلّمون درّسوا مئات الطلاب يؤكدون أن هذا كذب محض. الانضباط اليومي الحقيقي هو ما يصنع الفرق.'
+  },
+  {
+    id: 's2_l1_enrich',
+    trigger: { stage: 2, lesson: 1, point: 'start' },
+    text: 'للمتعة أثناء التعلّم: شاهد مسلسل Extra English (إنتاج تعليمي ممتع)، أو المسلسل البريطاني العتيق Mind Your Language على يوتيوب — ترفيه مفيد لا يضر رحلتك.'
+  },
+  {
+    id: 's2_l9',
+    trigger: { stage: 2, lesson: 9, point: 'start' },
+    text: 'بعد شهرين من الدرس اليومي، حان وقت إضافة كتاب English Grammar in Use — درس واحد يوميًا وحل أسئلته، ليثبّت القواعد التي اكتسبتها حدسيًا حتى الآن.'
+  }
+];
+
+let companionTipQueue = [];
+
+function getUnseenCompanionTips(matchFn){
+  const seen = new Set(Array.isArray(S.seenTips) ? S.seenTips : []);
+  return COMPANION_TIPS.filter(t => matchFn(t.trigger) && !seen.has(t.id));
+}
+
+function hideCompanionTip(){
+  companionTipQueue = [];
+  const dock = $('#companionTipDock');
+  if(!dock) return;
+  dock.classList.remove('on');
+  dock.innerHTML = '';
+}
+
+function renderActiveCompanionTip(){
+  const dock = $('#companionTipDock');
+  if(!dock) return;
+  if(!companionTipQueue.length){
+    hideCompanionTip();
+    return;
+  }
+  const tip = companionTipQueue[0];
+  dock.innerHTML = '<div class="ctip-bot"><div class="bot-img" id="ctipBotImg">'
+    + botPoses('explaining', ['explaining', 'excited', 'reading'])
+    + '</div></div>'
+    + '<div class="ctip-bubble">'
+    + '<p class="ctip-text">' + esc(tip.text) + '</p>'
+    + '<div class="ctip-foot">'
+    + '<button type="button" class="btn pri sm" id="ctipDismissBtn">فهمت</button>'
+    + '</div></div>';
+  requestAnimationFrame(() => dock.classList.add('on'));
+  const btn = $('#ctipDismissBtn');
+  if(btn) btn.onclick = () => dismissCompanionTip(tip.id);
+}
+
+function dismissCompanionTip(tipId){
+  S.seenTips = Array.isArray(S.seenTips) ? S.seenTips : [];
+  if(!S.seenTips.includes(tipId)){
+    S.seenTips.push(tipId);
+    saveNow();
+  }
+  companionTipQueue = companionTipQueue.filter(t => t.id !== tipId);
+  if(companionTipQueue.length){
+    renderActiveCompanionTip();
+    const bi = $('#ctipBotImg');
+    if(bi) pulseBot(bi, 'bounce-pop');
+  }else{
+    hideCompanionTip();
+  }
+}
+
+function showCompanionTipsList(list){
+  if(!list || !list.length) return;
+  const dock = $('#companionTipDock');
+  if(dock && dock.classList.contains('on') && companionTipQueue.length && companionTipQueue[0].id === list[0].id) return;
+  companionTipQueue = list.slice();
+  renderActiveCompanionTip();
+}
+
+function triggerCompanionTipForDay(dayNum){
+  const planDay = PLAN_DAYS_MAP[dayNum];
+  let list = [];
+  if(dayNum <= 38){
+    list = getUnseenCompanionTips(tr => tr.stage === 1 && tr.day === dayNum && (tr.point === 'start' || tr.point === 'day_start'));
+  }else if(planDay && planDay.stage === 2){
+    list = getUnseenCompanionTips(tr => tr.stage === 2 && tr.lesson === planDay.lesson && (tr.point === 'start' || tr.point === 'day_start'));
+  }
+  if(list.length) showCompanionTipsList(list);
+}
+
+function triggerCompanionTipForLesson(lessonNum){
+  const list = getUnseenCompanionTips(tr => tr.stage === 2 && tr.lesson === lessonNum && (tr.point === 'start' || tr.point === 'day_start'));
+  if(list.length) showCompanionTipsList(list);
+}
+
 function saveNow(){
   clearTimeout(saveTimer);
   try{ canStore ? localStorage.setItem(KEY, JSON.stringify(S)) : (memStore = S); }
@@ -5903,6 +6089,7 @@ function openPathDaySheet(dayNum, dateKey){
   if(sb) sb.onclick = () => { $('#pathDaySheet').classList.remove('on'); startDailyStudy('path'); };
 
   $('#pathDaySheet').classList.add('on');
+  triggerCompanionTipForDay(dayNum);
 }
 
 function renderLearningPath(){
@@ -6072,6 +6259,7 @@ function renderLearningPath(){
       try{ todayWrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
     });
   }
+  if($('#v-path') && $('#v-path').classList.contains('on')) triggerCompanionTipForDay(st.todayDayNum);
 }
 
 function scrollToPlanDay(dayNum, instant){
@@ -6268,9 +6456,11 @@ function renderPlan300(opts){
   listEl.querySelectorAll('[data-toggle-lesson]').forEach(btn => {
     btn.onclick = () => {
       const l = +btn.dataset.toggleLesson;
+      const opening = !openStage2Lessons.has(l);
       if(openStage2Lessons.has(l)) openStage2Lessons.delete(l);
       else openStage2Lessons.add(l);
       renderPlan300({ noScroll: true });
+      if(opening) triggerCompanionTipForLesson(l);
     };
   });
   listEl.querySelectorAll('.plan-chk').forEach(chk => {
@@ -6290,6 +6480,7 @@ function renderPlan300(opts){
   if(!(opts && opts.noScroll) && curDay > 1){
     scrollToPlanDay(curDay, false);
   }
+  if($('#v-plan') && $('#v-plan').classList.contains('on')) triggerCompanionTipForDay(curDay);
 }
 
 /* ---------- home ---------- */
@@ -9796,7 +9987,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{},seenTips:[]};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
@@ -9882,7 +10073,7 @@ window.addEventListener('resize',movePill);
 window.addEventListener('orientationchange',()=>setTimeout(movePill,120));
 setTimeout(()=>{ $('#splash').classList.add('hide'); }, 1000);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
-window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,STAGE2_LESSONS,PLAN_STAGE2_DAYS,PLAN_ALL_DAYS,generateStage2LessonDays,REFERENCE_LIBRARY,HOW_TO_LEARN_EXPANDED,renderRichMarkdown,openReferenceItem,togglePlanPrepDone,getLearningPathState,playWord,addCustom,startCompare,startCustomCompare,openCustomCompareSheet,player,voices:()=>voices};
+window.ITQAN={S,WORDS,CONFUSABLE_PAIRS,WORD_REGISTER,WORD_TOPIC,PLAN_DAYS_SEED,STAGE2_LESSONS,PLAN_STAGE2_DAYS,PLAN_ALL_DAYS,COMPANION_TIPS,generateStage2LessonDays,REFERENCE_LIBRARY,HOW_TO_LEARN_EXPANDED,renderRichMarkdown,openReferenceItem,togglePlanPrepDone,getLearningPathState,playWord,addCustom,startCompare,startCustomCompare,openCustomCompareSheet,player,voices:()=>voices};
 })();
 </script>
 </body>
