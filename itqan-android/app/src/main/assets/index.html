@@ -2630,11 +2630,18 @@ button.journey-step:hover{border-color:var(--orange);box-shadow:var(--shadow-sm)
 .journey-step-r svg{width:14px;height:14px}
 .journey-step.is-finish .guide-num{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
 .journey-step.is-finish .guide-num svg{width:14px;height:14px}
+.journey-step.locked{opacity:.58;cursor:not-allowed;border-style:dashed}
+.journey-step.locked:hover{border-color:var(--line);box-shadow:none}
+.journey-step.locked .guide-num{color:var(--muted)}
+.journey-step.locked .journey-step-r{color:var(--muted)}
+.journey-step.is-finish.done{border-color:color-mix(in srgb,var(--green) 42%,var(--line));background:var(--green-soft)}
+.journey-step.is-finish.done .guide-num{background:var(--green);border-color:var(--green);color:#fff}
+.journey-step.is-finish.done .journey-step-r{color:var(--green-ink)}
 .journey-closing-txt{font-size:14px;line-height:1.8;color:var(--ink);margin:0 0 14px}
 #journeyStartBtn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 /* ============ learning path ============ */
-#v-path .study-top{margin-bottom:12px}
+#v-path .study-top,#v-prep-path .study-top,#v-base-path .study-top{margin-bottom:12px}
 .lpath-streak-pill{order:0;margin-inline-start:0;flex-shrink:0}
 .lpath-streak-pill svg{width:15px;height:15px;color:var(--orange)}
 .lpath-status{
@@ -2709,6 +2716,10 @@ html[data-theme="dark"] .lpath-node.is-today{
   color:var(--orange-ink);font-weight:800;
   background:color-mix(in srgb,var(--orange) 14%,var(--bg));padding:2px 10px;border-radius:999px;
 }
+.lpath-sub{
+  font-size:11px;font-weight:700;color:var(--muted);line-height:1.2;text-align:center;white-space:nowrap;
+}
+.lpath-node-wrap.is-today .lpath-sub{color:var(--orange-ink)}
 .lpath-bot{
   position:absolute;top:0;left:50%;width:72px;height:72px;margin-left:-36px;
   z-index:4;cursor:pointer;
@@ -3601,6 +3612,28 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
     </article>
   </section>
 
+  <!-- PREP PATH (17 DAYS) -->
+  <section class="view" id="v-prep-path">
+    <div class="study-top">
+      <button type="button" class="iconbtn" id="prepPathBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">التهيئة الذهنية</div>
+      <div class="hstat lpath-streak-pill" id="prepPathPill"></div>
+    </div>
+    <div class="lpath-status" id="prepPathStatus"></div>
+    <div class="lpath-canvas" id="prepPathCanvas"></div>
+  </section>
+
+  <!-- BASE 603 WORDS PATH -->
+  <section class="view" id="v-base-path">
+    <div class="study-top">
+      <button type="button" class="iconbtn" id="basePathBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">الأساس — 600 كلمة</div>
+      <div class="hstat lpath-streak-pill" id="basePathPill"></div>
+    </div>
+    <div class="lpath-status" id="basePathStatus"></div>
+    <div class="lpath-canvas" id="basePathCanvas"></div>
+  </section>
+
   <!-- LEARNING PATH -->
   <section class="view" id="v-path">
     <div class="study-top">
@@ -4401,6 +4434,8 @@ function migrate(s){
     s.dayLog[s.day]={done:s.doneToday||0,new:s.newToday||0};
   }
   if(typeof s.pathBotIdx!=='number' || s.pathBotIdx<1) s.pathBotIdx=null;
+  if(typeof s.prepBotIdx!=='number' || s.prepBotIdx<1) s.prepBotIdx=null;
+  if(typeof s.baseBotIdx!=='number' || s.baseBotIdx<1) s.baseBotIdx=null;
   if(!s.streakReset || typeof s.streakReset!=='object' || Array.isArray(s.streakReset)){
     s.streakReset=null;
   }else{
@@ -4445,7 +4480,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -4834,6 +4869,14 @@ function openBrowseWithCategory(kind, value){
 }
 function show(v, opts){
   stopAudio();
+  if((v === 'plan' || v === 'path') && !isPlan300Unlocked()){
+    toast('أكمل المراحل السابقة في رحلتك أولًا');
+    return;
+  }
+  if(v !== 'study' && v !== 'compare' && studyRange){
+    studyRange = null;
+    cur = null;
+  }
   if(v === 'home' && !needsGoalsOnboarding() && needsJourneyOnboarding()){
     v = 'journey';
   }
@@ -4843,12 +4886,14 @@ function show(v, opts){
   const inJourneyOnboarding = (v === 'journey' && journeyReturnView === 'onboarding');
   document.body.classList.toggle('journey-onboarding', inJourneyOnboarding);
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : ((v==='sentences'||v==='unit') ? sentReturnView : (v==='library' ? libReturnView : (v==='ref-detail' ? (refDetailReturnView==='library' ? libReturnView : refDetailReturnView) : ((v==='guide'||v==='journey') ? 'settings' : ((v==='path'||v==='plan') ? 'home' : v))))));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : ((v==='sentences'||v==='unit') ? sentReturnView : (v==='library' ? libReturnView : (v==='ref-detail' ? (refDetailReturnView==='library' ? libReturnView : (refDetailReturnView==='prep-path' ? 'settings' : refDetailReturnView)) : ((v==='guide'||v==='journey'||v==='prep-path'||v==='base-path') ? 'settings' : ((v==='path'||v==='plan') ? 'home' : v))))));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
   if(v==='path') renderLearningPath();
+  if(v==='prep-path') renderPrepPath();
+  if(v==='base-path') renderBasePath();
   if(v==='plan') renderPlan300(opts);
   if(v==='sentences') renderSentencesUnits();
   if(v==='unit') renderSentenceUnit();
@@ -6264,14 +6309,32 @@ function setupApkDownloadButtons(){
   }
 }
 
+function getBaseWordsProgress(){
+  let seen = 0, mastered = 0;
+  for(let i = 0; i < BASE_COUNT; i++){
+    const x = card('w' + i);
+    if(x.type !== 'new'){
+      seen++;
+      if(x.type === 'review' && x.ivl >= 21) mastered++;
+    }
+  }
+  return { seen, total: BASE_COUNT, mastered };
+}
+
 function renderHome(){
   setupApkDownloadButtons();
   rollDay();
   initHomeBot();
   updateResumeWidgets();
   const c=counts(), now=Date.now();
-  let mastered=0, seen=0;
-  WORDS.forEach(w=>{ const x=card(w.uid); if(x.type!=='new'){ seen++; if(x.type==='review'&&x.ivl>=21) mastered++; } });
+  const baseProg = getBaseWordsProgress();
+  let mastered = baseProg.mastered, seen = baseProg.seen;
+  if(WORDS.length > BASE_COUNT){
+    for(let i = BASE_COUNT; i < WORDS.length; i++){
+      const x = card(WORDS[i].uid);
+      if(x.type !== 'new'){ seen++; if(x.type === 'review' && x.ivl >= 21) mastered++; }
+    }
+  }
   $('#hNew').textContent=c.nw; $('#hLearn').textContent=c.learn; $('#hRev').textContent=c.rev;
   const pct=WORDS.length?Math.round(seen/WORDS.length*100):0;
   $('#progTxt').innerHTML='<span dir="ltr">'+seen+' / '+WORDS.length+'</span>';
@@ -6334,8 +6397,75 @@ function renderHome(){
 
 /* ---------- study ---------- */
 let cur=null, flipped=false, typed='', undoStack=[];
+let studyRange = null; // { dayNum, startIdx, endIdx, returnView }
+function getRangeStudyStats(range){
+  const now = Date.now(), eod = endOfDay();
+  let seen = 0, total = 0, due = 0;
+  for(let i = range.startIdx; i <= range.endIdx; i++){
+    total++;
+    const c = card('w' + i);
+    if(c.type !== 'new') seen++;
+    if(c.type === 'new') due++;
+    else if((c.type === 'learning' || c.type === 'relearning') && c.due <= now + LEARN_AHEAD) due++;
+    else if(c.type === 'review' && c.due <= eod) due++;
+  }
+  return { seen, total, due };
+}
+function pickRangeNext(range, excludeUid){
+  rollDay();
+  const now = Date.now(), eod = endOfDay();
+  let learnNow = null, learnAhead = null, review = null, fresh = null;
+  for(let i = range.startIdx; i <= range.endIdx; i++){
+    const w = WORDS[i];
+    if(!w || (excludeUid && w.uid === excludeUid)) continue;
+    const c = card(w.uid);
+    if(c.type === 'learning' || c.type === 'relearning'){
+      if(c.due <= now){ if(learnNow === null || c.due < card(WORDS[learnNow].uid).due) learnNow = i; }
+      else if(c.due <= now + LEARN_AHEAD){ if(learnAhead === null || c.due < card(WORDS[learnAhead].uid).due) learnAhead = i; }
+    } else if(c.type === 'review' && c.due <= eod){
+      if(review === null || c.due < card(WORDS[review].uid).due) review = i;
+    } else if(c.type === 'new' && fresh === null){
+      fresh = i;
+    }
+  }
+  if(learnNow !== null) return learnNow;
+  if(S.settings.order === 'random'){
+    const pool = [];
+    for(let i = range.startIdx; i <= range.endIdx; i++){
+      const w = WORDS[i];
+      if(!w || (excludeUid && w.uid === excludeUid)) continue;
+      const c = card(w.uid);
+      if(c.type === 'new' || (c.type === 'review' && c.due <= eod)) pool.push(i);
+    }
+    if(pool.length) return pool[Math.floor(Math.random() * pool.length)];
+    if(learnAhead !== null) return learnAhead;
+    return null;
+  }
+  if(fresh !== null) return fresh;
+  if(review !== null) return review;
+  if(learnAhead !== null) return learnAhead;
+  return null;
+}
+function startBaseDayStudy(dayNum, startIdx, endIdx, fromView){
+  const range = { dayNum, startIdx, endIdx, returnView: fromView || 'base-path' };
+  const i = pickRangeNext(range);
+  if(i === null){
+    toast('أتممت كلمات هذا اليوم ولا توجد مراجعات مستحقة الآن');
+    return;
+  }
+  practiceState = null;
+  studyRange = range;
+  cur = null;
+  show('study');
+}
+function exitRangeStudy(){
+  const ret = (studyRange && studyRange.returnView) || 'base-path';
+  studyRange = null;
+  cur = null;
+  show(ret);
+}
 function startStudy(){
-  const i=pickNext();
+  const i = studyRange ? pickRangeNext(studyRange) : pickNext();
   if(i===null){ cur=null; renderCard(false); return; }
   cur=i; flipped=false; typed=''; renderCard(true);
 }
@@ -6473,6 +6603,7 @@ function buildStudyCardMarkup(w, opts){
  * Read-only peek of the next queued index in sequential Study mode without mutating S.
  */
 function peekNextStudyIndex(excludeUid){
+  if(studyRange) return pickRangeNext(studyRange, excludeUid);
   if(S.settings.order === 'random') return null;
   const now = Date.now(), eod = endOfDay();
   let learnNow = null, learnAhead = null, review = null, fresh = null;
@@ -6508,10 +6639,23 @@ function findNextStudyConfusablePair(w){
 
 function renderCard(autoplay){
   const A=$('#studyArea');
+  const rangeStats = studyRange ? getRangeStudyStats(studyRange) : null;
   const c=counts(); const total=c.nw+c.learn+c.rev;
   const doneNow=S.doneToday||0;
-  $('#studyNum').innerHTML='<span dir="ltr">'+(doneNow+1)+'/'+(doneNow+total)+'</span>';
+  $('#studyNum').innerHTML = rangeStats
+    ? ('<span dir="ltr">' + rangeStats.seen + '/' + rangeStats.total + '</span>')
+    : ('<span dir="ltr">'+(doneNow+1)+'/'+(doneNow+total)+'</span>');
   if(cur===null){
+    if(studyRange){
+      A.innerHTML='<div class="card" style="text-align:center;padding:34px 20px;margin:auto 0">'
+        +'<div class="bot-img celebrate" style="margin:0 auto 14px;width:116px;height:116px"><img class="pose on" src="'+BOT.trophy+'" alt="أحسنت!"></div>'
+        +'<h2 style="margin:0 0 8px;font-size:22px;font-weight:800">أحسنت! أتممت كلمات اليوم '+studyRange.dayNum+'</h2>'
+        +'<p class="muted small" style="margin:0 0 20px;line-height:1.6">درست جميع الكلمات المخصّصة لهذا اليوم في الأساس.</p>'
+        +'<button class="btn cta" id="backBasePathBtn" style="min-width:160px;margin:0 auto">العودة لمسار الأساس</button></div>';
+      $('#backBasePathBtn').onclick=()=>exitRangeStudy();
+      $('#studyBar').style.width='100%';
+      return;
+    }
     A.innerHTML='<div class="card" style="text-align:center;padding:34px 20px;margin:auto 0">'
       +'<div class="bot-img celebrate" style="margin:0 auto 14px;width:116px;height:116px"><img class="pose on" src="'+BOT.trophy+'" alt="أحسنت!"></div>'
       +'<h2 style="margin:0 0 8px;font-size:22px;font-weight:800">أحسنت! انتهيت من مراجعة اليوم 🎉</h2>'
@@ -6550,8 +6694,12 @@ function renderCard(autoplay){
   if(autoplay&&S.settings.autoplay) setTimeout(()=>playWord(w,false,$('#pBtn')),260);
 
   // session progress
-  const done=S.doneToday||0, left=total;
-  $('#studyBar').style.width=Math.round(done/Math.max(1,done+left)*100)+'%';
+  if(rangeStats){
+    $('#studyBar').style.width=Math.round(rangeStats.seen/Math.max(1,rangeStats.total)*100)+'%';
+  }else{
+    const done=S.doneToday||0, left=total;
+    $('#studyBar').style.width=Math.round(done/Math.max(1,done+left)*100)+'%';
+  }
 }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
@@ -6644,7 +6792,7 @@ function answer(r){
   }
 
   setTimeout(()=>{
-    const i=pickNext();
+    const i = studyRange ? pickRangeNext(studyRange) : pickNext();
     cur=i; flipped=false; typed='';
     if(i===null) renderCard(false); else renderCard(true);
   }, r>=3 ? 280 : 200);
@@ -8512,12 +8660,52 @@ function bindPrepStepEvents(root, fromView){
 }
 
 let libReturnView = 'home';
+let prepPathReturnView = 'journey';
 let refDetailReturnView = 'library';
 let refActiveId = 'booklet-09';
+
+function getLibraryGroups(){
+  const groups = new Map();
+  REFERENCE_LIBRARY.forEach(item => {
+    const cat = item.category || 'مراجع أخرى';
+    if(!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(item);
+  });
+  return groups;
+}
+
+function getLibraryDisplayItems(){
+  const out = [];
+  getLibraryGroups().forEach(items => out.push(...items));
+  return out;
+}
+
+function isPrepItemDone(item){
+  if(!item) return false;
+  const readId = item.id === HOW_TO_LEARN_EXPANDED.id ? 'booklet-09' : item.id;
+  return !!(S.libRead && S.libRead[readId]);
+}
+
+function toggleLibItemRead(readId){
+  S.libRead = S.libRead || {};
+  const nextDone = !S.libRead[readId];
+  if(nextDone) S.libRead[readId] = true;
+  else delete S.libRead[readId];
+  saveNow();
+  toast(nextDone ? 'تمّ تسجيل إتمام القراءة' : 'تم التراجع عن إتمام القراءة');
+  if($('#v-ref-detail') && $('#v-ref-detail').classList.contains('on')) renderReferenceDetail();
+  if($('#v-prep-path') && $('#v-prep-path').classList.contains('on')) renderPrepPath();
+  if($('#v-journey') && $('#v-journey').classList.contains('on')) renderJourney();
+}
 
 function openLibrary(fromView){
   libReturnView = fromView || 'home';
   show('library');
+}
+
+function openPrepPath(fromView){
+  prepPathReturnView = fromView || 'journey';
+  show('prep-path');
 }
 
 function openReferenceItem(id, fromView){
@@ -8528,18 +8716,144 @@ function openReferenceItem(id, fromView){
   show('ref-detail');
 }
 
+function subPathBotCoords(dayNum, rowIdx, rowStep){
+  const step = rowStep || 98, TOP_PAD = 44;
+  const dx = pathNodeOffset(dayNum);
+  const side = dx >= 0 ? -1 : 1;
+  return { x: dx + side * 78, y: (TOP_PAD + rowIdx * step) - 40 };
+}
+
+function renderPrepPath(){
+  const canvas = $('#prepPathCanvas');
+  const statusEl = $('#prepPathStatus');
+  const pillEl = $('#prepPathPill');
+  if(!canvas || !statusEl || !pillEl) return;
+
+  const items = getLibraryDisplayItems();
+  const total = items.length;
+  let curDay = 1;
+  while(curDay <= total && isPrepItemDone(items[curDay - 1])) curDay++;
+  const allDone = curDay > total;
+  const activeDay = allDone ? total : curDay;
+  const doneCount = items.filter(it => isPrepItemDone(it)).length;
+
+  pillEl.innerHTML = I.book + ' <b dir="ltr">' + doneCount + ' / ' + total + '</b>';
+
+  if(allDone){
+    statusEl.innerHTML = '<span>أتممت جميع أيام التهيئة الذهنية (<b>' + total + ' / ' + total + '</b>)</span>'
+      + '<span class="lpath-status-tag done">' + I.check + ' مكتملة</span>';
+  }else{
+    statusEl.innerHTML = '<span>اليوم <b>' + curDay + '</b> من <b>' + total + '</b> · ' + esc(items[curDay - 1].title) + '</span>'
+      + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
+  }
+
+  const ROW_STEP = 98, TOP_PAD = 44, BOT_PAD = 58;
+  const days = items.map((item, idx) => {
+    const d = idx + 1;
+    const isDone = isPrepItemDone(item) && (allDone || d < curDay);
+    const isCurrent = !allDone && d === curDay;
+    const isFuture = !allDone && d > curDay;
+    const x = 160 + pathNodeOffset(d);
+    const y = TOP_PAD + idx * ROW_STEP;
+    return { d, idx, item, isDone, isCurrent, isFuture, x, y };
+  });
+  const totalH = TOP_PAD + (days.length - 1) * ROW_STEP + BOT_PAD;
+  canvas.style.height = totalH + 'px';
+
+  const segs = [];
+  for(let i = 0; i < days.length - 1; i++){
+    const a = days[i], b = days[i + 1];
+    const midY = (a.y + b.y) / 2;
+    const pathD = 'M ' + a.x + ' ' + a.y + ' C ' + a.x + ' ' + midY + ', ' + b.x + ' ' + midY + ', ' + b.x + ' ' + b.y;
+    const segCls = b.isDone ? 'lpath-seg-done' : (b.isCurrent ? 'lpath-seg-next' : 'lpath-seg-lock');
+    segs.push('<path class="' + segCls + '" d="' + pathD + '"/>');
+  }
+
+  const nodesHtml = days.map(node => {
+    const dx = node.x - 160;
+    const wrapCls = 'lpath-node-wrap' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const btnCls = 'lpath-node' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const ico = node.isCurrent ? I.play : (node.isDone ? I.check : I.lock);
+    const lbl = node.isCurrent ? ('اليوم ' + node.d + ' · اقرأ') : ('اليوم ' + node.d);
+    const aria = node.isCurrent
+      ? ('افتح اليوم ' + node.d + ': ' + node.item.title)
+      : (node.isDone ? ('إعادة قراءة اليوم ' + node.d + ': ' + node.item.title) : ('اليوم ' + node.d + ' مقفل'));
+    return '<div class="' + wrapCls + '" style="top:' + node.y + 'px;left:calc(50% + ' + dx + 'px)">'
+      + '<button type="button" class="' + btnCls + '" data-prep-day="' + node.d + '" aria-label="' + esc(aria) + '"'
+      + (node.isFuture ? ' aria-disabled="true"' : '') + '>'
+      + ico
+      + '</button>'
+      + '<span class="lpath-lbl">' + esc(lbl) + '</span>'
+      + '</div>';
+  }).join('');
+
+  const botHtml = '<div class="lpath-bot" id="prepPathBot" role="button" aria-label="رفيق التعلّم">'
+    + '<div class="bot-img" id="prepPathBotImg">'
+    + botPoses('determined', ['determined', 'excited', 'trophy'])
+    + '</div></div>';
+
+  canvas.innerHTML = '<svg class="lpath-svg" viewBox="0 0 320 ' + totalH + '" height="' + totalH + '" aria-hidden="true">'
+    + segs.join('') + '</svg>' + nodesHtml + botHtml;
+
+  const botEl = $('#prepPathBot');
+  const botImgEl = $('#prepPathBotImg');
+  if(botEl){
+    setBotEmotion(botEl, allDone ? 'trophy' : 'determined');
+    const toPos = subPathBotCoords(activeDay, activeDay - 1, ROW_STEP);
+    const prevSaved = (typeof S.prepBotIdx === 'number' && S.prepBotIdx >= 1) ? Math.min(total, S.prepBotIdx) : null;
+    if(prevSaved !== null && prevSaved < activeDay){
+      const fromPos = subPathBotCoords(prevSaved, prevSaved - 1, ROW_STEP);
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + fromPos.x + 'px,' + fromPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          botEl.classList.remove('no-trans');
+          botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+        });
+      });
+    }else{
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      botEl.classList.remove('no-trans');
+    }
+    if(S.prepBotIdx !== activeDay){
+      S.prepBotIdx = activeDay;
+      save();
+    }
+    botEl.onclick = () => {
+      if(botImgEl) pulseBot(botImgEl, allDone ? 'celebrate' : 'bounce-pop');
+    };
+  }
+
+  canvas.querySelectorAll('[data-prep-day]').forEach(btn => {
+    const d = +btn.dataset.prepDay;
+    const node = days[d - 1];
+    btn.onclick = () => {
+      if(node.isFuture){
+        toast('أكمل اليوم ' + curDay + ' أولًا');
+        return;
+      }
+      openReferenceItem(node.item.id, 'prep-path');
+    };
+  });
+
+  if(activeDay >= 5){
+    const activeWrap = canvas.querySelector('.lpath-node-wrap.is-today') || canvas.querySelectorAll('.lpath-node-wrap')[activeDay - 1];
+    if(activeWrap) requestAnimationFrame(() => {
+      try{ activeWrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
+    });
+  }
+}
+
 function renderLibrary(){
   const body = $('#libraryBody');
   const pill = $('#libCountPill');
   if(!body) return;
   if(pill) pill.textContent = REFERENCE_LIBRARY.length + ' عنصرًا';
 
-  const groups = new Map();
-  REFERENCE_LIBRARY.forEach(item => {
-    const cat = item.category || 'مراجع أخرى';
-    if(!groups.has(cat)) groups.set(cat, []);
-    groups.get(cat).push(item);
-  });
+  const groups = getLibraryGroups();
 
   const html = [];
   groups.forEach((items, cat) => {
@@ -8566,11 +8880,6 @@ function renderReferenceDetail(){
   const item = findReferenceItem(refActiveId) || REFERENCE_LIBRARY[0];
   if(!item) return;
   const readId = item.id === HOW_TO_LEARN_EXPANDED.id ? 'booklet-09' : item.id;
-  S.libRead = S.libRead || {};
-  if(!S.libRead[readId]){
-    S.libRead[readId] = true;
-    save();
-  }
   const titleEl = $('#refDetailTitle');
   const typeEl = $('#refDetailType');
   const metaEl = $('#refDetailMeta');
@@ -8605,7 +8914,7 @@ function renderReferenceDetail(){
   }
   if(bodyEl) bodyEl.innerHTML = renderRichMarkdown(item.content);
   if(footEl){
-    if(isDualLearnBooklet){
+    if(isDualLearnBooklet && (refDetailReturnView === 'path' || refDetailReturnView === 'plan')){
       const done = isPrepStepDone();
       footEl.innerHTML = '<div class="ref-detail-foot">'
         + '<button type="button" class="btn ' + (done ? 'soft' : 'pri') + ' block" id="refPrepDoneBtn">'
@@ -8614,7 +8923,13 @@ function renderReferenceDetail(){
       const pb = $('#refPrepDoneBtn');
       if(pb) pb.onclick = () => togglePlanPrepDone();
     }else{
-      footEl.innerHTML = '';
+      const done = !!(S.libRead && S.libRead[readId]);
+      footEl.innerHTML = '<div class="ref-detail-foot">'
+        + '<button type="button" class="btn ' + (done ? 'soft' : 'pri') + ' block" id="refLibDoneBtn">'
+        + I.check + ' ' + (done ? 'تمّت القراءة (تراجع)' : 'أتممت القراءة')
+        + '</button></div>';
+      const lb = $('#refLibDoneBtn');
+      if(lb) lb.onclick = () => toggleLibItemRead(readId);
     }
   }
 }
@@ -8824,41 +9139,204 @@ let journeyEditing = false;
 function needsJourneyOnboarding(){
   return !!(S.goals && !S.goals.skipped && S.goals.completed_at && !(S.journey && S.journey.completed));
 }
+let basePathReturnView = 'journey';
+function openBasePath(fromView){
+  basePathReturnView = fromView || 'journey';
+  show('base-path');
+}
+
+function getBasePathDays(){
+  const batchSize = Math.max(1, Number(S.settings && S.settings.newPerDay) || 20);
+  const totalDays = Math.ceil(BASE_COUNT / batchSize);
+  const days = [];
+  for(let d = 1; d <= totalDays; d++){
+    const startIdx = (d - 1) * batchSize;
+    const endIdx = Math.min(BASE_COUNT - 1, startIdx + batchSize - 1);
+    let done = true;
+    for(let i = startIdx; i <= endIdx; i++){
+      if(card('w' + i).type === 'new'){ done = false; break; }
+    }
+    days.push({ d, startIdx, endIdx, done });
+  }
+  return { batchSize, totalDays, days };
+}
+
+function renderBasePath(){
+  const canvas = $('#basePathCanvas');
+  const statusEl = $('#basePathStatus');
+  const pillEl = $('#basePathPill');
+  if(!canvas || !statusEl || !pillEl) return;
+
+  const prog = getBaseWordsProgress();
+  const { batchSize, totalDays, days } = getBasePathDays();
+  let curDay = 1;
+  while(curDay <= totalDays && days[curDay - 1].done) curDay++;
+  const allDone = curDay > totalDays;
+  const activeDay = allDone ? totalDays : curDay;
+
+  pillEl.innerHTML = I.cards + ' <b dir="ltr">' + prog.seen + ' / ' + prog.total + '</b>';
+
+  if(allDone){
+    statusEl.innerHTML = '<span>أتممت جميع كلمات الأساس (<b dir="ltr">' + prog.seen + ' / ' + prog.total + '</b>)</span>'
+      + '<span class="lpath-status-tag done">' + I.check + ' مكتملة</span>';
+  }else{
+    const curItem = days[curDay - 1];
+    statusEl.innerHTML = '<span>اليوم <b>' + curDay + '</b> من <b>' + totalDays + '</b> · كلمات <span dir="ltr">' + (curItem.startIdx + 1) + '–' + (curItem.endIdx + 1) + '</span> (' + batchSize + '/يوم)</span>'
+      + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
+  }
+
+  const ROW_STEP = 118, TOP_PAD = 44, BOT_PAD = 64;
+  const nodes = days.map((item, idx) => {
+    const isDone = item.done;
+    const isCurrent = !allDone && item.d === curDay;
+    const isFuture = !allDone && item.d > curDay && !item.done;
+    const x = 160 + pathNodeOffset(item.d);
+    const y = TOP_PAD + idx * ROW_STEP;
+    return { ...item, idx, isDone, isCurrent, isFuture, x, y };
+  });
+  const totalH = TOP_PAD + (nodes.length - 1) * ROW_STEP + BOT_PAD;
+  canvas.style.height = totalH + 'px';
+
+  const segs = [];
+  for(let i = 0; i < nodes.length - 1; i++){
+    const a = nodes[i], b = nodes[i + 1];
+    const midY = (a.y + b.y) / 2;
+    const pathD = 'M ' + a.x + ' ' + a.y + ' C ' + a.x + ' ' + midY + ', ' + b.x + ' ' + midY + ', ' + b.x + ' ' + b.y;
+    const segCls = b.isDone ? 'lpath-seg-done' : (b.isCurrent ? 'lpath-seg-next' : 'lpath-seg-lock');
+    segs.push('<path class="' + segCls + '" d="' + pathD + '"/>');
+  }
+
+  const nodesHtml = nodes.map(node => {
+    const dx = node.x - 160;
+    const wrapCls = 'lpath-node-wrap' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const btnCls = 'lpath-node' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const ico = node.isCurrent ? I.play : (node.isDone ? I.check : I.lock);
+    const lbl = node.isCurrent ? ('اليوم ' + node.d + ' · ابدأ') : ('اليوم ' + node.d);
+    const rangeTxt = 'كلمات ' + (node.startIdx + 1) + '–' + (node.endIdx + 1);
+    const aria = node.isCurrent
+      ? ('ابدأ دراسة اليوم ' + node.d + ': ' + rangeTxt)
+      : (node.isDone ? ('مراجعة اليوم ' + node.d + ': ' + rangeTxt) : ('اليوم ' + node.d + ' مقفل'));
+    return '<div class="' + wrapCls + '" style="top:' + node.y + 'px;left:calc(50% + ' + dx + 'px)">'
+      + '<button type="button" class="' + btnCls + '" data-base-day="' + node.d + '" aria-label="' + esc(aria) + '"'
+      + (node.isFuture ? ' aria-disabled="true"' : '') + '>'
+      + ico
+      + '</button>'
+      + '<span class="lpath-lbl">' + esc(lbl) + '</span>'
+      + '<span class="lpath-sub">' + esc(rangeTxt) + '</span>'
+      + '</div>';
+  }).join('');
+
+  const botHtml = '<div class="lpath-bot" id="basePathBot" role="button" aria-label="رفيق التعلّم">'
+    + '<div class="bot-img" id="basePathBotImg">'
+    + botPoses('determined', ['determined', 'excited', 'trophy'])
+    + '</div></div>';
+
+  canvas.innerHTML = '<svg class="lpath-svg" viewBox="0 0 320 ' + totalH + '" height="' + totalH + '" aria-hidden="true">'
+    + segs.join('') + '</svg>' + nodesHtml + botHtml;
+
+  const botEl = $('#basePathBot');
+  const botImgEl = $('#basePathBotImg');
+  if(botEl){
+    setBotEmotion(botEl, allDone ? 'trophy' : 'determined');
+    const toPos = subPathBotCoords(activeDay, activeDay - 1, ROW_STEP);
+    const prevSaved = (typeof S.baseBotIdx === 'number' && S.baseBotIdx >= 1) ? Math.min(totalDays, S.baseBotIdx) : null;
+    if(prevSaved !== null && prevSaved < activeDay){
+      const fromPos = subPathBotCoords(prevSaved, prevSaved - 1, ROW_STEP);
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + fromPos.x + 'px,' + fromPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          botEl.classList.remove('no-trans');
+          botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+        });
+      });
+    }else{
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      botEl.classList.remove('no-trans');
+    }
+    if(S.baseBotIdx !== activeDay){
+      S.baseBotIdx = activeDay;
+      save();
+    }
+    botEl.onclick = () => {
+      if(botImgEl) pulseBot(botImgEl, allDone ? 'celebrate' : 'bounce-pop');
+    };
+  }
+
+  canvas.querySelectorAll('[data-base-day]').forEach(btn => {
+    const d = +btn.dataset.baseDay;
+    const node = nodes[d - 1];
+    btn.onclick = () => {
+      if(node.isFuture){
+        toast('أكمل اليوم ' + curDay + ' أولًا');
+        return;
+      }
+      startBaseDayStudy(node.d, node.startIdx, node.endIdx, 'base-path');
+    };
+  });
+
+  if(activeDay >= 5){
+    const activeWrap = canvas.querySelector('.lpath-node-wrap.is-today') || canvas.querySelectorAll('.lpath-node-wrap')[activeDay - 1];
+    if(activeWrap) requestAnimationFrame(() => {
+      try{ activeWrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
+    });
+  }
+}
+
 function isLibraryCompleted(){
-  return REFERENCE_LIBRARY.every(it => !!(S.libRead && S.libRead[it.id]));
+  const items = getLibraryDisplayItems();
+  return items.length > 0 && items.every(it => isPrepItemDone(it));
 }
 function isBaseWordsCompleted(){
-  return WORDS_RAW.every((_, i) => card('w' + i).type !== 'new');
+  const p = getBaseWordsProgress();
+  return p.seen >= p.total;
 }
 function isPlan300Completed(){
-  return getLearningPathState().todayDayNum >= TOTAL_PLAN_DAYS;
+  const st = getLearningPathState();
+  return st.todayDayNum >= TOTAL_PLAN_DAYS && (isPlanDayComplete(TOTAL_PLAN_DAYS) || st.doneToday);
 }
 
 function buildJourneySteps(level, prep){
-  const steps = [];
+  const raw = [];
   if(prep === true){
-    steps.push({
+    raw.push({
       key: 'library',
       title: 'التهيئة الذهنية',
       done: isLibraryCompleted(),
-      action: () => openLibrary('journey')
+      action: () => openPrepPath('journey')
     });
   }
   if(level === 'beginner' || level === 'basic'){
-    steps.push({
+    raw.push({
       key: 'words603',
       title: 'الأساس — 600 كلمة',
       done: isBaseWordsCompleted(),
-      action: () => openCategories('journey')
+      action: () => openBasePath('journey')
     });
   }
-  steps.push({
+  raw.push({
     key: 'plan300',
     title: 'الانطلاقة — خطة الـ300 يوم',
     done: isPlan300Completed(),
     action: () => { planReturnView = 'journey'; show('plan'); }
   });
-  return steps;
+  let prevDone = true;
+  return raw.map(st => {
+    const locked = !prevDone;
+    if(!st.done) prevDone = false;
+    return { ...st, locked };
+  });
+}
+
+function isPlan300Unlocked(){
+  const j = S.journey || {};
+  if(!j.level || typeof j.prep !== 'boolean') return true;
+  const steps = buildJourneySteps(j.level, j.prep);
+  const planStep = steps.find(x => x.key === 'plan300');
+  return !planStep || !planStep.locked;
 }
 
 function renderJourney(){
@@ -8897,25 +9375,31 @@ function renderJourney(){
       if(editBtn) editBtn.style.display = (isReview && !journeyEditing) ? 'inline-block' : 'none';
       const steps = buildJourneySteps(j.level, j.prep);
       const html = steps.map((st, idx) => {
-        const cls = 'journey-step' + (st.done ? ' done' : '');
-        const badge = st.done ? I.check : (idx + 1);
-        const right = st.done
-          ? '<span class="journey-step-r">' + I.check + ' مكتملة</span>'
-          : '<span class="journey-step-r">افتح ' + I['chev-left'] + '</span>';
-        return '<button type="button" class="' + cls + '" data-j-step="' + st.key + '">'
+        const cls = 'journey-step' + (st.locked ? ' locked' : (st.done ? ' done' : ''));
+        const badge = (!st.locked && st.done) ? I.check : (idx + 1);
+        const right = st.locked
+          ? '<span class="journey-step-r">' + I.lock + ' مقفلة</span>'
+          : (st.done
+            ? '<span class="journey-step-r">' + I.check + ' مكتملة</span>'
+            : '<span class="journey-step-r">افتح ' + I['chev-left'] + '</span>');
+        return '<button type="button" class="' + cls + '" data-j-step="' + st.key + '"'
+          + (st.locked ? ' disabled aria-disabled="true"' : '') + '>'
           + '<span class="journey-step-l"><span class="guide-num">' + badge + '</span><span class="journey-step-title">' + esc(st.title) + '</span></span>'
           + right
           + '</button>';
       });
+      const planStep = steps.find(x => x.key === 'plan300');
+      const masteryDone = !!(planStep && !planStep.locked && planStep.done);
       html.push(
-        '<div class="journey-step is-finish">'
+        '<div class="journey-step is-finish' + (masteryDone ? ' done' : ' locked') + '" aria-disabled="' + (masteryDone ? 'false' : 'true') + '">'
         + '<span class="journey-step-l"><span class="guide-num">' + I.trophy + '</span><span class="journey-step-title">الإتقان</span></span>'
+        + '<span class="journey-step-r">' + (masteryDone ? (I.check + ' مكتملة') : (I.lock + ' مقفلة')) + '</span>'
         + '</div>'
       );
       mapSteps.innerHTML = html.join('');
       mapSteps.querySelectorAll('[data-j-step]').forEach(btn => {
         const st = steps.find(x => x.key === btn.dataset.jStep);
-        if(st && st.action) btn.onclick = st.action;
+        if(st && !st.locked && st.action) btn.onclick = st.action;
       });
     }
   }
@@ -8986,6 +9470,8 @@ $('#guideBack').onclick = () => show('settings');
 const bgl = $('#btnGotoLibrary'); if(bgl) bgl.onclick = () => openLibrary('settings');
 const hlb = $('#homeLibBtn'); if(hlb) hlb.onclick = () => openLibrary('home');
 const lbk = $('#libBack'); if(lbk) lbk.onclick = () => show(libReturnView || 'home');
+const ppbk = $('#prepPathBack'); if(ppbk) ppbk.onclick = () => show(prepPathReturnView || 'journey');
+const bpbk = $('#basePathBack'); if(bpbk) bpbk.onclick = () => show(basePathReturnView || 'journey');
 const rdb = $('#refDetailBack'); if(rdb) rdb.onclick = () => show(refDetailReturnView || 'library');
 
 /* ---------- toast ---------- */
@@ -9020,7 +9506,7 @@ function importData(file){
 /* ---------- events ---------- */
 $$('.tab').forEach(t=>t.onclick=()=>{
   if(t.dataset.view==='browse') resetBrowseCategoryFilter(false);
-  if(t.dataset.view==='study') studyReturnView='home';
+  if(t.dataset.view==='study'){ studyReturnView='home'; studyRange=null; practiceState=null; cur=null; }
   show(t.dataset.view);
 });
 const hpb = $('#homePathBtn'); if(hpb) hpb.onclick = () => show('path');
@@ -9042,7 +9528,7 @@ const bbc = $('#btnBrowseCategories'); if(bbc) bbc.onclick = () => openCategorie
 const bbcc = $('#btnBrowseChangeCat'); if(bbcc) bbcc.onclick = () => openCategories('browse');
 const bbcl = $('#btnBrowseClearCat'); if(bbcl) bbcl.onclick = () => resetBrowseCategoryFilter(true);
 $('#btnGotoSettings').onclick=()=>show('settings');
-$('#studyBack').onclick=()=>{ if(practiceState){ exitWordPractice(); } else { show(studyReturnView||'home'); } };
+$('#studyBack').onclick=()=>{ if(studyRange){ exitRangeStudy(); } else if(practiceState){ exitWordPractice(); } else { show(studyReturnView||'home'); } };
 $('#startBtn').onclick=()=>startDailyStudy('home');
 $$('.mode').forEach(m=>m.onclick=()=>{
   const newMode=m.dataset.mode;
@@ -9310,7 +9796,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,baseBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
