@@ -2630,6 +2630,13 @@ button.journey-step:hover{border-color:var(--orange);box-shadow:var(--shadow-sm)
 .journey-step-r svg{width:14px;height:14px}
 .journey-step.is-finish .guide-num{background:var(--orange-soft);border-color:var(--orange);color:var(--orange-ink)}
 .journey-step.is-finish .guide-num svg{width:14px;height:14px}
+.journey-step.locked{opacity:.58;cursor:not-allowed;border-style:dashed}
+.journey-step.locked:hover{border-color:var(--line);box-shadow:none}
+.journey-step.locked .guide-num{color:var(--muted)}
+.journey-step.locked .journey-step-r{color:var(--muted)}
+.journey-step.is-finish.done{border-color:color-mix(in srgb,var(--green) 42%,var(--line));background:var(--green-soft)}
+.journey-step.is-finish.done .guide-num{background:var(--green);border-color:var(--green);color:#fff}
+.journey-step.is-finish.done .journey-step-r{color:var(--green-ink)}
 .journey-closing-txt{font-size:14px;line-height:1.8;color:var(--ink);margin:0 0 14px}
 #journeyStartBtn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
@@ -4862,6 +4869,10 @@ function openBrowseWithCategory(kind, value){
 }
 function show(v, opts){
   stopAudio();
+  if((v === 'plan' || v === 'path') && !isPlan300Unlocked()){
+    toast('أكمل المراحل السابقة في رحلتك أولًا');
+    return;
+  }
   if(v !== 'study' && v !== 'compare' && studyRange){
     studyRange = null;
     cur = null;
@@ -9284,13 +9295,14 @@ function isBaseWordsCompleted(){
   return p.seen >= p.total;
 }
 function isPlan300Completed(){
-  return getLearningPathState().todayDayNum >= TOTAL_PLAN_DAYS;
+  const st = getLearningPathState();
+  return st.todayDayNum >= TOTAL_PLAN_DAYS && (isPlanDayComplete(TOTAL_PLAN_DAYS) || st.doneToday);
 }
 
 function buildJourneySteps(level, prep){
-  const steps = [];
+  const raw = [];
   if(prep === true){
-    steps.push({
+    raw.push({
       key: 'library',
       title: 'التهيئة الذهنية',
       done: isLibraryCompleted(),
@@ -9298,20 +9310,33 @@ function buildJourneySteps(level, prep){
     });
   }
   if(level === 'beginner' || level === 'basic'){
-    steps.push({
+    raw.push({
       key: 'words603',
       title: 'الأساس — 600 كلمة',
       done: isBaseWordsCompleted(),
       action: () => openBasePath('journey')
     });
   }
-  steps.push({
+  raw.push({
     key: 'plan300',
     title: 'الانطلاقة — خطة الـ300 يوم',
     done: isPlan300Completed(),
     action: () => { planReturnView = 'journey'; show('plan'); }
   });
-  return steps;
+  let prevDone = true;
+  return raw.map(st => {
+    const locked = !prevDone;
+    if(!st.done) prevDone = false;
+    return { ...st, locked };
+  });
+}
+
+function isPlan300Unlocked(){
+  const j = S.journey || {};
+  if(!j.level || typeof j.prep !== 'boolean') return true;
+  const steps = buildJourneySteps(j.level, j.prep);
+  const planStep = steps.find(x => x.key === 'plan300');
+  return !planStep || !planStep.locked;
 }
 
 function renderJourney(){
@@ -9350,25 +9375,31 @@ function renderJourney(){
       if(editBtn) editBtn.style.display = (isReview && !journeyEditing) ? 'inline-block' : 'none';
       const steps = buildJourneySteps(j.level, j.prep);
       const html = steps.map((st, idx) => {
-        const cls = 'journey-step' + (st.done ? ' done' : '');
-        const badge = st.done ? I.check : (idx + 1);
-        const right = st.done
-          ? '<span class="journey-step-r">' + I.check + ' مكتملة</span>'
-          : '<span class="journey-step-r">افتح ' + I['chev-left'] + '</span>';
-        return '<button type="button" class="' + cls + '" data-j-step="' + st.key + '">'
+        const cls = 'journey-step' + (st.locked ? ' locked' : (st.done ? ' done' : ''));
+        const badge = (!st.locked && st.done) ? I.check : (idx + 1);
+        const right = st.locked
+          ? '<span class="journey-step-r">' + I.lock + ' مقفلة</span>'
+          : (st.done
+            ? '<span class="journey-step-r">' + I.check + ' مكتملة</span>'
+            : '<span class="journey-step-r">افتح ' + I['chev-left'] + '</span>');
+        return '<button type="button" class="' + cls + '" data-j-step="' + st.key + '"'
+          + (st.locked ? ' disabled aria-disabled="true"' : '') + '>'
           + '<span class="journey-step-l"><span class="guide-num">' + badge + '</span><span class="journey-step-title">' + esc(st.title) + '</span></span>'
           + right
           + '</button>';
       });
+      const planStep = steps.find(x => x.key === 'plan300');
+      const masteryDone = !!(planStep && !planStep.locked && planStep.done);
       html.push(
-        '<div class="journey-step is-finish">'
+        '<div class="journey-step is-finish' + (masteryDone ? ' done' : ' locked') + '" aria-disabled="' + (masteryDone ? 'false' : 'true') + '">'
         + '<span class="journey-step-l"><span class="guide-num">' + I.trophy + '</span><span class="journey-step-title">الإتقان</span></span>'
+        + '<span class="journey-step-r">' + (masteryDone ? (I.check + ' مكتملة') : (I.lock + ' مقفلة')) + '</span>'
         + '</div>'
       );
       mapSteps.innerHTML = html.join('');
       mapSteps.querySelectorAll('[data-j-step]').forEach(btn => {
         const st = steps.find(x => x.key === btn.dataset.jStep);
-        if(st && st.action) btn.onclick = st.action;
+        if(st && !st.locked && st.action) btn.onclick = st.action;
       });
     }
   }
