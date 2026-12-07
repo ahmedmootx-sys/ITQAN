@@ -2634,7 +2634,7 @@ button.journey-step:hover{border-color:var(--orange);box-shadow:var(--shadow-sm)
 #journeyStartBtn:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
 /* ============ learning path ============ */
-#v-path .study-top{margin-bottom:12px}
+#v-path .study-top,#v-prep-path .study-top{margin-bottom:12px}
 .lpath-streak-pill{order:0;margin-inline-start:0;flex-shrink:0}
 .lpath-streak-pill svg{width:15px;height:15px;color:var(--orange)}
 .lpath-status{
@@ -3601,6 +3601,17 @@ html[data-theme="dark"] .plan-stage-note-title{color:var(--amber)}
     </article>
   </section>
 
+  <!-- PREP PATH (17 DAYS) -->
+  <section class="view" id="v-prep-path">
+    <div class="study-top">
+      <button type="button" class="iconbtn" id="prepPathBack" aria-label="رجوع" data-ico="arrow-right"></button>
+      <div class="cmp-head-title">التهيئة الذهنية</div>
+      <div class="hstat lpath-streak-pill" id="prepPathPill"></div>
+    </div>
+    <div class="lpath-status" id="prepPathStatus"></div>
+    <div class="lpath-canvas" id="prepPathCanvas"></div>
+  </section>
+
   <!-- LEARNING PATH -->
   <section class="view" id="v-path">
     <div class="study-top">
@@ -4401,6 +4412,7 @@ function migrate(s){
     s.dayLog[s.day]={done:s.doneToday||0,new:s.newToday||0};
   }
   if(typeof s.pathBotIdx!=='number' || s.pathBotIdx<1) s.pathBotIdx=null;
+  if(typeof s.prepBotIdx!=='number' || s.prepBotIdx<1) s.prepBotIdx=null;
   if(!s.streakReset || typeof s.streakReset!=='object' || Array.isArray(s.streakReset)){
     s.streakReset=null;
   }else{
@@ -4445,7 +4457,7 @@ function load(){
   }catch(e){ s=null; }
   const hadGoals=!!(s && s.goals && typeof s.goals==='object');
   s=migrate(s);
-  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  if(!s) s={v:3,cards:{},settings:{newPerDay:20,revPerDay:200,autoplay:true,autoBack:false,mode:'read',order:'seq',voice:{name:'',rate:0.95,pitch:1}},day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
   if(hadSaved && !hadGoals && canStore){
     try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
   }
@@ -4843,12 +4855,13 @@ function show(v, opts){
   const inJourneyOnboarding = (v === 'journey' && journeyReturnView === 'onboarding');
   document.body.classList.toggle('journey-onboarding', inJourneyOnboarding);
   $$('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
-  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : ((v==='sentences'||v==='unit') ? sentReturnView : (v==='library' ? libReturnView : (v==='ref-detail' ? (refDetailReturnView==='library' ? libReturnView : refDetailReturnView) : ((v==='guide'||v==='journey') ? 'settings' : ((v==='path'||v==='plan') ? 'home' : v))))));
+  const navView = (v==='compare') ? (compareState && compareState.returnView==='study' ? 'study' : 'browse') : (v==='categories' ? catReturnView : ((v==='sentences'||v==='unit') ? sentReturnView : (v==='library' ? libReturnView : (v==='ref-detail' ? (refDetailReturnView==='library' ? libReturnView : (refDetailReturnView==='prep-path' ? 'settings' : refDetailReturnView)) : ((v==='guide'||v==='journey'||v==='prep-path') ? 'settings' : ((v==='path'||v==='plan') ? 'home' : v))))));
   $$('.tab').forEach(t=>t.setAttribute('aria-current', t.dataset.view===navView?'page':'false'));
   window.scrollTo({top:0,behavior:'instant'});
   requestAnimationFrame(movePill);
   if(v==='home') renderHome();
   if(v==='path') renderLearningPath();
+  if(v==='prep-path') renderPrepPath();
   if(v==='plan') renderPlan300(opts);
   if(v==='sentences') renderSentencesUnits();
   if(v==='unit') renderSentenceUnit();
@@ -8512,12 +8525,52 @@ function bindPrepStepEvents(root, fromView){
 }
 
 let libReturnView = 'home';
+let prepPathReturnView = 'journey';
 let refDetailReturnView = 'library';
 let refActiveId = 'booklet-09';
+
+function getLibraryGroups(){
+  const groups = new Map();
+  REFERENCE_LIBRARY.forEach(item => {
+    const cat = item.category || 'مراجع أخرى';
+    if(!groups.has(cat)) groups.set(cat, []);
+    groups.get(cat).push(item);
+  });
+  return groups;
+}
+
+function getLibraryDisplayItems(){
+  const out = [];
+  getLibraryGroups().forEach(items => out.push(...items));
+  return out;
+}
+
+function isPrepItemDone(item){
+  if(!item) return false;
+  const readId = item.id === HOW_TO_LEARN_EXPANDED.id ? 'booklet-09' : item.id;
+  return !!(S.libRead && S.libRead[readId]);
+}
+
+function toggleLibItemRead(readId){
+  S.libRead = S.libRead || {};
+  const nextDone = !S.libRead[readId];
+  if(nextDone) S.libRead[readId] = true;
+  else delete S.libRead[readId];
+  saveNow();
+  toast(nextDone ? 'تمّ تسجيل إتمام القراءة' : 'تم التراجع عن إتمام القراءة');
+  if($('#v-ref-detail') && $('#v-ref-detail').classList.contains('on')) renderReferenceDetail();
+  if($('#v-prep-path') && $('#v-prep-path').classList.contains('on')) renderPrepPath();
+  if($('#v-journey') && $('#v-journey').classList.contains('on')) renderJourney();
+}
 
 function openLibrary(fromView){
   libReturnView = fromView || 'home';
   show('library');
+}
+
+function openPrepPath(fromView){
+  prepPathReturnView = fromView || 'journey';
+  show('prep-path');
 }
 
 function openReferenceItem(id, fromView){
@@ -8528,18 +8581,144 @@ function openReferenceItem(id, fromView){
   show('ref-detail');
 }
 
+function subPathBotCoords(dayNum, rowIdx, rowStep){
+  const step = rowStep || 98, TOP_PAD = 44;
+  const dx = pathNodeOffset(dayNum);
+  const side = dx >= 0 ? -1 : 1;
+  return { x: dx + side * 78, y: (TOP_PAD + rowIdx * step) - 40 };
+}
+
+function renderPrepPath(){
+  const canvas = $('#prepPathCanvas');
+  const statusEl = $('#prepPathStatus');
+  const pillEl = $('#prepPathPill');
+  if(!canvas || !statusEl || !pillEl) return;
+
+  const items = getLibraryDisplayItems();
+  const total = items.length;
+  let curDay = 1;
+  while(curDay <= total && isPrepItemDone(items[curDay - 1])) curDay++;
+  const allDone = curDay > total;
+  const activeDay = allDone ? total : curDay;
+  const doneCount = items.filter(it => isPrepItemDone(it)).length;
+
+  pillEl.innerHTML = I.book + ' <b dir="ltr">' + doneCount + ' / ' + total + '</b>';
+
+  if(allDone){
+    statusEl.innerHTML = '<span>أتممت جميع أيام التهيئة الذهنية (<b>' + total + ' / ' + total + '</b>)</span>'
+      + '<span class="lpath-status-tag done">' + I.check + ' مكتملة</span>';
+  }else{
+    statusEl.innerHTML = '<span>اليوم <b>' + curDay + '</b> من <b>' + total + '</b> · ' + esc(items[curDay - 1].title) + '</span>'
+      + '<span class="lpath-status-tag todo">' + I.clock + ' قيد الإنجاز</span>';
+  }
+
+  const ROW_STEP = 98, TOP_PAD = 44, BOT_PAD = 58;
+  const days = items.map((item, idx) => {
+    const d = idx + 1;
+    const isDone = isPrepItemDone(item) && (allDone || d < curDay);
+    const isCurrent = !allDone && d === curDay;
+    const isFuture = !allDone && d > curDay;
+    const x = 160 + pathNodeOffset(d);
+    const y = TOP_PAD + idx * ROW_STEP;
+    return { d, idx, item, isDone, isCurrent, isFuture, x, y };
+  });
+  const totalH = TOP_PAD + (days.length - 1) * ROW_STEP + BOT_PAD;
+  canvas.style.height = totalH + 'px';
+
+  const segs = [];
+  for(let i = 0; i < days.length - 1; i++){
+    const a = days[i], b = days[i + 1];
+    const midY = (a.y + b.y) / 2;
+    const pathD = 'M ' + a.x + ' ' + a.y + ' C ' + a.x + ' ' + midY + ', ' + b.x + ' ' + midY + ', ' + b.x + ' ' + b.y;
+    const segCls = b.isDone ? 'lpath-seg-done' : (b.isCurrent ? 'lpath-seg-next' : 'lpath-seg-lock');
+    segs.push('<path class="' + segCls + '" d="' + pathD + '"/>');
+  }
+
+  const nodesHtml = days.map(node => {
+    const dx = node.x - 160;
+    const wrapCls = 'lpath-node-wrap' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const btnCls = 'lpath-node' + (node.isCurrent ? ' is-today' : (node.isDone ? ' is-done' : ' is-future'));
+    const ico = node.isCurrent ? I.play : (node.isDone ? I.check : I.lock);
+    const lbl = node.isCurrent ? ('اليوم ' + node.d + ' · اقرأ') : ('اليوم ' + node.d);
+    const aria = node.isCurrent
+      ? ('افتح اليوم ' + node.d + ': ' + node.item.title)
+      : (node.isDone ? ('إعادة قراءة اليوم ' + node.d + ': ' + node.item.title) : ('اليوم ' + node.d + ' مقفل'));
+    return '<div class="' + wrapCls + '" style="top:' + node.y + 'px;left:calc(50% + ' + dx + 'px)">'
+      + '<button type="button" class="' + btnCls + '" data-prep-day="' + node.d + '" aria-label="' + esc(aria) + '"'
+      + (node.isFuture ? ' aria-disabled="true"' : '') + '>'
+      + ico
+      + '</button>'
+      + '<span class="lpath-lbl">' + esc(lbl) + '</span>'
+      + '</div>';
+  }).join('');
+
+  const botHtml = '<div class="lpath-bot" id="prepPathBot" role="button" aria-label="رفيق التعلّم">'
+    + '<div class="bot-img" id="prepPathBotImg">'
+    + botPoses('determined', ['determined', 'excited', 'trophy'])
+    + '</div></div>';
+
+  canvas.innerHTML = '<svg class="lpath-svg" viewBox="0 0 320 ' + totalH + '" height="' + totalH + '" aria-hidden="true">'
+    + segs.join('') + '</svg>' + nodesHtml + botHtml;
+
+  const botEl = $('#prepPathBot');
+  const botImgEl = $('#prepPathBotImg');
+  if(botEl){
+    setBotEmotion(botEl, allDone ? 'trophy' : 'determined');
+    const toPos = subPathBotCoords(activeDay, activeDay - 1, ROW_STEP);
+    const prevSaved = (typeof S.prepBotIdx === 'number' && S.prepBotIdx >= 1) ? Math.min(total, S.prepBotIdx) : null;
+    if(prevSaved !== null && prevSaved < activeDay){
+      const fromPos = subPathBotCoords(prevSaved, prevSaved - 1, ROW_STEP);
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + fromPos.x + 'px,' + fromPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          botEl.classList.remove('no-trans');
+          botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+        });
+      });
+    }else{
+      botEl.classList.add('no-trans');
+      botEl.style.transform = 'translate3d(' + toPos.x + 'px,' + toPos.y + 'px,0)';
+      void botEl.offsetWidth;
+      botEl.classList.remove('no-trans');
+    }
+    if(S.prepBotIdx !== activeDay){
+      S.prepBotIdx = activeDay;
+      save();
+    }
+    botEl.onclick = () => {
+      if(botImgEl) pulseBot(botImgEl, allDone ? 'celebrate' : 'bounce-pop');
+    };
+  }
+
+  canvas.querySelectorAll('[data-prep-day]').forEach(btn => {
+    const d = +btn.dataset.prepDay;
+    const node = days[d - 1];
+    btn.onclick = () => {
+      if(node.isFuture){
+        toast('أكمل اليوم ' + curDay + ' أولًا');
+        return;
+      }
+      openReferenceItem(node.item.id, 'prep-path');
+    };
+  });
+
+  if(activeDay >= 5){
+    const activeWrap = canvas.querySelector('.lpath-node-wrap.is-today') || canvas.querySelectorAll('.lpath-node-wrap')[activeDay - 1];
+    if(activeWrap) requestAnimationFrame(() => {
+      try{ activeWrap.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
+    });
+  }
+}
+
 function renderLibrary(){
   const body = $('#libraryBody');
   const pill = $('#libCountPill');
   if(!body) return;
   if(pill) pill.textContent = REFERENCE_LIBRARY.length + ' عنصرًا';
 
-  const groups = new Map();
-  REFERENCE_LIBRARY.forEach(item => {
-    const cat = item.category || 'مراجع أخرى';
-    if(!groups.has(cat)) groups.set(cat, []);
-    groups.get(cat).push(item);
-  });
+  const groups = getLibraryGroups();
 
   const html = [];
   groups.forEach((items, cat) => {
@@ -8566,11 +8745,6 @@ function renderReferenceDetail(){
   const item = findReferenceItem(refActiveId) || REFERENCE_LIBRARY[0];
   if(!item) return;
   const readId = item.id === HOW_TO_LEARN_EXPANDED.id ? 'booklet-09' : item.id;
-  S.libRead = S.libRead || {};
-  if(!S.libRead[readId]){
-    S.libRead[readId] = true;
-    save();
-  }
   const titleEl = $('#refDetailTitle');
   const typeEl = $('#refDetailType');
   const metaEl = $('#refDetailMeta');
@@ -8605,7 +8779,7 @@ function renderReferenceDetail(){
   }
   if(bodyEl) bodyEl.innerHTML = renderRichMarkdown(item.content);
   if(footEl){
-    if(isDualLearnBooklet){
+    if(isDualLearnBooklet && (refDetailReturnView === 'path' || refDetailReturnView === 'plan')){
       const done = isPrepStepDone();
       footEl.innerHTML = '<div class="ref-detail-foot">'
         + '<button type="button" class="btn ' + (done ? 'soft' : 'pri') + ' block" id="refPrepDoneBtn">'
@@ -8614,7 +8788,13 @@ function renderReferenceDetail(){
       const pb = $('#refPrepDoneBtn');
       if(pb) pb.onclick = () => togglePlanPrepDone();
     }else{
-      footEl.innerHTML = '';
+      const done = !!(S.libRead && S.libRead[readId]);
+      footEl.innerHTML = '<div class="ref-detail-foot">'
+        + '<button type="button" class="btn ' + (done ? 'soft' : 'pri') + ' block" id="refLibDoneBtn">'
+        + I.check + ' ' + (done ? 'تمّت القراءة (تراجع)' : 'أتممت القراءة')
+        + '</button></div>';
+      const lb = $('#refLibDoneBtn');
+      if(lb) lb.onclick = () => toggleLibItemRead(readId);
     }
   }
 }
@@ -8825,7 +9005,8 @@ function needsJourneyOnboarding(){
   return !!(S.goals && !S.goals.skipped && S.goals.completed_at && !(S.journey && S.journey.completed));
 }
 function isLibraryCompleted(){
-  return REFERENCE_LIBRARY.every(it => !!(S.libRead && S.libRead[it.id]));
+  const items = getLibraryDisplayItems();
+  return items.length > 0 && items.every(it => isPrepItemDone(it));
 }
 function isBaseWordsCompleted(){
   return WORDS_RAW.every((_, i) => card('w' + i).type !== 'new');
@@ -8841,7 +9022,7 @@ function buildJourneySteps(level, prep){
       key: 'library',
       title: 'التهيئة الذهنية',
       done: isLibraryCompleted(),
-      action: () => openLibrary('journey')
+      action: () => openPrepPath('journey')
     });
   }
   if(level === 'beginner' || level === 'basic'){
@@ -8986,6 +9167,7 @@ $('#guideBack').onclick = () => show('settings');
 const bgl = $('#btnGotoLibrary'); if(bgl) bgl.onclick = () => openLibrary('settings');
 const hlb = $('#homeLibBtn'); if(hlb) hlb.onclick = () => openLibrary('home');
 const lbk = $('#libBack'); if(lbk) lbk.onclick = () => show(libReturnView || 'home');
+const ppbk = $('#prepPathBack'); if(ppbk) ppbk.onclick = () => show(prepPathReturnView || 'journey');
 const rdb = $('#refDetailBack'); if(rdb) rdb.onclick = () => show(refDetailReturnView || 'library');
 
 /* ---------- toast ---------- */
@@ -9310,7 +9492,7 @@ $('#importBtn').onclick=()=>$('#importFile').click();
 $('#importFile').onchange=e=>{ const f=e.target.files[0]; if(f) importData(f); };
 $('#resetBtn').onclick=()=>{
   if(!confirm('سيتم حذف التقدم وكلماتك المضافة. متأكد؟')) return;
-  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
+  S={v:3,cards:{},settings:S.settings,day:'',newToday:0,revToday:0,doneToday:0,streak:{n:0,last:''},dayLog:{},pathBotIdx:null,prepBotIdx:null,streakReset:null,plan:{checks:{},restDone:{},lessonTitles:{},prepDone:false},rpIndex:0,lastStudiedUid:'',custom:[],customPairs:[],compareStats:{},goals:{skipped:false,completed_at:null,answers:[]},guideStep:0,journey:{level:null,prep:null,completed:false},libRead:{}};
   try{ canStore?localStorage.setItem(KEY,JSON.stringify(S)):(memStore=S); }catch(e){}
   save(); rebuildWords(); renderHome(); renderSettings(); toast('تمت إعادة الضبط');
   openGoalsOnboarding();
